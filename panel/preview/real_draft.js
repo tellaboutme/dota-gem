@@ -3,7 +3,7 @@
 const fs = require("fs"), { Panel, sim, loc, heroes } = require("./pano.js"), R = require("./real.js"), id = n => n ? +Object.keys(heroes).find(k => heroes[k].name === "npc_dota_hero_" + n) : 0;
 const [, , out, style = ""] = process.argv, T = JSON.parse(process.env.STATE || "{}"), w = R.world("hud/dota_hud_pregame.xml"); w.RemoveClass("Hidden");
 "AllDraftMode BothPicking DOTA_GAMERULES_STATE_HERO_SELECTION EndPregameIntro GameEventActive InspectingHero LoadoutArmoryPregame PreGamePhase AspectRatio16x9".split(" ").forEach(c => w.AddClass(c)); w.actuallayoutwidth = 1920;
-const enemies = T.enemies || ["phantom_assassin", "lion", "zuus", "pudge", ""], allies = T.allies || ["", "crystal_maiden", "tidehunter", "", ""], lanes = ["MidLane", "HardSupport", "OffLane", "SafeLane", "Support"], names = "maybe in another life|Purger|GraveDigger|asd|Жук завозник".split("|");
+const enemies = T.enemies || ["phantom_assassin", "lion", "zuus", "pudge", ""], allies = T.allies || ["", "crystal_maiden", "tidehunter", "", ""], lanes = ["MidLane", "HardSupport", "OffLane", "SafeLane", "Support"], names = "Astra|Borealis|Cobalt|Дюна|Ember".split("|");
 for (const [rid, hs, off] of [["RadiantTeamPlayers", enemies, 0], ["DireTeamPlayers", allies, 5]]) {
   const t = w.FindChildTraverse(rid), slots = t.kids.filter(k => k.paneltype === "DOTAHudHeroPickingPlayer");
   hs.forEach((h, i) => { const s = slots[i]; s.actuallayoutwidth = 128; ("HasBattlePass PlayerConnected ShowRank Slot" + (i + off)).split(" ").forEach(c => s.AddClass(c)); if (!h) s.AddClass("HeroPickNone"); else s.AddClass("ShowHeroBadge");

@@ -3,6 +3,7 @@
 !/.gitignore
 !/.github/
 !/README.md
+!/README.en.md
 !/LICENSE
 !/install.sh
 !/app/

@@ -1,78 +1,126 @@
-# Gem
+<p align="center"><img src=".github/cover.webp" alt="Gem: панель для Dota 2 с игроками матча и разделом скинов"></p>
 
-Панель для Dota 2 прямо в игре: статистика игроков, помощник в пиках, билды в магазине и скины, которые видишь только ты. Windows, macOS, Linux.
+<p align="center"><b>Русский</b> · <a href="README.en.md">English</a></p>
 
-![Настройки Gem](.github/panel.png)
+<p align="center">
+  <a href="https://github.com/tellaboutme/dota-gem/releases/latest"><img alt="Последняя версия" src="https://img.shields.io/github/v/release/tellaboutme/dota-gem?label=версия&color=8b6cff"></a>
+  <a href="https://github.com/tellaboutme/dota-gem/actions/workflows/check.yml"><img alt="Проверки" src="https://img.shields.io/github/actions/workflow/status/tellaboutme/dota-gem/check.yml?label=проверки"></a>
+  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-555"></a>
+</p>
 
-*[English below](#english)*
+Gem показывает прямо в Доте, с кем ты играешь, кого взять и что собрать. А ещё одевает любого героя в любые скины, которые видишь только ты.
 
-## Поставить
+**[Скачать для Windows](https://github.com/tellaboutme/dota-gem/releases/latest/download/Gem-Setup.exe)** · [macOS и Linux](#установка)
 
-Закрой Доту. Steam закрывать не нужно: установщик сам перезапустит его, чтобы вписать параметры запуска.
+## Что внутри
 
-**Windows:** скачай [Gem-Setup.exe](https://github.com/tellaboutme/dota-gem/releases/latest/download/Gem-Setup.exe) и запусти. Файл не подписан платным сертификатом, поэтому Windows может предупредить: «Подробнее» → «Выполнить в любом случае».
+### Игроки матча
 
-**macOS и Linux:** вставь в терминал
+Все десять игроков сразу после начала пиков: ранг, винрейт, любимые герои, опыт на выбранном герое и кто с кем в пати. Нажми на игрока, и откроется его статистика за 7, 30 или 180 дней.
+
+<p align="center"><img src=".github/match.webp" width="850" alt="Страница текущей игры: союзники и враги, их винрейты и любимые герои"></p>
+
+<details>
+<summary>Страница игрока</summary>
+<p align="center"><img src=".github/player.webp" width="850" alt="Страница игрока: винрейт, последние 20 игр, герои и роли"></p>
+</details>
+
+### Пики и билды
+
+Во время пиков Gem советует героев под твою позицию: насколько каждый хорош против врагов и вместе со своими. В магазине показывает билд по минутам: предметы, навыки, таланты и что брать против этих врагов.
+
+<p align="center"><img src=".github/draft-and-builds.webp" width="700" alt="Слева советы по пикам, справа билд Void Spirit по минутам"></p>
+
+### Скины
+
+Любые вещи для любого героя, сеты, гемы. А ещё курьеры, варды, курсоры, башни, крипы, Рошан, телепорт и блинк. Примеряешь на живой модели, нажимаешь «Применить» и играешь. Видишь их только ты, в инвентаре они не появляются.
+
+<p align="center"><img src=".github/skins.webp" alt="Примерка посоха на Witch Doctor и выбор курьера"></p>
+
+### Карта LowPoly
+
+Гранёные деревья, земля и камни вместо обычных. Включается одной кнопкой в настройках, со следующего матча.
+
+<p align="center"><img src=".github/map.webp" alt="Одно и то же место на обычной карте и на LowPoly"></p>
+
+### Под себя
+
+Девять готовых тем и своя, акцент, шрифт, размер, русский и английский. Есть полоска с FPS, пингом и нагрузкой железа, свой фон главного меню и новогодняя гирлянда.
+
+<p align="center"><img src=".github/themes.webp" alt="Восемь из тем оформления"></p>
+
+## Установка
+
+Сначала закрой Доту. Steam закрывать не нужно: установщик сам перезапустит его, чтобы вписать параметры запуска. Steam и Доту он найдёт в любой библиотеке. Скачается 70–80 МБ.
+
+**Windows**
+
+Скачай и запусти [Gem-Setup.exe](https://github.com/tellaboutme/dota-gem/releases/latest/download/Gem-Setup.exe).
+
+> [!NOTE]
+> У файла нет платной подписи, поэтому Windows может предупредить о неизвестном издателе. Нажми «Подробнее» → «Выполнить в любом случае».
+
+**macOS и Linux**
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/tellaboutme/dota-gem/main/install.sh | bash
 ```
 
-Потом запускай Доту в Steam как обычно. Панель открывается клавишей Insert (на Маке `]`) или кнопкой Gem в главном меню.
-
-Установщик сам находит Steam и Доту в любой библиотеке. Скачивается 70–80 МБ.
+Потом запускай Доту в Steam как обычно. Панель открывается клавишей <kbd>Insert</kbd> (на Маке <kbd>]</kbd>) или кнопкой Gem в главном меню.
 
 ## Обновления
 
-Когда выходит новая версия, на шестерёнке в панели появляется точка, а в настройках кнопка «Обновить». Скачивается только то, что изменилось, а ставится, когда ты закроешь Доту. Скины и настройки остаются. Если новая версия у тебя не запустилась, вернётся прежняя.
+Вышла новая версия: на шестерёнке в панели появляется точка, а в настройках кнопка «Обновить». Скачивается только то, что изменилось, а ставится, когда ты закроешь Доту. Скины и настройки остаются. Если новая версия не запустилась, вернётся прежняя.
 
 После большого патча Доты панели могут выключиться, чтобы не сломать меню. Когда выйдет подходящая версия, Gem спросит, ставить ли её.
 
-## Удалить
+## Удаление
 
-**Windows:** «Параметры» → «Приложения» → Gem for Dota 2.
-**macOS и Linux:** `curl -fsSL https://raw.githubusercontent.com/tellaboutme/dota-gem/main/install.sh | bash -s uninstall`
+- **Windows:** «Параметры» → «Приложения» → Gem for Dota 2.
+- **macOS и Linux:**
+  ```sh
+  curl -fsSL https://raw.githubusercontent.com/tellaboutme/dota-gem/main/install.sh | bash -s uninstall
+  ```
 
 Файлы Доты и параметры запуска станут такими, какими были.
 
-## Что он делает с игрой
+## Безопасно ли это
 
-- Кладёт свои файлы в отдельную папку языка (`game/dota_dutch` или папка твоего языка), файл настроек Game State Integration в `cfg` и параметры `-language` и `-gamestateintegration` в Steam. Сами файлы Доты не меняет, кроме гайдов предметов, а их возвращает при удалении.
-- Добавляет в список твоих сеток героев сетки «D2PT …» от Dota2ProTracker. Свои сетки остаются, а эти уходят при удалении.
-- Только читает и рисует. Не нажимает за тебя, не читает память игры, не обходит закрытые профили.
-- Скины видишь только ты, в инвентаре они не появляются.
-- Работают три маленькие программы на твоём компьютере (`127.0.0.1`). Статистику они берут у OpenDota, билды и пики у Dota2ProTracker. Для этого уходят номера аккаунтов игроков матча, больше ничего. Автору Gem не отправляется ничего.
-- Это неофициальный мод. Valve его не одобряла и может изменить правила в любой момент: ставишь на свой риск.
+> [!IMPORTANT]
+> Это неофициальный мод. Valve его не одобряла и может изменить правила в любой момент, поэтому ставишь на свой риск.
+
+**Gem только читает и рисует.** Он не нажимает за тебя, не читает память игры и не обходит закрытые профили.
+
+**Что он меняет**
+
+- Кладёт свои файлы в отдельную папку языка (`game/dota_dutch` или папку твоего языка) и файл настроек Game State Integration в `cfg`.
+- Добавляет в Steam параметры `-language` и `-gamestateintegration`.
+- Заменяет гайды предметов. При удалении возвращает прежние.
+- Добавляет к твоим сеткам героев сетки «D2PT …». Твои остаются, а эти уходят при удалении.
+
+**Что уходит в интернет**
+
+Номера аккаунтов игроков матча уходят в OpenDota за статистикой. Билды и пики приходят с Dota2ProTracker. Автору Gem не отправляется ничего.
+
+## Для разработчиков
+
+| Папка | Что там |
+|---|---|
+| `app/` | установщик, обновления, выпуски |
+| `panel/` | панель, полоска поверх игры, скины |
+| `shop/`, `draft/` | билды в магазине, помощник в пиках |
+| `lowpoly/` | карта LowPoly |
+
+Выпуск собирается на Linux, где стоят Дота и [Minify](https://github.com/Egezenn/dota2-minify):
+
+```sh
+app/release.py build      # собрать
+app/local.sh              # прогнать весь цикл в изолированной песочнице
+app/release.py publish 1.2.3 "Что нового" "What is new"
+```
+
+Каждый выпуск подписан Ed25519, и без верной подписи обновление не поставится. GitHub проверяет установку, обновление и удаление на Windows, macOS и Linux.
 
 ---
 
-## English
-
-An in-game panel for Dota 2: player statistics, a draft helper, item builds in the shop, and skins that only you see. Windows, macOS, Linux.
-
-**Install.** Close Dota. Windows: run [Gem-Setup.exe](https://github.com/tellaboutme/dota-gem/releases/latest/download/Gem-Setup.exe) (it has no paid certificate, so Windows may warn you). macOS and Linux:
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/tellaboutme/dota-gem/main/install.sh | bash
-```
-
-Then start Dota from Steam as usual. The panel opens with Insert (`]` on a Mac) or with the Gem button in the main menu. English is in the settings.
-
-**Updates.** A dot on the gear means a new version; press Update in the settings. Only what has changed is downloaded, it goes in when Dota is closed, and the old version comes back if the new one does not start.
-
-**Remove.** Windows: Settings → Apps. macOS and Linux: the same command with `| bash -s uninstall` at the end. The game's files and launch options become what they were.
-
-**What it touches.** Its own files in a language folder of Dota, a Game State Integration config, the item guides (put back on removal), hero grids named "D2PT …" (taken out on removal) and Steam's launch options. It reads and draws only: no input for you, no memory reading, no way round private profiles. Account numbers of the players in your match go to OpenDota, builds come from Dota2ProTracker, nothing goes to the author. This is an unofficial mod that Valve has not approved: use it at your own risk.
-
-## For developers
-
-| Folder | What |
-|---|---|
-| `app/` | installer, updater, releases |
-| `panel/` | the panel, the overlay, the skins |
-| `shop/`, `draft/` | builds in the shop, the helper on the pick screen |
-| `lowpoly/` | the optional LowPoly map |
-
-A release is built on Linux from an installed Dota and [Minify](https://github.com/Egezenn/dota2-minify): `app/release.py build`, then `app/local.sh` runs its whole life in a sealed box, then `app/release.py publish`. Every list of packs is signed with Ed25519, and the program installs nothing without that signature. `app/smoke.py` runs on GitHub for every release on all three systems.
-
-Dota 2 belongs to Valve. This project is not connected with Valve, OpenDota or Dota2ProTracker.
+<sub>Ники на скриншотах выдуманы. Код под лицензией [MIT](LICENSE). Dota 2, её герои, модели и картинки принадлежат Valve. Проект не связан с Valve, OpenDota и Dota2ProTracker.</sub>
