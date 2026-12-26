@@ -219,6 +219,8 @@ assert _l.live["ids"][3] is None and _l.live["ids"][9] == 109 and _l.live["heroe
 _who, _t = view.people(_l.st, 1, None, _l.s, _l.players()); _by = {v["slot"]: (k[0], v["pid"], v["hero"]) for k, v in _who.items() if "slot" in v}; assert len(_by) == 10 and _by[5] == ("a", 105, 0) and _by[6] == ("a", 106, 84) and _by[3] == ("e", None, 0) and _by[4] == ("e", 104, 0), _by
 _n = _l.turns; _l.roster("", "0,0,0,0,0,0,0,0,0,18", False); assert _l.live["heroes"] == [0, 0, 0, 0, 0, 0, 84, 0, 0, 18] and _l.turns == _n + 1 and _l.live["ids"][9] == 109, "the last picks come from the match itself"; _l.roster("", "0,0,0,0,0,0,0,0,0,18", False); assert _l.turns == _n + 1; _l.live["heroes"][9] = 0
 assert render.text_mask("Z\u0337o\u20de", 15, 500, 0)[1] == render.text_mask("Zo", 15, 500, 0)[1], "frames around letters of a name are left out"
+_was = {**_l.live}; _l.roster(",".join("0" * 10), "0,0,0,0,0,7,0,0,0,0", True); assert _l.live["ids"] == _was["ids"] and _l.live["mine"] is False and _l.live["heroes"][5:7] == [7, 84], "after the picks an empty list comes: the ten stay"; _l.live = _was
+_l.roster(",".join(["0"] * 9 + [str(76561197960265728 + 500)]), ",".join("0" * 10), True); assert _l.live["ids"] == [None] * 9 + [500], "another match replaces them"; _l.live = _was
 for i in range(-1, 10): assert _l.who(i, 1.0)[:4] == b"\x89PNG"
 _l.live["t"] -= 9000; assert _l.players() is None; _l.warm(0); assert _l.live is None
 for d in ({"state": ""}, {"state": "loading"}, {"state": "hidden"}, {"state": "", "hero": 84, "on": (21, 62)}, {"state": "", "hero": 84}):

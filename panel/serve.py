@@ -367,6 +367,9 @@ class App:
         """All ten players of the draft, Radiant first, and their heroes (0 = not picked yet): loads everybody's public matches. mine: I play for Radiant. Without text only the number of what who() shows now."""
         if text:
             ids, hs = ([(int(x) if x.isdigit() else 0) for x in t.split(",")][:10] for t in (text, heroes)); ids = [parse_id(str(x)) if x else None for x in ids] + [None] * (10 - len(ids)); hs += [0] * (10 - len(hs))
+            was = self.players()
+            if was and any(was["ids"]) and all(n is None or n == o for n, o in zip(ids, was["ids"])):      # Dota builds its screens anew after the picks, and the helper starts without a memory: it knows less than we do. A match that is over is forgotten in warm()
+                mine = mine if any(ids) else was["mine"]; ids = was["ids"]; hs = [h or o for h, o in zip(hs, was["heroes"])]
             if not self.live or self.live["ids"] != ids: event("live", known=sum(p is not None for p in ids))
             self.live = {"ids": ids, "heroes": hs, "mine": mine, "t": self.live["t"] if self.live and self.live["ids"] == ids else int(time.time())}
             self.turns += 1
