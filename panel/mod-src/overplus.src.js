@@ -2,7 +2,7 @@
 // Gem: player statistics in the Dota main menu. All pictures come from the local service (serve.py).
 // It never reads match data and hides itself while a game is running.
 /*DATA*/
-var OP = { pages: ["main", "settings", "overlay", "match", "menubg"], base: "http://127.0.0.1:27140/", open: false, screen: "main", state: -1, img: null, n: 0, tipFor: -1, bars: [], inGame: false, late: 0, home: "main", hov: "", backs: [], plates: [], down: [], stale: [], typing: ["OPSearch", "SKFind", "SKHeroFind"] };
+var OP = { pages: ["main", "settings", "overlay", "match", "menubg"], base: "http://127.0.0.1:27140/", open: false, screen: "main", state: -1, img: null, n: 0, tipFor: -1, bars: [], inGame: false, late: 0, home: "main", hov: "", backs: [], lives: [], plates: [], down: [], stale: [], typing: ["OPSearch", "SKFind", "SKHeroFind"] };
 function opId(id) { return $.GetContextPanel().FindChildTraverse(id); }
 function opSeen() { return $.GetContextPanel().BReadyForDisplay(); }      // false while the menu is hidden behind a match
 function opInGame() { var s = Game.GetState(); return s > 0 && s < 11 || $.GetContextPanel().BHasClass("IsInGame"); }      // the class comes only when the map is on the screen, the state already with the picks
@@ -73,10 +73,10 @@ function opSwap(im, now) {              // the new picture fades in over the old
   $.Schedule(0.2, function () { if (old.IsValid()) old.AddClass("Gone"); }); old.DeleteAsync(0.36);
 }
 function opPage(v) {                   // which page the service has drawn (a number typed into the search may be a player or a match)
-  var s = OP.pages[v % 5]; v = Math.floor(v / 5);
+  OP.away = v >= 10000; v %= 10000; var s = OP.pages[v % 5]; v = Math.floor(v / 5);
   OP.back = v % 2 === 1; v = Math.floor(v / 2); OP.wait = v % 2 === 1; v = Math.floor(v / 2);
   OP.days = [7, 30, 180][v % 3]; OP.sel = OP_DATA.rows[Math.floor(v / 3)] || "";
-  OP.backs.forEach(function (b) { b.visible = OP.back; }); opId("OPBusy").SetHasClass("On", OP.wait); if (OP.wait) opSoon(90);
+  OP.backs.forEach(function (b) { b.visible = OP.back; }); OP.lives.forEach(function (b) { b.visible = OP.away; }); opId("OPBusy").SetHasClass("On", OP.wait); if (OP.wait) opSoon(90);
   if (s !== OP.screen) opScreen(s); if (OP.finding && !OP.wait) { OP.finding = false; if (s === "match") opId("OPSearch").text = ""; }
 }
 function opSoon(left) {                    // something on the page is still loading: look again quickly, not every two seconds
@@ -210,7 +210,7 @@ function opAct(key) {
   if (key === "close") return opClose(); if (key.indexOf("set:") && key !== "overlay" && key !== "menubg" && key.indexOf("bg") && key !== "gear" && key.indexOf("preset:") && key !== "home") SK.ret = false;
   if (key === "skins") return skShow(true);
   if (key.indexOf("tip:") === 0) { var b = OP.bars[+key.slice(4)]; if (!b.BHasClass("Win") && !b.BHasClass("Loss")) return; key = key.replace("tip:", "match:"); }      // an empty place in the strip
-  if (key === "back" && !OP.back) return;
+  if (key === "back" && !OP.back || key === "live" && !OP.away) return;
   opMove(key);
   if (key === "gear") opScreen(OP.screen === "settings" ? OP.home : "settings");
   else if (key === "overlay" || key === "menubg") opScreen(key);
@@ -276,7 +276,7 @@ function opBuildHits(name, list) {
     var b = $.CreatePanel("Button", root, ""); b.AddClass("OPHit"); if (h[0].indexOf("tip:")) { var f = $.CreatePanel("Panel", b, ""); f.AddClass("OPPlate"); f.hittest = false; OP.plates.push([f, h[5], h[6], h[4]]); }
     b.style.position = 100 * h[1] / OP_DATA.w + "% " + 100 * h[2] / OP_DATA.h + "% 0px";
     b.style.width = 100 * h[3] / OP_DATA.w + "%"; b.style.height = 100 * h[4] / OP_DATA.h + "%";
-    b.SetPanelEvent("onactivate", function () { opAct(h[0]); }); if (h[0] === "back") { b.visible = false; OP.backs.push(b); }
+    b.SetPanelEvent("onactivate", function () { opAct(h[0]); }); if (h[0] === "back") { b.visible = false; OP.backs.push(b); } if (h[0] === "live") { b.visible = false; OP.lives.push(b); }
     b.SetPanelEvent("onmouseover", function () { opPre(h[0]); }); b.SetPanelEvent("onmouseout", function () { opPre(""); });
     if (h[0].indexOf("tip:") === 0) {
       var i = +h[0].slice(4), l = $.CreatePanel("Panel", b, ""); l.AddClass("OPLit"); l.hittest = false; OP.bars[i] = l; OP.plates.push([l, h[5], 0, 16]);

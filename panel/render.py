@@ -331,7 +331,7 @@ def hits():
     over = [(f"preset:{i}", *t, 18, 0) for i, t in enumerate(preset_tiles())] + [(f"set:{k}", *t, 16, 0) for k, t in part_tiles()] + [("home", *home_tile(), 16, 0)]
     over += [(f"set:{k}:{i}", x, y, w, 30, 12, 3) for k, y, segs in overlay_rows() for i, (x, w) in enumerate(segs)]
     match = [("back", X0, 24, 36, 36, 18, 0)] + [(f"mp:{i}", X0 - 10, y + 1, X1 - X0 + 20, MROW - 2, 10, 0) for i, y in enumerate(match_rows())]
-    main.append(("back", SEARCH[0] - 48, 24, 36, 36, 18, 0))
+    main.append(("back", SEARCH[0] - 48, 24, 36, 36, 18, 0)); main.append(("live", *NOW_BUTTON, 15, 0)); match.append(("live", *NOW_BUTTON, 15, 0))
     return {"match": left + top + match, "main": left + top + main, "settings": left + top + sets, "overlay": left + top + over, "menubg": left + top + back_hits()}
 
 
@@ -342,7 +342,7 @@ def match_rows():
     return [226 + i * MROW for i in range(5)] + [498 + i * MROW for i in range(5)]
 
 
-NEW_BUTTON = (X1 - 324, 24, 224, 36); OV_BUTTON = (X1 - 208, 754, 208, 34); BG_BUTTON = (X1 - 426, 754, 208, 34)
+NEW_BUTTON = (X1 - 324, 24, 224, 36); NOW_BUTTON = (X1 - 164, 66, 164, 30); OV_BUTTON = (X1 - 208, 754, 208, 34); BG_BUTTON = (X1 - 426, 754, 208, 34)
 BG_VIEW, BG_PICK, BG_DOTA = (X0, 104, 480, 270), (X0 + 500, 104, X1 - X0 - 500, 44), (X0 + 500, 158, X1 - X0 - 500, 44)
 
 
@@ -759,7 +759,7 @@ def card(c, v, s):
     c.box(*SEARCH, 18, "s1")                                    # the mod puts a text field here
     if v["back"]: back(c, SEARCH[0] - 48)
     c.text(x, 46, k["name"], 26, 700, maxw=SEARCH[0] - (64 if v["back"] else 16) - x)
-    c.text(x, 76, " · ".join(t for t in (rank(k["rank"], s), k["note"]) if t), 15, 400, "mu", maxw=X1 - x)
+    c.text(x, 76, " · ".join(t for t in (rank(k["rank"], s), k["note"]) if t), 15, 400, "mu", maxw=X1 - x - now(c, v, s))
     if k["hidden"]:
         c.text((X0 + X1) / 2, 380, k["hidden"], 24, 600, "tx", "mm"); c.text((X0 + X1) / 2, 414, k["shared"], 15, 400, "mu", "mm")
         return
@@ -802,6 +802,12 @@ def card(c, v, s):
     for i, (nm, val) in enumerate((("KDA", dec(d["kda"], s)), ("GPM", d["gpm"] or "—"), ("XPM", d["xpm"] or "—"), (tr(s, "Соло"), f(d["solo"])), (tr(s, "В пати"), f(d["party"])))):
         y = 601 + i * 38
         c.text(rx, y, nm, 15, 400, "mu"); c.text(X1, y, val, 15, 600, "tx", "rm")
+
+
+def now(c, v, s):
+    """The way back to the match that is on, from any player and any older match. How much room it takes from the line beside it."""
+    if not v.get("live"): return 0
+    x, y, w, h = NOW_BUTTON; c.box(x, y, w, h, 15, "on"); c.text(x + w / 2, y + h / 2, tr(s, "К текущей игре"), 13, 600, "onfg", "mm", maxw=w - 20); return w + 12
 
 
 def back(c, x):
@@ -849,7 +855,7 @@ def live(c, v, s):
 
 def match(c, v, s):
     """One game: score, both teams, items. A player's row opens that player."""
-    m = v["match"]; back(c, X0); c.box(*SEARCH, 18, "s1"); x = X0 + 52; room = SEARCH[0] - 16 - x; mid = (X0 + X1) / 2
+    m = v["match"]; back(c, X0); c.box(*SEARCH, 18, "s1"); x = X0 + 52; less = now(c, v, s); room = SEARCH[0] - 16 - x; mid = (X0 + X1) / 2
     if not m["teams"]:
         load = m["state"] == "loading"; none = m["state"] == "none"
         c.text(x, 42, f"{tr(s, 'Матч')} {m['id']}", 26, 700, maxw=room)
@@ -863,7 +869,7 @@ def match(c, v, s):
     a, b = m["teams"]; t = time.localtime(m["start"])
     head = tr(s, "Победа" if a["won"] else "Поражение") if m["mine"] else tr(s, f"Победа {'Сил Света' if a['won'] else 'Сил Тьмы'}")
     c.text(x, 42, head, 26, 700, ("win" if a["won"] else "loss") if m["mine"] else "tx", maxw=room)
-    c.text(x, 74, " · ".join(z for z in (f"{m['duration'] // 60}\u00a0{tr(s, 'мин')}", f"{t.tm_mday} {MONTHS[s['lang']][t.tm_mon - 1]}, {t.tm_hour:02}:{t.tm_min:02}", m["mode"], f"{tr(s, 'Матч')} {m['id']}") if z), 14, 400, "mu", maxw=X1 - x)
+    c.text(x, 74, " · ".join(z for z in (f"{m['duration'] // 60}\u00a0{tr(s, 'мин')}", f"{t.tm_mday} {MONTHS[s['lang']][t.tm_mon - 1]}, {t.tm_hour:02}:{t.tm_min:02}", m["mode"], f"{tr(s, 'Матч')} {m['id']}") if z), 14, 400, "mu", maxw=X1 - x - less)
     thou = lambda n: dec(n / 1000, s) + "k"
     c.box(X0, 104, X1 - X0, 78, 14, "s1")
     for tm, at, al in ((a, X0 + 18, "lm"), (b, X1 - 18, "rm")):

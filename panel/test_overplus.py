@@ -222,7 +222,9 @@ assert render.text_mask("Z\u0337o\u20de", 15, 500, 0)[1] == render.text_mask("Zo
 _was = {**_l.live}; _l.roster(",".join("0" * 10), "0,0,0,0,0,7,0,0,0,0", True); assert _l.live["ids"] == _was["ids"] and _l.live["mine"] is False and _l.live["heroes"][5:7] == [7, 84], "after the picks an empty list comes: the ten stay"; _l.live = _was
 _l.roster(",".join(["0"] * 9 + [str(76561197960265728 + 500)]), ",".join("0" * 10), True); assert _l.live["ids"] == [None] * 9 + [500], "another match replaces them"; _l.live = _was
 for i in range(-1, 10): assert _l.who(i, 1.0)[:4] == b"\x89PNG"
-_l.live["t"] -= 9000; assert _l.players() is None; _l.warm(0); assert _l.live is None
+_l.act("sel:me"); assert _l.away() and _l.page() >= 10000; _l.act("sel:me"); assert not _l.hist and _l.away(), "from player to player: the arrow is gone, the way to the match stays"
+_l.act("live"); assert _l.game == "live" and not _l.away() and _l.page() < 10000
+_l.live["t"] -= 9000; _l.go(); _l.act("live"); assert _l.game is None and not _l.away(), "no match, no button"; assert _l.players() is None; _l.warm(0); assert _l.live is None
 for d in ({"state": ""}, {"state": "loading"}, {"state": "hidden"}, {"state": "", "hero": 84, "on": (21, 62)}, {"state": "", "hero": 84}):
     im = render.who({**themes.DEFAULT, "lang": len(d) % 2}, {"rank": 53, "wr": 54, "games": 38, "hero": 0, "on": (0, None), "top": [1, 2, 3], **d}, 1.5); assert im.size == (174, 78)
 # the page of the match that is on: my party by Dota's own word, strangers by their common games

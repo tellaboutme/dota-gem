@@ -109,7 +109,7 @@ class App:
 
     def act(self, a):
         k, _, rest = a.partition(":")
-        if k in ("open", "sel", "match", "mp", "back", "find"): self.tab = False
+        if k in ("open", "sel", "match", "mp", "back", "find", "live"): self.tab = False
         if k == "open":                              # the panel comes back on the page it was closed on; after a start of Dota on the first one
             self.me = my_id() or self.me
             if rest == "start":
@@ -131,6 +131,8 @@ class App:
                 self.go(key or "x", None if key else pid, None, True)
         elif k == "back" and self.hist:
             self.sel, self.want, self.game = self.hist.pop(); self.settings = False
+        elif k == "live":
+            if self.players(): self.go(game="live")
         elif k == "days" and rest in ("7", "30", "180"):
             self.days = int(rest)
         elif k == "gear":
@@ -234,7 +236,7 @@ class App:
             self.pages.move_to_end(key); return self.pages[key]
         done = self.doing[key] = threading.Event()
         try:
-            v = view.build(self.st, self.me, self.sel, self.days, self.want, self.settings, self.s, self.game, bool(self.hist), self.players()); v["tab"], v["bg"], v["update"] = self.tab, self.bg, self.up; out = v, render.png(render.draw(v, self.s))
+            v = view.build(self.st, self.me, self.sel, self.days, self.want, self.settings, self.s, self.game, bool(self.hist), self.players()); v["tab"], v["bg"], v["update"], v["live"] = self.tab, self.bg, self.up, self.away(); out = v, render.png(render.draw(v, self.s))
             if not (getattr(self.st, "tl", None) and getattr(self.st.tl, "missed", False)) and self.key() == key:
                 self.pages[key] = out
                 while len(self.pages) > 40: self.pages.popitem(last=False)
@@ -265,7 +267,7 @@ class App:
                     with self.lock: view.build(self.st, self.me, self.sel, self.days, self.want, False, self.s, self.game)
                 with self.lock: c = copy.copy(self); c.s, c.hist, c.lock, c.dry = dict(self.s), list(self.hist), threading.RLock(), True
                 c.st.tl.spare, c.st.tl.missed = True, False
-                if (a or "").split(":")[0] in ("open", "sel", "days", "gear", "overlay", "menubg", "bgsel", "back", "match", "mp", "set", "preset"): c.act(a); c.v, _ = c.page_of()
+                if (a or "").split(":")[0] in ("open", "sel", "days", "gear", "overlay", "menubg", "bgsel", "back", "live", "match", "mp", "set", "preset"): c.act(a); c.v, _ = c.page_of()
                 if first: first = False; c.act("match:0"); c.page_of()                   # the newest match too: the first match page is slow only because its item pictures are read from the disk
                 for _ in range(20):                      # a match that had to be fetched first: draw it as soon as it is here
                     if c.game in (None, "live") or not c.st.tl.missed or HINT.wait(.1): break
@@ -273,10 +275,14 @@ class App:
                     if c.st.detail(c.game[0])[0]: c.page_of(); break
             except Exception: first = False; event("error", path="prepare", tb=traceback.format_exc()[-900:])
 
+    def away(self):
+        """A match is on, and the open page is another one."""
+        return self.game != "live" and self.players() is not None
+
     def page(self):
-        """Where the panel is, for the mod: page (0 player, 1 settings, 2 overlay, 3 match, 4 background) + 5 * (can go back + 2 * (still loading + 2 * (period + 3 * place in the list)))."""
+        """Where the panel is, for the mod: page (0 player, 1 settings, 2 overlay, 3 match, 4 background) + 5 * (can go back + 2 * (still loading + 2 * (period + 3 * place in the list)))) + 10000 * (a match is on and this is not its page)."""
         n = {True: 1, "overlay": 2, "menubg": 4}.get(self.settings, 3 if self.game else 0); rows = [k for k, _ in render.list_rows()]; sel = self.v["sel"] if self.v else ""
-        return n + 5 * (bool(self.hist) + 2 * (bool(self.loading()) + 2 * (WINDOWS.index(self.days) + 3 * (rows.index(sel) if sel in rows else 15))))
+        return n + 5 * (bool(self.hist) + 2 * (bool(self.loading()) + 2 * (WINDOWS.index(self.days) + 3 * (rows.index(sel) if sel in rows else 15)))) + 10000 * self.away()
 
     def pool(self, pos, i):
         """Number stream for the draft helper: count, then per hero (id*51 + games up to 50), (winrate*61 + bonus step 0..60)."""
@@ -318,7 +324,7 @@ class App:
 
     def overlay(self, q):
         """The bar itself. FPS and ping come from the game, the rest is read here, and only what is shown."""
-        s = self.s; n = lambda k: int(q[k]) if q.get(k, "").isdigit() else None; v = {"fps": n("f"), "ping": n("p")}
+        s = dict(self.s); n = lambda k: int(q[k]) if q.get(k, "").isdigit() else None; v = {"fps": n("f"), "ping": n("p")}
         for on, a, b, dev in (("ovcpu", "cpu", "cput", self.cpu), ("ovgpu", "gpu", "gput", self.gpu)):
             x = dev.read() if s[on] else None
             if x: v[a], v[b] = x[0], x[1] or None
