@@ -222,8 +222,12 @@ def publish(ver, ru, en, test=False):
 def patched():
     """A new Dota: is a new version needed at all, and does it build and pass?"""
     import gem, skins
-    old = live(); pak = skins.Pak(GAME + "/dota/pak01_dir.vpk", old.get("made", {}).__contains__)
-    if old and all(p in pak and pak.index[p][4] == c for p, c in old["made"].items()): return print("the released version suits this Dota")
+    for n in range(5):                                             # just after a release GitHub may say that there is none
+        if old := live(): break
+        time.sleep(60)
+    else: raise SystemExit("no release to compare with")
+    pak = skins.Pak(GAME + "/dota/pak01_dir.vpk", old.get("made", {}).__contains__)
+    if all(p in pak and pak.index[p][4] == c for p, c in old["made"].items()): return print("the released version suits this Dota")
     tell = lambda head, text: subprocess.run(["notify-send", "-a", "Gem", "-u", "critical", head, text])
     try: build(); run(["bash", TOP + "/panel/test/run.sh"], timeout=600)
     except Exception as e: tell("Gem: сборка под новую Доту не удалась", repr(e)[:200]); raise
