@@ -1,0 +1,9670 @@
+{
+ "rows": [
+  {
+   "kind": "overlay",
+   "model": "cracks_glow_000",
+   "layer": "world_layer_base",
+   "count": 4,
+   "tris_total": 2724,
+   "tris_one": 1291,
+   "draws": 4,
+   "mats": [
+    "materials/overlays/cracks_glow_000.vmat"
+   ],
+   "size": [
+    143.0,
+    143.0,
+    20.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ADDITIVE_BLEND",
+    "F_OVERLAY",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "blood002",
+   "layer": "world_layer_base",
+   "count": 40,
+   "tris_total": 6927,
+   "tris_one": 1457,
+   "draws": 40,
+   "mats": [
+    "materials/overlays/blood002.vmat"
+   ],
+   "size": [
+    670.0,
+    640.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_OVERLAY",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "petals_plumblossom_00",
+   "layer": "world_layer_base",
+   "count": 63,
+   "tris_total": 17465,
+   "tris_one": 2657,
+   "draws": 63,
+   "mats": [
+    "materials/overlays/petals_plumblossom_00.vmat"
+   ],
+   "size": [
+    415.0,
+    417.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_OVERLAY",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "wagon_path_tintable_000",
+   "layer": "world_layer_base",
+   "count": 43,
+   "tris_total": 21563,
+   "tris_one": 3096,
+   "draws": 43,
+   "mats": [
+    "materials/overlays/wagon_path_tintable_000.vmat"
+   ],
+   "size": [
+    2475.0,
+    4098.0,
+    128.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_OVERLAY",
+    "F_PARALLAX_MAP",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "ground_edge001_tintable",
+   "layer": "world_layer_base",
+   "count": 57,
+   "tris_total": 31153,
+   "tris_one": 3571,
+   "draws": 57,
+   "mats": [
+    "materials/overlays/ground_edge001_tintable.vmat"
+   ],
+   "size": [
+    5566.0,
+    661.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_OVERLAY",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "wagon_path_tintable_001",
+   "layer": "world_layer_base",
+   "count": 16,
+   "tris_total": 6126,
+   "tris_one": 1208,
+   "draws": 16,
+   "mats": [
+    "materials/overlays/wagon_path_tintable_001.vmat"
+   ],
+   "size": [
+    616.0,
+    1152.0,
+    285.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_OVERLAY",
+    "F_PARALLAX_MAP",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "blood001",
+   "layer": "world_layer_base",
+   "count": 47,
+   "tris_total": 3323,
+   "tris_one": 361,
+   "draws": 47,
+   "mats": [
+    "materials/overlays/blood001.vmat"
+   ],
+   "size": [
+    254.0,
+    265.0,
+    120.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_OVERLAY",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "leaves_white000",
+   "layer": "world_layer_base",
+   "count": 26,
+   "tris_total": 3456,
+   "tris_one": 361,
+   "draws": 26,
+   "mats": [
+    "materials/overlays/leaves_white000.vmat"
+   ],
+   "size": [
+    929.0,
+    1638.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_OVERLAY",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "path_border_tint_000",
+   "layer": "world_layer_base",
+   "count": 27,
+   "tris_total": 10429,
+   "tris_one": 2197,
+   "draws": 27,
+   "mats": [
+    "materials/overlays/path_border_tint_000.vmat"
+   ],
+   "size": [
+    565.0,
+    270.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_OVERLAY",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "bad_base_stone001",
+   "layer": "world_layer_base",
+   "count": 7,
+   "tris_total": 1107,
+   "tris_one": 236,
+   "draws": 7,
+   "mats": [
+    "materials/overlays/bad_base_stone001.vmat"
+   ],
+   "size": [
+    525.0,
+    531.0,
+    2.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_OVERLAY",
+    "F_PARALLAX_MAP",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "path_border_tintable_003",
+   "layer": "world_layer_base",
+   "count": 34,
+   "tris_total": 15656,
+   "tris_one": 2094,
+   "draws": 34,
+   "mats": [
+    "materials/overlays/path_border_tintable_003.vmat"
+   ],
+   "size": [
+    584.0,
+    866.0,
+    128.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_OVERLAY",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "path_border_tintable_002",
+   "layer": "world_layer_base",
+   "count": 12,
+   "tris_total": 1400,
+   "tris_one": 232,
+   "draws": 12,
+   "mats": [
+    "materials/overlays/path_border_tintable_002.vmat"
+   ],
+   "size": [
+    710.0,
+    189.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_OVERLAY",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "camp_marking002",
+   "layer": "world_layer_base",
+   "count": 42,
+   "tris_total": 4958,
+   "tris_one": 383,
+   "draws": 42,
+   "mats": [
+    "materials/overlays/camp_marking002.vmat"
+   ],
+   "size": [
+    390.0,
+    56.0,
+    1.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_OVERLAY",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "camp_marking003",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 404,
+   "tris_one": 404,
+   "draws": 1,
+   "mats": [
+    "materials/overlays/camp_marking003.vmat"
+   ],
+   "size": [
+    1098.0,
+    1119.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALLOW_LIGHTING_ON_TRANSLUCENT",
+    "F_OVERLAY",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "bad_puddle_lava_00",
+   "layer": "world_layer_base",
+   "count": 18,
+   "tris_total": 1968,
+   "tris_one": 324,
+   "draws": 18,
+   "mats": [
+    "materials/overlays/bad_puddle_lava_00.vmat"
+   ],
+   "size": [
+    855.0,
+    838.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_OVERLAY",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "good_base_stone001",
+   "layer": "world_layer_base",
+   "count": 2,
+   "tris_total": 167,
+   "tris_one": 137,
+   "draws": 2,
+   "mats": [
+    "materials/overlays/good_base_stone001.vmat"
+   ],
+   "size": [
+    358.0,
+    450.0,
+    4.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_OVERLAY",
+    "F_PARALLAX_MAP",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "ti01",
+   "layer": "world_layer_base",
+   "count": 6,
+   "tris_total": 823,
+   "tris_one": 413,
+   "draws": 6,
+   "mats": [
+    "materials/overlays/aegis/ti01.vmat"
+   ],
+   "size": [
+    323.0,
+    324.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_OVERLAY",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "camp_fire_pit001",
+   "layer": "world_layer_base",
+   "count": 2,
+   "tris_total": 1609,
+   "tris_one": 1508,
+   "draws": 2,
+   "mats": [
+    "materials/overlays/camp_fire_pit001.vmat"
+   ],
+   "size": [
+    425.0,
+    357.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_OVERLAY",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_radiant_000",
+   "layer": "world_layer_base",
+   "count": 81,
+   "tris_total": 37820,
+   "tris_one": 2137,
+   "draws": 81,
+   "mats": [
+    "materials/blends/mod_radiant_000.vmat"
+   ],
+   "size": [
+    1552.0,
+    552.0,
+    392.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_radiant_000 + mod_radiant_base_angled_000",
+   "layer": "world_layer_base",
+   "count": 4,
+   "tris_total": 1287,
+   "tris_one": 460,
+   "draws": 8,
+   "mats": [
+    "materials/blends/mod_radiant_000.vmat",
+    "materials/blends/mod_radiant_base_angled_000.vmat"
+   ],
+   "size": [
+    1120.0,
+    2622.0,
+    392.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_0",
+    "F_PARALLAX_MAP_ON_3",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_radiant_000 + mod_radiant_path_000",
+   "layer": "world_layer_base",
+   "count": 14,
+   "tris_total": 3110,
+   "tris_one": 600,
+   "draws": 29,
+   "mats": [
+    "materials/blends/mod_radiant_000.vmat",
+    "materials/blends/mod_radiant_path_000.vmat"
+   ],
+   "size": [
+    1896.0,
+    1324.0,
+    262.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_0",
+    "F_PARALLAX_MAP_ON_3",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_radiant_000 + mod_radiant_base_angled_000 + mod_radiant_path_000",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 237,
+   "tris_one": 237,
+   "draws": 3,
+   "mats": [
+    "materials/blends/mod_radiant_000.vmat",
+    "materials/blends/mod_radiant_base_angled_000.vmat",
+    "materials/blends/mod_radiant_path_000.vmat"
+   ],
+   "size": [
+    1216.0,
+    1792.0,
+    128.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_0",
+    "F_PARALLAX_MAP_ON_3",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_dire_000 + mod_dire_path_000 + mod_radiant_000 + mod_radiant_path_000 + mod_radiant_riverbed_path_000",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 255,
+   "tris_one": 255,
+   "draws": 6,
+   "mats": [
+    "materials/blends/mod_dire_000.vmat",
+    "materials/blends/mod_dire_path_000.vmat",
+    "materials/blends/mod_radiant_000.vmat",
+    "materials/blends/mod_radiant_path_000.vmat",
+    "materials/blends/mod_radiant_riverbed_path_000.vmat"
+   ],
+   "size": [
+    1312.0,
+    2208.0,
+    271.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_0",
+    "F_PARALLAX_MAP_ON_1",
+    "F_PARALLAX_MAP_ON_3",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_radiant_000 + mod_radiant_path_000 + mod_radiant_riverbed_path_000",
+   "layer": "world_layer_base",
+   "count": 4,
+   "tris_total": 1037,
+   "tris_one": 373,
+   "draws": 12,
+   "mats": [
+    "materials/blends/mod_radiant_000.vmat",
+    "materials/blends/mod_radiant_path_000.vmat",
+    "materials/blends/mod_radiant_riverbed_path_000.vmat"
+   ],
+   "size": [
+    2528.0,
+    1384.0,
+    384.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_0",
+    "F_PARALLAX_MAP_ON_3",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_radiant_000 + mod_radiant_riverbed_path_000",
+   "layer": "world_layer_base",
+   "count": 2,
+   "tris_total": 315,
+   "tris_one": 192,
+   "draws": 4,
+   "mats": [
+    "materials/blends/mod_radiant_000.vmat",
+    "materials/blends/mod_radiant_riverbed_path_000.vmat"
+   ],
+   "size": [
+    1280.0,
+    360.0,
+    128.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_radiant_000 + mod_radiant_base_angled_000 + mod_radiant_path_000 + mod_radiant_riverbed_path_000",
+   "layer": "world_layer_base",
+   "count": 2,
+   "tris_total": 587,
+   "tris_one": 304,
+   "draws": 8,
+   "mats": [
+    "materials/blends/mod_radiant_000.vmat",
+    "materials/blends/mod_radiant_base_angled_000.vmat",
+    "materials/blends/mod_radiant_path_000.vmat",
+    "materials/blends/mod_radiant_riverbed_path_000.vmat"
+   ],
+   "size": [
+    1776.0,
+    1504.0,
+    256.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_0",
+    "F_PARALLAX_MAP_ON_3",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_dire_000 + mod_radiant_000",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 206,
+   "tris_one": 206,
+   "draws": 2,
+   "mats": [
+    "materials/blends/mod_dire_000.vmat",
+    "materials/blends/mod_radiant_000.vmat"
+   ],
+   "size": [
+    880.0,
+    1404.0,
+    128.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_1",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_dire_000 + mod_dire_path_000 + mod_dire_riverbed_path_000 + mod_radiant_000 + mod_radiant_path_000 + mod_radiant_riverbed_path_000",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 214,
+   "tris_one": 214,
+   "draws": 6,
+   "mats": [
+    "materials/blends/mod_dire_000.vmat",
+    "materials/blends/mod_dire_path_000.vmat",
+    "materials/blends/mod_dire_riverbed_path_000.vmat",
+    "materials/blends/mod_radiant_000.vmat",
+    "materials/blends/mod_radiant_path_000.vmat",
+    "materials/blends/mod_radiant_riverbed_path_000.vmat"
+   ],
+   "size": [
+    1322.0,
+    1786.0,
+    256.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_0",
+    "F_PARALLAX_MAP_ON_1",
+    "F_PARALLAX_MAP_ON_3",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_dire_000 + mod_dire_path_000 + mod_dire_riverbed_path_000",
+   "layer": "world_layer_base",
+   "count": 6,
+   "tris_total": 1873,
+   "tris_one": 433,
+   "draws": 18,
+   "mats": [
+    "materials/blends/mod_dire_000.vmat",
+    "materials/blends/mod_dire_path_000.vmat",
+    "materials/blends/mod_dire_riverbed_path_000.vmat"
+   ],
+   "size": [
+    1248.0,
+    1640.0,
+    256.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_1",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_dire_000",
+   "layer": "world_layer_base",
+   "count": 87,
+   "tris_total": 33255,
+   "tris_one": 2645,
+   "draws": 87,
+   "mats": [
+    "materials/blends/mod_dire_000.vmat"
+   ],
+   "size": [
+    776.0,
+    116.0,
+    128.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_1",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_dire_000 + mod_dire_riverbed_path_000 + mod_radiant_000",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 93,
+   "tris_one": 93,
+   "draws": 3,
+   "mats": [
+    "materials/blends/mod_dire_000.vmat",
+    "materials/blends/mod_dire_riverbed_path_000.vmat",
+    "materials/blends/mod_radiant_000.vmat"
+   ],
+   "size": [
+    862.0,
+    970.0,
+    128.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_1",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_dire_000 + mod_radiant_000 + mod_radiant_dire_000",
+   "layer": "world_layer_base",
+   "count": 4,
+   "tris_total": 1025,
+   "tris_one": 449,
+   "draws": 12,
+   "mats": [
+    "materials/blends/mod_dire_000.vmat",
+    "materials/blends/mod_radiant_000.vmat",
+    "materials/blends/mod_radiant_dire_000.vmat"
+   ],
+   "size": [
+    2368.0,
+    1440.0,
+    715.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_1",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_dire_000 + mod_dire_riverbed_path_000 + mod_radiant_000 + mod_radiant_dire_000",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 719,
+   "tris_one": 719,
+   "draws": 4,
+   "mats": [
+    "materials/blends/mod_dire_000.vmat",
+    "materials/blends/mod_dire_riverbed_path_000.vmat",
+    "materials/blends/mod_radiant_000.vmat",
+    "materials/blends/mod_radiant_dire_000.vmat"
+   ],
+   "size": [
+    2436.0,
+    1280.0,
+    1024.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_1",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_dire_000 + mod_dire_path_000",
+   "layer": "world_layer_base",
+   "count": 17,
+   "tris_total": 3999,
+   "tris_one": 602,
+   "draws": 34,
+   "mats": [
+    "materials/blends/mod_dire_000.vmat",
+    "materials/blends/mod_dire_path_000.vmat"
+   ],
+   "size": [
+    114.0,
+    2108.0,
+    128.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_1",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_dire_000 + mod_radiant_000 + mod_radiant_dire_000 + mod_radiant_riverbed_path_000",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 169,
+   "tris_one": 169,
+   "draws": 4,
+   "mats": [
+    "materials/blends/mod_dire_000.vmat",
+    "materials/blends/mod_radiant_000.vmat",
+    "materials/blends/mod_radiant_dire_000.vmat",
+    "materials/blends/mod_radiant_riverbed_path_000.vmat"
+   ],
+   "size": [
+    1024.0,
+    572.0,
+    128.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_1",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_radiant_000 + mod_radiant_dire_000",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 11,
+   "tris_one": 11,
+   "draws": 2,
+   "mats": [
+    "materials/blends/mod_radiant_000.vmat",
+    "materials/blends/mod_radiant_dire_000.vmat"
+   ],
+   "size": [
+    96.0,
+    166.0,
+    120.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_dire_000 + mod_radiant_000 + mod_radiant_path_000 + mod_radiant_riverbed_path_000",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 211,
+   "tris_one": 211,
+   "draws": 4,
+   "mats": [
+    "materials/blends/mod_dire_000.vmat",
+    "materials/blends/mod_radiant_000.vmat",
+    "materials/blends/mod_radiant_path_000.vmat",
+    "materials/blends/mod_radiant_riverbed_path_000.vmat"
+   ],
+   "size": [
+    2356.0,
+    1440.0,
+    128.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_0",
+    "F_PARALLAX_MAP_ON_1",
+    "F_PARALLAX_MAP_ON_3",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_dire_000 + mod_dire_path_000 + mod_radiant_path_destruction_000",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 88,
+   "tris_one": 88,
+   "draws": 3,
+   "mats": [
+    "materials/blends/mod_dire_000.vmat",
+    "materials/blends/mod_dire_path_000.vmat",
+    "materials/blends/mod_radiant_path_destruction_000.vmat"
+   ],
+   "size": [
+    1052.0,
+    993.0,
+    128.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_1",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_dire_000 + mod_dire_path_000 + mod_dire_path_cracked_000 + mod_dire_riverbed_path_000",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 206,
+   "tris_one": 206,
+   "draws": 4,
+   "mats": [
+    "materials/blends/mod_dire_000.vmat",
+    "materials/blends/mod_dire_path_000.vmat",
+    "materials/blends/mod_dire_path_cracked_000.vmat",
+    "materials/blends/mod_dire_riverbed_path_000.vmat"
+   ],
+   "size": [
+    1344.0,
+    640.0,
+    128.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_1",
+    "F_PARALLAX_MAP_ON_3",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "water",
+   "model": "water_generic_000_slope",
+   "layer": "world_layer_base",
+   "count": 6,
+   "tris_total": 1360,
+   "tris_one": 320,
+   "draws": 6,
+   "mats": [
+    "materials/water/water_generic_000_slope.vmat"
+   ],
+   "size": [
+    256.0,
+    512.0,
+    128.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "water_dota.vfx"
+   ],
+   "flags": [
+    "F_FLOW_NORMALS",
+    "F_FORCE_FOG_OVERRIDE",
+    "F_USE_FOG_COLOR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "water",
+   "model": "riverflow",
+   "layer": "world_layer_base",
+   "count": 82,
+   "tris_total": 840,
+   "tris_one": 33,
+   "draws": 82,
+   "mats": [
+    "materials/models/effects/riverflow.vmat"
+   ],
+   "size": [
+    1082.0,
+    238.0,
+    21.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ADDITIVE_BLEND",
+    "F_PAINT_VERTEX_COLORS",
+    "F_RENDER_BACKFACES",
+    "F_SCROLL_UV",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "water",
+   "model": "water_flow",
+   "layer": "world_layer_base",
+   "count": 17,
+   "tris_total": 640,
+   "tris_one": 80,
+   "draws": 17,
+   "mats": [
+    "materials/water/water_flow.vmat"
+   ],
+   "size": [
+    288.0,
+    64.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ADDITIVE_BLEND",
+    "F_PAINT_VERTEX_COLORS",
+    "F_SCROLL_UV",
+    "F_TINT_MASK",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "water",
+   "model": "water_generic_000",
+   "layer": "world_layer_base",
+   "count": 83,
+   "tris_total": 2529,
+   "tris_one": 110,
+   "draws": 83,
+   "mats": [
+    "materials/water/water_generic_000.vmat"
+   ],
+   "size": [
+    1152.0,
+    192.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "water_dota.vfx"
+   ],
+   "flags": [
+    "F_FLOW_NORMALS",
+    "F_USE_FOG_COLOR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "water",
+   "model": "waterfall_00",
+   "layer": "world_layer_base",
+   "count": 8,
+   "tris_total": 238,
+   "tris_one": 34,
+   "draws": 8,
+   "mats": [
+    "materials/models/effects/waterfall_00.vmat"
+   ],
+   "size": [
+    277.0,
+    90.0,
+    140.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ADDITIVE_BLEND",
+    "F_ALLOW_LIGHTING_ON_TRANSLUCENT",
+    "F_RENDER_BACKFACES",
+    "F_SCROLL_UV",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "dota_nav_walkable",
+   "layer": "world_layer_base",
+   "count": 3,
+   "tris_total": 24,
+   "tris_one": 12,
+   "draws": 3,
+   "mats": [
+    "materials/tools/dota_nav_walkable.vmat"
+   ],
+   "size": [
+    224.0,
+    750.0,
+    136.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "stone_path009",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 251,
+   "tris_one": 251,
+   "draws": 1,
+   "mats": [
+    "materials/blends/stone_path009.vmat"
+   ],
+   "size": [
+    1087.0,
+    1198.0,
+    34.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_radiant_path_destruction_000",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 51,
+   "tris_one": 51,
+   "draws": 1,
+   "mats": [
+    "materials/blends/mod_radiant_path_destruction_000.vmat"
+   ],
+   "size": [
+    251.0,
+    251.0,
+    120.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/effects/fountain_dire_00.vmdl",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 536,
+   "tris_one": 536,
+   "draws": 1,
+   "mats": [
+    "materials/models/effects/fountain_dire_00.vmat"
+   ],
+   "size": [
+    589.0,
+    536.0,
+    123.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ADDITIVE_BLEND",
+    "F_ALPHA_ANGLE_POWER",
+    "F_RENDER_BACKFACES",
+    "F_SCROLL_UV",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/effects/fountain_radiant_00.vmdl",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 796,
+   "tris_one": 796,
+   "draws": 1,
+   "mats": [
+    "materials/models/effects/fountain_radiant_00.vmat"
+   ],
+   "size": [
+    1269.0,
+    830.0,
+    265.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ADDITIVE_BLEND",
+    "F_ALPHA_ANGLE_POWER",
+    "F_RENDER_BACKFACES",
+    "F_SCROLL_UV",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/effects/fountain_waterfall.vmdl",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 238,
+   "tris_one": 238,
+   "draws": 1,
+   "mats": [
+    "materials/models/effects/fountain_waterfall_00.vmat"
+   ],
+   "size": [
+    465.0,
+    435.0,
+    263.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ADDITIVE_BLEND",
+    "F_ALPHA_ANGLE_POWER",
+    "F_RENDER_BACKFACES",
+    "F_SCROLL_UV",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/effects/glow_00.vmdl",
+   "layer": "world_layer_base",
+   "count": 32,
+   "tris_total": 384,
+   "tris_one": 12,
+   "draws": 32,
+   "mats": [
+    "materials/models/effects/glow_00.vmat"
+   ],
+   "size": [
+    116.0,
+    361.0,
+    346.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ADDITIVE_BLEND",
+    "F_ALLOW_LIGHTING_ON_TRANSLUCENT",
+    "F_ALPHA_ANGLE_POWER",
+    "F_RENDER_BACKFACES",
+    "F_SCROLL_UV",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/effects/lily_pads_edge_00.vmdl",
+   "layer": "world_layer_base",
+   "count": 97,
+   "tris_total": 15520,
+   "tris_one": 160,
+   "draws": 97,
+   "mats": [
+    "materials/models/effects/water_edges_01.vmat"
+   ],
+   "size": [
+    267.0,
+    390.0,
+    4.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ADDITIVE_BLEND",
+    "F_ALLOW_LIGHTING_ON_TRANSLUCENT",
+    "F_RENDER_BACKFACES",
+    "F_SCROLL_UV",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/effects/radiant_lightrays.vmdl",
+   "layer": "world_layer_base",
+   "count": 40,
+   "tris_total": 1440,
+   "tris_one": 36,
+   "draws": 40,
+   "mats": [
+    "materials/models/effects/radiant_lightrays.vmat"
+   ],
+   "size": [
+    125.0,
+    639.0,
+    202.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ADDITIVE_BLEND",
+    "F_ALLOW_LIGHTING_ON_TRANSLUCENT",
+    "F_ALPHA_ANGLE_POWER",
+    "F_RENDER_BACKFACES",
+    "F_SCROLL_UV",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/effects/southriver_exit_water_00.vmdl",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 226,
+   "tris_one": 226,
+   "draws": 1,
+   "mats": [
+    "materials/models/effects/waterfall_00.vmat"
+   ],
+   "size": [
+    372.0,
+    315.0,
+    184.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ADDITIVE_BLEND",
+    "F_ALLOW_LIGHTING_ON_TRANSLUCENT",
+    "F_RENDER_BACKFACES",
+    "F_SCROLL_UV",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/effects/wardspot_00.vmdl",
+   "layer": "world_layer_base",
+   "count": 4,
+   "tris_total": 16,
+   "tris_one": 4,
+   "draws": 4,
+   "mats": [
+    "materials/models/effects/wardspot_00.vmat"
+   ],
+   "size": [
+    196.0,
+    188.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ADDITIVE_BLEND",
+    "F_ALLOW_LIGHTING_ON_TRANSLUCENT",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/effects/water_edges_00.vmdl",
+   "layer": "world_layer_base",
+   "count": 75,
+   "tris_total": 7200,
+   "tris_one": 96,
+   "draws": 75,
+   "mats": [
+    "materials/models/effects/water_edges_00.vmat"
+   ],
+   "size": [
+    86.0,
+    252.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ADDITIVE_BLEND",
+    "F_ALLOW_LIGHTING_ON_TRANSLUCENT",
+    "F_RENDER_BACKFACES",
+    "F_SCROLL_UV",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/effects/water_edges_00b.vmdl",
+   "layer": "world_layer_base",
+   "count": 61,
+   "tris_total": 5856,
+   "tris_one": 96,
+   "draws": 61,
+   "mats": [
+    "materials/models/effects/water_edges_00.vmat"
+   ],
+   "size": [
+    86.0,
+    252.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ADDITIVE_BLEND",
+    "F_ALLOW_LIGHTING_ON_TRANSLUCENT",
+    "F_RENDER_BACKFACES",
+    "F_SCROLL_UV",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/effects/water_edges_01.vmdl",
+   "layer": "world_layer_base",
+   "count": 37,
+   "tris_total": 3552,
+   "tris_one": 96,
+   "draws": 37,
+   "mats": [
+    "materials/models/effects/water_edges_00.vmat"
+   ],
+   "size": [
+    89.0,
+    273.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ADDITIVE_BLEND",
+    "F_ALLOW_LIGHTING_ON_TRANSLUCENT",
+    "F_RENDER_BACKFACES",
+    "F_SCROLL_UV",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/effects/water_edges_01b.vmdl",
+   "layer": "world_layer_base",
+   "count": 36,
+   "tris_total": 3456,
+   "tris_one": 96,
+   "draws": 36,
+   "mats": [
+    "materials/models/effects/water_edges_00.vmat"
+   ],
+   "size": [
+    89.0,
+    265.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ADDITIVE_BLEND",
+    "F_ALLOW_LIGHTING_ON_TRANSLUCENT",
+    "F_RENDER_BACKFACES",
+    "F_SCROLL_UV",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/effects/water_edges_02.vmdl",
+   "layer": "world_layer_base",
+   "count": 46,
+   "tris_total": 4416,
+   "tris_one": 96,
+   "draws": 46,
+   "mats": [
+    "materials/models/effects/water_edges_00.vmat"
+   ],
+   "size": [
+    90.0,
+    210.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ADDITIVE_BLEND",
+    "F_ALLOW_LIGHTING_ON_TRANSLUCENT",
+    "F_RENDER_BACKFACES",
+    "F_SCROLL_UV",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/effects/water_edges_02b.vmdl",
+   "layer": "world_layer_base",
+   "count": 26,
+   "tris_total": 2496,
+   "tris_one": 96,
+   "draws": 26,
+   "mats": [
+    "materials/models/effects/water_edges_00.vmat"
+   ],
+   "size": [
+    89.0,
+    225.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ADDITIVE_BLEND",
+    "F_ALLOW_LIGHTING_ON_TRANSLUCENT",
+    "F_RENDER_BACKFACES",
+    "F_SCROLL_UV",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/effects/water_edges_03.vmdl",
+   "layer": "world_layer_base",
+   "count": 11,
+   "tris_total": 1056,
+   "tris_one": 96,
+   "draws": 11,
+   "mats": [
+    "materials/models/effects/water_edges_00.vmat"
+   ],
+   "size": [
+    105.0,
+    269.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ADDITIVE_BLEND",
+    "F_ALLOW_LIGHTING_ON_TRANSLUCENT",
+    "F_RENDER_BACKFACES",
+    "F_SCROLL_UV",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/effects/water_edges_03b.vmdl",
+   "layer": "world_layer_base",
+   "count": 64,
+   "tris_total": 6144,
+   "tris_one": 96,
+   "draws": 64,
+   "mats": [
+    "materials/models/effects/water_edges_00.vmat"
+   ],
+   "size": [
+    103.0,
+    261.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ADDITIVE_BLEND",
+    "F_ALLOW_LIGHTING_ON_TRANSLUCENT",
+    "F_RENDER_BACKFACES",
+    "F_SCROLL_UV",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/effects/waterfall_contact_radial_01.vmdl",
+   "layer": "world_layer_base",
+   "count": 4,
+   "tris_total": 120,
+   "tris_one": 30,
+   "draws": 4,
+   "mats": [
+    "materials/models/effects/waterfall_mod_000a.vmat"
+   ],
+   "size": [
+    145.0,
+    334.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ADDITIVE_BLEND",
+    "F_ALLOW_LIGHTING_ON_TRANSLUCENT",
+    "F_RENDER_BACKFACES",
+    "F_SCROLL_UV",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/effects/waterfall_pour_splash_00.vmdl",
+   "layer": "world_layer_base",
+   "count": 6,
+   "tris_total": 48,
+   "tris_one": 8,
+   "draws": 6,
+   "mats": [
+    "materials/models/effects/waterfall_mod_000a.vmat"
+   ],
+   "size": [
+    48.0,
+    121.0,
+    133.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ADDITIVE_BLEND",
+    "F_ALLOW_LIGHTING_ON_TRANSLUCENT",
+    "F_RENDER_BACKFACES",
+    "F_SCROLL_UV",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/effects/web_dire_00.vmdl",
+   "layer": "world_layer_base",
+   "count": 55,
+   "tris_total": 110,
+   "tris_one": 2,
+   "draws": 55,
+   "mats": [
+    "materials/models/effects/web_fall_00.vmat"
+   ],
+   "size": [
+    0.0,
+    56.0,
+    121.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALLOW_LIGHTING_ON_TRANSLUCENT",
+    "F_RENDER_BACKFACES",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/effects/web_dire_01.vmdl",
+   "layer": "world_layer_base",
+   "count": 55,
+   "tris_total": 220,
+   "tris_one": 4,
+   "draws": 55,
+   "mats": [
+    "materials/models/effects/web_fall_00.vmat"
+   ],
+   "size": [
+    0.0,
+    145.0,
+    126.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALLOW_LIGHTING_ON_TRANSLUCENT",
+    "F_RENDER_BACKFACES",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/effects/web_dire_02.vmdl",
+   "layer": "world_layer_base",
+   "count": 54,
+   "tris_total": 216,
+   "tris_one": 4,
+   "draws": 54,
+   "mats": [
+    "materials/models/effects/web_fall_00.vmat"
+   ],
+   "size": [
+    0.0,
+    100.0,
+    202.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALLOW_LIGHTING_ON_TRANSLUCENT",
+    "F_RENDER_BACKFACES",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/props_consumables/balloons/frogling_balloon/water_creep_camp_fish_pot.vmdl",
+   "layer": "world_layer_base",
+   "count": 10,
+   "tris_total": 23340,
+   "tris_one": 2334,
+   "draws": 20,
+   "mats": [
+    "materials/models/props_debris/clay_pots_broken004.vmat",
+    "materials/models/props_structures/dead_fish.vmat"
+   ],
+   "size": [
+    88.0,
+    76.0,
+    87.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx",
+    "hero.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_DIFFUSE_WARP",
+    "F_MASKS_2",
+    "F_TRANSLUCENT",
+    "F_USE_STATUS_EFFECTS_PROXY"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/props_consumables/balloons/frogling_balloon/water_creep_camp_fish_trap.vmdl",
+   "layer": "world_layer_base",
+   "count": 16,
+   "tris_total": 139616,
+   "tris_one": 8726,
+   "draws": 32,
+   "mats": [
+    "materials/models/props_debris/water_creep_camp/water_creep_camp_fish_trap.vmat",
+    "materials/models/props_structures/dead_fish.vmat"
+   ],
+   "size": [
+    67.0,
+    63.0,
+    82.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx",
+    "hero.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_DIFFUSE_WARP",
+    "F_MASKS_2",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TRANSLUCENT",
+    "F_USE_STATUS_EFFECTS_PROXY"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/props_magic/vapors_white_001.vmdl",
+   "layer": "world_layer_base",
+   "count": 100,
+   "tris_total": 20200,
+   "tris_one": 202,
+   "draws": 100,
+   "mats": [
+    "materials/models/props_magic/vapor_white_001.vmat"
+   ],
+   "size": [
+    295.0,
+    157.0,
+    232.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ADDITIVE_BLEND",
+    "F_ALPHA_ANGLE_POWER",
+    "F_RENDER_BACKFACES",
+    "F_SCROLL_UV",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/props_magic/vapors_white_002.vmdl",
+   "layer": "world_layer_base",
+   "count": 9,
+   "tris_total": 1872,
+   "tris_one": 208,
+   "draws": 9,
+   "mats": [
+    "materials/models/props_magic/vapor_white_001.vmat"
+   ],
+   "size": [
+    500.0,
+    70.0,
+    264.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ADDITIVE_BLEND",
+    "F_ALPHA_ANGLE_POWER",
+    "F_RENDER_BACKFACES",
+    "F_SCROLL_UV",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/props_structures/cathedral001.vmdl",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 7572,
+   "tris_one": 7572,
+   "draws": 1,
+   "mats": [
+    "materials/models/props_structures/cathedral001.vmat"
+   ],
+   "size": [
+    401.0,
+    301.0,
+    320.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "hero.vfx"
+   ],
+   "flags": [
+    "F_MASKS_2"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/props_structures/crystal001_refract.vmdl",
+   "layer": "world_layer_base",
+   "count": 6,
+   "tris_total": 9594,
+   "tris_one": 1599,
+   "draws": 6,
+   "mats": [
+    "materials/models/props_structures/crystal001_refract.vmat"
+   ],
+   "size": [
+    117.0,
+    115.0,
+    198.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "crystal.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SEPARATE_INTERIOR_CUBE_MAP",
+    "F_SPECULAR_CUBE_MAP"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/props_structures/crystal002_refract.vmdl",
+   "layer": "world_layer_base",
+   "count": 6,
+   "tris_total": 9168,
+   "tris_one": 1528,
+   "draws": 6,
+   "mats": [
+    "materials/models/props_structures/crystal001_refract.vmat"
+   ],
+   "size": [
+    267.0,
+    191.0,
+    324.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "crystal.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SEPARATE_INTERIOR_CUBE_MAP",
+    "F_SPECULAR_CUBE_MAP"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/props_structures/crystal003_refract.vmdl",
+   "layer": "world_layer_base",
+   "count": 14,
+   "tris_total": 7476,
+   "tris_one": 534,
+   "draws": 14,
+   "mats": [
+    "materials/models/props_structures/crystal001_refract.vmat"
+   ],
+   "size": [
+    58.0,
+    58.0,
+    244.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "crystal.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SEPARATE_INTERIOR_CUBE_MAP",
+    "F_SPECULAR_CUBE_MAP"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/props_structures/crystal004_refract.vmdl",
+   "layer": "world_layer_base",
+   "count": 26,
+   "tris_total": 5278,
+   "tris_one": 203,
+   "draws": 26,
+   "mats": [
+    "materials/models/props_rock/crystal_02.vmat"
+   ],
+   "size": [
+    126.0,
+    131.0,
+    67.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "crystal.vfx"
+   ],
+   "flags": [
+    "F_SEPARATE_INTERIOR_CUBE_MAP",
+    "F_SPECULAR_CUBE_MAP"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/props_structures/crystal005_refract.vmdl",
+   "layer": "world_layer_base",
+   "count": 26,
+   "tris_total": 2288,
+   "tris_one": 88,
+   "draws": 26,
+   "mats": [
+    "materials/models/props_rock/crystal_02.vmat"
+   ],
+   "size": [
+    38.0,
+    46.0,
+    153.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "crystal.vfx"
+   ],
+   "flags": [
+    "F_SEPARATE_INTERIOR_CUBE_MAP",
+    "F_SPECULAR_CUBE_MAP"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/props_structures/ramp_ext_lft_001a.vmdl",
+   "layer": "world_layer_base",
+   "count": 23,
+   "tris_total": 49496,
+   "tris_one": 2152,
+   "draws": 46,
+   "mats": [
+    "materials/models/props_structures/temple_stairs001.vmat",
+    "materials/models/props_structures/temple_stairs_blocks001.vmat"
+   ],
+   "size": [
+    245.0,
+    251.0,
+    168.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/props_structures/ramp_ext_rt_001a.vmdl",
+   "layer": "world_layer_base",
+   "count": 27,
+   "tris_total": 58104,
+   "tris_one": 2152,
+   "draws": 54,
+   "mats": [
+    "materials/models/props_structures/temple_stairs001.vmat",
+    "materials/models/props_structures/temple_stairs_blocks001.vmat"
+   ],
+   "size": [
+    248.0,
+    251.0,
+    165.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/props_structures/ramp_ext_rt_002a.vmdl",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 2152,
+   "tris_one": 2152,
+   "draws": 2,
+   "mats": [
+    "materials/models/props_structures/temple_stairs001.vmat",
+    "materials/models/props_structures/temple_stairs_blocks001.vmat"
+   ],
+   "size": [
+    248.0,
+    251.0,
+    165.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/props_structures/ramp_int_lft_001a.vmdl",
+   "layer": "world_layer_base",
+   "count": 23,
+   "tris_total": 49496,
+   "tris_one": 2152,
+   "draws": 46,
+   "mats": [
+    "materials/models/props_structures/temple_stairs001.vmat",
+    "materials/models/props_structures/temple_stairs_blocks001.vmat"
+   ],
+   "size": [
+    257.0,
+    251.0,
+    168.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/props_structures/ramp_int_lft_002a.vmdl",
+   "layer": "world_layer_base",
+   "count": 4,
+   "tris_total": 8608,
+   "tris_one": 2152,
+   "draws": 8,
+   "mats": [
+    "materials/models/props_structures/temple_stairs001.vmat",
+    "materials/models/props_structures/temple_stairs_blocks001.vmat"
+   ],
+   "size": [
+    257.0,
+    267.0,
+    168.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/props_structures/ramp_int_rt_001a.vmdl",
+   "layer": "world_layer_base",
+   "count": 19,
+   "tris_total": 40888,
+   "tris_one": 2152,
+   "draws": 38,
+   "mats": [
+    "materials/models/props_structures/temple_stairs001.vmat",
+    "materials/models/props_structures/temple_stairs_blocks001.vmat"
+   ],
+   "size": [
+    259.0,
+    249.0,
+    168.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/props_structures/ramp_int_rt_002a.vmdl",
+   "layer": "world_layer_base",
+   "count": 3,
+   "tris_total": 6456,
+   "tris_one": 2152,
+   "draws": 6,
+   "mats": [
+    "materials/models/props_structures/temple_stairs001.vmat",
+    "materials/models/props_structures/temple_stairs_blocks001.vmat"
+   ],
+   "size": [
+    259.0,
+    267.0,
+    168.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/props_structures/ramp_wall_lft_001a.vmdl",
+   "layer": "world_layer_base",
+   "count": 13,
+   "tris_total": 42952,
+   "tris_one": 3304,
+   "draws": 26,
+   "mats": [
+    "materials/models/props_structures/temple_stairs001.vmat",
+    "materials/models/props_structures/temple_stairs_blocks001.vmat"
+   ],
+   "size": [
+    279.0,
+    263.0,
+    163.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/props_structures/ramp_wall_lft_001b.vmdl",
+   "layer": "world_layer_base",
+   "count": 20,
+   "tris_total": 45560,
+   "tris_one": 2278,
+   "draws": 40,
+   "mats": [
+    "materials/models/props_structures/temple_stairs001.vmat",
+    "materials/models/props_structures/temple_stairs_blocks001.vmat"
+   ],
+   "size": [
+    142.0,
+    256.0,
+    163.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/props_structures/ramp_wall_lft_002a.vmdl",
+   "layer": "world_layer_base",
+   "count": 8,
+   "tris_total": 26432,
+   "tris_one": 3304,
+   "draws": 16,
+   "mats": [
+    "materials/models/props_structures/temple_stairs001.vmat",
+    "materials/models/props_structures/temple_stairs_blocks001.vmat"
+   ],
+   "size": [
+    279.0,
+    287.0,
+    163.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/props_structures/ramp_wall_lft_002b.vmdl",
+   "layer": "world_layer_base",
+   "count": 2,
+   "tris_total": 4556,
+   "tris_one": 2278,
+   "draws": 4,
+   "mats": [
+    "materials/models/props_structures/temple_stairs001.vmat",
+    "materials/models/props_structures/temple_stairs_blocks001.vmat"
+   ],
+   "size": [
+    142.0,
+    279.0,
+    163.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/props_structures/ramp_wall_rt_001a.vmdl",
+   "layer": "world_layer_base",
+   "count": 12,
+   "tris_total": 38040,
+   "tris_one": 3170,
+   "draws": 24,
+   "mats": [
+    "materials/models/props_structures/temple_stairs001.vmat",
+    "materials/models/props_structures/temple_stairs_blocks001.vmat"
+   ],
+   "size": [
+    272.0,
+    260.0,
+    167.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/props_structures/ramp_wall_rt_001b.vmdl",
+   "layer": "world_layer_base",
+   "count": 21,
+   "tris_total": 53739,
+   "tris_one": 2559,
+   "draws": 42,
+   "mats": [
+    "materials/models/props_structures/temple_stairs001.vmat",
+    "materials/models/props_structures/temple_stairs_blocks001.vmat"
+   ],
+   "size": [
+    141.0,
+    256.0,
+    167.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/props_structures/ramp_wall_rt_002a.vmdl",
+   "layer": "world_layer_base",
+   "count": 8,
+   "tris_total": 25360,
+   "tris_one": 3170,
+   "draws": 16,
+   "mats": [
+    "materials/models/props_structures/temple_stairs001.vmat",
+    "materials/models/props_structures/temple_stairs_blocks001.vmat"
+   ],
+   "size": [
+    272.0,
+    274.0,
+    167.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/props_structures/ramp_wall_rt_002b.vmdl",
+   "layer": "world_layer_base",
+   "count": 2,
+   "tris_total": 5118,
+   "tris_one": 2559,
+   "draws": 4,
+   "mats": [
+    "materials/models/props_structures/temple_stairs001.vmat",
+    "materials/models/props_structures/temple_stairs_blocks001.vmat"
+   ],
+   "size": [
+    141.0,
+    274.0,
+    167.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/props_structures/statue_mystical001.vmdl",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 6425,
+   "tris_one": 6425,
+   "draws": 1,
+   "mats": [
+    "materials/models/props_structures/statue_mystical001.vmat"
+   ],
+   "size": [
+    131.0,
+    175.0,
+    278.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "hero.vfx"
+   ],
+   "flags": [
+    "F_MASKS_2"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/props_structures/stone_block004.vmdl",
+   "layer": "world_layer_base",
+   "count": 94,
+   "tris_total": 162056,
+   "tris_one": 1724,
+   "draws": 94,
+   "mats": [
+    "materials/models/props_structures/temple_stairs_blocks001.vmat"
+   ],
+   "size": [
+    66.0,
+    93.0,
+    273.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "path_border_tint_000",
+   "layer": "world_layer_dire_destruction",
+   "count": 5,
+   "tris_total": 3093,
+   "tris_one": 1649,
+   "draws": 5,
+   "mats": [
+    "materials/overlays/path_border_tint_000.vmat"
+   ],
+   "size": [
+    3777.0,
+    3757.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_OVERLAY",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "wagon_path_tintable_000",
+   "layer": "world_layer_dire_destruction",
+   "count": 11,
+   "tris_total": 2289,
+   "tris_one": 1283,
+   "draws": 11,
+   "mats": [
+    "materials/overlays/wagon_path_tintable_000.vmat"
+   ],
+   "size": [
+    330.0,
+    340.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_OVERLAY",
+    "F_PARALLAX_MAP",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "bad_base_stone001",
+   "layer": "world_layer_dire_destruction",
+   "count": 1,
+   "tris_total": 335,
+   "tris_one": 335,
+   "draws": 1,
+   "mats": [
+    "materials/overlays/bad_base_stone001.vmat"
+   ],
+   "size": [
+    2147.0,
+    2226.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_OVERLAY",
+    "F_PARALLAX_MAP",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "ground_edge001_tintable",
+   "layer": "world_layer_dire_destruction",
+   "count": 7,
+   "tris_total": 2216,
+   "tris_one": 1701,
+   "draws": 7,
+   "mats": [
+    "materials/overlays/ground_edge001_tintable.vmat"
+   ],
+   "size": [
+    3757.0,
+    3840.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_OVERLAY",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "bad_puddle_lava_00",
+   "layer": "world_layer_dire_destruction",
+   "count": 3,
+   "tris_total": 405,
+   "tris_one": 196,
+   "draws": 3,
+   "mats": [
+    "materials/overlays/bad_puddle_lava_00.vmat"
+   ],
+   "size": [
+    758.0,
+    1074.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_OVERLAY",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_dire_path_000 + mod_radiant_path_destruction_000",
+   "layer": "world_layer_dire_destruction",
+   "count": 5,
+   "tris_total": 796,
+   "tris_one": 224,
+   "draws": 10,
+   "mats": [
+    "materials/blends/mod_dire_path_000.vmat",
+    "materials/blends/mod_radiant_path_destruction_000.vmat"
+   ],
+   "size": [
+    893.0,
+    554.0,
+    1456.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_1",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "leaves_white000",
+   "layer": "world_layer_radiant_base",
+   "count": 3,
+   "tris_total": 390,
+   "tris_one": 196,
+   "draws": 3,
+   "mats": [
+    "materials/overlays/leaves_white000.vmat"
+   ],
+   "size": [
+    337.0,
+    54.0,
+    4.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_OVERLAY",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "petals_plumblossom_00",
+   "layer": "world_layer_radiant_base",
+   "count": 9,
+   "tris_total": 2495,
+   "tris_one": 1294,
+   "draws": 9,
+   "mats": [
+    "materials/overlays/petals_plumblossom_00.vmat"
+   ],
+   "size": [
+    2583.0,
+    702.0,
+    9.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_OVERLAY",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "ti01",
+   "layer": "world_layer_radiant_base",
+   "count": 3,
+   "tris_total": 273,
+   "tris_one": 92,
+   "draws": 3,
+   "mats": [
+    "materials/overlays/aegis/ti01.vmat"
+   ],
+   "size": [
+    396.0,
+    392.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_OVERLAY",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "wagon_path_tintable_000",
+   "layer": "world_layer_radiant_base",
+   "count": 2,
+   "tris_total": 560,
+   "tris_one": 344,
+   "draws": 2,
+   "mats": [
+    "materials/overlays/wagon_path_tintable_000.vmat"
+   ],
+   "size": [
+    496.0,
+    402.0,
+    34.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_OVERLAY",
+    "F_PARALLAX_MAP",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "ti01",
+   "layer": "world_layer_radiant_destruction",
+   "count": 2,
+   "tris_total": 518,
+   "tris_one": 428,
+   "draws": 2,
+   "mats": [
+    "materials/overlays/aegis/ti01.vmat"
+   ],
+   "size": [
+    286.0,
+    278.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_OVERLAY",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "good_base_stone001",
+   "layer": "world_layer_radiant_destruction",
+   "count": 1,
+   "tris_total": 99,
+   "tris_one": 99,
+   "draws": 1,
+   "mats": [
+    "materials/overlays/good_base_stone001.vmat"
+   ],
+   "size": [
+    478.0,
+    471.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_OVERLAY",
+    "F_PARALLAX_MAP",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "path_border_tintable_003",
+   "layer": "world_layer_radiant_destruction",
+   "count": 1,
+   "tris_total": 77,
+   "tris_one": 77,
+   "draws": 1,
+   "mats": [
+    "materials/overlays/path_border_tintable_003.vmat"
+   ],
+   "size": [
+    259.0,
+    553.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_OVERLAY",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "path_border_tint_000",
+   "layer": "world_layer_radiant_destruction",
+   "count": 1,
+   "tris_total": 2197,
+   "tris_one": 2197,
+   "draws": 1,
+   "mats": [
+    "materials/overlays/path_border_tint_000.vmat"
+   ],
+   "size": [
+    2484.0,
+    4006.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_OVERLAY",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_radiant_base_angled_000 + mod_radiant_path_000 + mod_radiant_path_destruction_000",
+   "layer": "world_layer_radiant_destruction",
+   "count": 5,
+   "tris_total": 1218,
+   "tris_one": 336,
+   "draws": 15,
+   "mats": [
+    "materials/blends/mod_radiant_base_angled_000.vmat",
+    "materials/blends/mod_radiant_path_000.vmat",
+    "materials/blends/mod_radiant_path_destruction_000.vmat"
+   ],
+   "size": [
+    1661.0,
+    1577.0,
+    132.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_0",
+    "F_PARALLAX_MAP_ON_3",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_radiant_path_000 + mod_radiant_path_destruction_000",
+   "layer": "world_layer_radiant_destruction",
+   "count": 1,
+   "tris_total": 223,
+   "tris_one": 223,
+   "draws": 2,
+   "mats": [
+    "materials/blends/mod_radiant_path_000.vmat",
+    "materials/blends/mod_radiant_path_destruction_000.vmat"
+   ],
+   "size": [
+    1750.0,
+    874.0,
+    132.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_0",
+    "F_PARALLAX_MAP_ON_3",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_radiant_base_angled_000 + mod_radiant_path_destruction_000",
+   "layer": "world_layer_radiant_destruction",
+   "count": 1,
+   "tris_total": 179,
+   "tris_one": 179,
+   "draws": 2,
+   "mats": [
+    "materials/blends/mod_radiant_base_angled_000.vmat",
+    "materials/blends/mod_radiant_path_destruction_000.vmat"
+   ],
+   "size": [
+    1594.0,
+    768.0,
+    132.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_0",
+    "F_PARALLAX_MAP_ON_3",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "ground_edge001_tintable",
+   "layer": "world_layer_dire_base",
+   "count": 5,
+   "tris_total": 2433,
+   "tris_one": 1488,
+   "draws": 5,
+   "mats": [
+    "materials/overlays/ground_edge001_tintable.vmat"
+   ],
+   "size": [
+    107.0,
+    54.0,
+    12.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_OVERLAY",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "path_border_tint_000",
+   "layer": "world_layer_dire_base",
+   "count": 4,
+   "tris_total": 2014,
+   "tris_one": 1976,
+   "draws": 4,
+   "mats": [
+    "materials/overlays/path_border_tint_000.vmat"
+   ],
+   "size": [
+    3975.0,
+    3958.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_OVERLAY",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "blood001",
+   "layer": "world_layer_dire_base",
+   "count": 5,
+   "tris_total": 168,
+   "tris_one": 56,
+   "draws": 5,
+   "mats": [
+    "materials/overlays/blood001.vmat"
+   ],
+   "size": [
+    178.0,
+    178.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_OVERLAY",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "blood002",
+   "layer": "world_layer_dire_base",
+   "count": 2,
+   "tris_total": 497,
+   "tris_one": 423,
+   "draws": 2,
+   "mats": [
+    "materials/overlays/blood002.vmat"
+   ],
+   "size": [
+    3388.0,
+    1843.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_OVERLAY",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "wagon_path_tintable_000",
+   "layer": "world_layer_dire_base",
+   "count": 9,
+   "tris_total": 1074,
+   "tris_one": 217,
+   "draws": 9,
+   "mats": [
+    "materials/overlays/wagon_path_tintable_000.vmat"
+   ],
+   "size": [
+    491.0,
+    465.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_OVERLAY",
+    "F_PARALLAX_MAP",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "bad_base_stone001",
+   "layer": "world_layer_dire_base",
+   "count": 1,
+   "tris_total": 334,
+   "tris_one": 334,
+   "draws": 1,
+   "mats": [
+    "materials/overlays/bad_base_stone001.vmat"
+   ],
+   "size": [
+    2147.0,
+    2098.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_OVERLAY",
+    "F_PARALLAX_MAP",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "bad_puddle_lava_00",
+   "layer": "world_layer_dire_base",
+   "count": 3,
+   "tris_total": 403,
+   "tris_one": 190,
+   "draws": 3,
+   "mats": [
+    "materials/overlays/bad_puddle_lava_00.vmat"
+   ],
+   "size": [
+    785.0,
+    844.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_OVERLAY",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "overlay",
+   "model": "petals_plumblossom_00",
+   "layer": "world_layer_dire_base",
+   "count": 2,
+   "tris_total": 102,
+   "tris_one": 98,
+   "draws": 2,
+   "mats": [
+    "materials/overlays/petals_plumblossom_00.vmat"
+   ],
+   "size": [
+    442.0,
+    418.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_OVERLAY",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "scene",
+   "model": "models/props_magic/vapors_white_001.vmdl",
+   "layer": "world_layer_dire_base",
+   "count": 6,
+   "tris_total": 1212,
+   "tris_one": 202,
+   "draws": 6,
+   "mats": [
+    "materials/models/props_magic/vapor_white_001.vmat"
+   ],
+   "size": [
+    295.0,
+    157.0,
+    232.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ADDITIVE_BLEND",
+    "F_ALPHA_ANGLE_POWER",
+    "F_RENDER_BACKFACES",
+    "F_SCROLL_UV",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "merged",
+   "model": "black",
+   "layer": "world_layer_base",
+   "count": 13,
+   "tris_total": 13353,
+   "tris_one": 1832,
+   "draws": 13,
+   "mats": [
+    "materials/dev/black.vmat"
+   ],
+   "size": [
+    19968.0,
+    20864.0,
+    3127.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_SOLID_COLOR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "dire_lava_tint_00",
+   "layer": "world_layer_base",
+   "count": 10,
+   "tris_total": 3644,
+   "tris_one": 1221,
+   "draws": 10,
+   "mats": [
+    "materials/blends/dire_lava_tint_00.vmat"
+   ],
+   "size": [
+    12269.0,
+    5844.0,
+    729.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "merged",
+   "model": "grass_clump_00a_brown",
+   "layer": "world_layer_base",
+   "count": 13,
+   "tris_total": 2844,
+   "tris_one": 516,
+   "draws": 13,
+   "mats": [
+    "materials/models/props_nature/grass_clump_00a_brown.vmat"
+   ],
+   "size": [
+    18551.0,
+    12952.0,
+    586.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "merged",
+   "model": "grass_clump_tintable_02",
+   "layer": "world_layer_base",
+   "count": 7,
+   "tris_total": 126,
+   "tris_one": 18,
+   "draws": 7,
+   "mats": [
+    "materials/models/props_nature/grass_clump_tintable_02.vmat"
+   ],
+   "size": [
+    15282.0,
+    11429.0,
+    521.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_dire_path_000",
+   "layer": "world_layer_base",
+   "count": 42,
+   "tris_total": 60658,
+   "tris_one": 4300,
+   "draws": 42,
+   "mats": [
+    "materials/blends/mod_dire_path_000.vmat"
+   ],
+   "size": [
+    18944.0,
+    13312.0,
+    896.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_1",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_dire_path_cracked_000",
+   "layer": "world_layer_base",
+   "count": 23,
+   "tris_total": 4360,
+   "tris_one": 1248,
+   "draws": 23,
+   "mats": [
+    "materials/blends/mod_dire_path_cracked_000.vmat"
+   ],
+   "size": [
+    17152.0,
+    10240.0,
+    512.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_1",
+    "F_PARALLAX_MAP_ON_3",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_dire_riverbed_path_000",
+   "layer": "world_layer_base",
+   "count": 20,
+   "tris_total": 12580,
+   "tris_one": 1980,
+   "draws": 20,
+   "mats": [
+    "materials/blends/mod_dire_riverbed_path_000.vmat"
+   ],
+   "size": [
+    18132.0,
+    12244.0,
+    256.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_radiant_base_angled_000",
+   "layer": "world_layer_base",
+   "count": 22,
+   "tris_total": 7223,
+   "tris_one": 2008,
+   "draws": 22,
+   "mats": [
+    "materials/blends/mod_radiant_base_angled_000.vmat"
+   ],
+   "size": [
+    15616.0,
+    11264.0,
+    516.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_0",
+    "F_PARALLAX_MAP_ON_3",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_radiant_dire_000",
+   "layer": "world_layer_base",
+   "count": 5,
+   "tris_total": 245,
+   "tris_one": 141,
+   "draws": 5,
+   "mats": [
+    "materials/blends/mod_radiant_dire_000.vmat"
+   ],
+   "size": [
+    17824.0,
+    7168.0,
+    512.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_radiant_dire_path_000",
+   "layer": "world_layer_base",
+   "count": 8,
+   "tris_total": 1072,
+   "tris_one": 520,
+   "draws": 8,
+   "mats": [
+    "materials/blends/mod_radiant_dire_path_000.vmat"
+   ],
+   "size": [
+    17728.0,
+    7424.0,
+    514.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_0",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_radiant_path_000",
+   "layer": "world_layer_base",
+   "count": 46,
+   "tris_total": 56222,
+   "tris_one": 3250,
+   "draws": 46,
+   "mats": [
+    "materials/blends/mod_radiant_path_000.vmat"
+   ],
+   "size": [
+    18944.0,
+    12800.0,
+    1280.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_0",
+    "F_PARALLAX_MAP_ON_3",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_radiant_riverbed_path_000",
+   "layer": "world_layer_base",
+   "count": 18,
+   "tris_total": 13733,
+   "tris_one": 2368,
+   "draws": 18,
+   "mats": [
+    "materials/blends/mod_radiant_riverbed_path_000.vmat"
+   ],
+   "size": [
+    18056.0,
+    11864.0,
+    260.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "merged",
+   "model": "props_generic_02",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 2700,
+   "tris_one": 2700,
+   "draws": 1,
+   "mats": [
+    "materials/models/props_structures/props_generic_02.vmat"
+   ],
+   "size": [
+    367.0,
+    803.0,
+    441.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_PAINT_VERTEX_COLORS",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "merged",
+   "model": "tile_stone_000_50",
+   "layer": "world_layer_base",
+   "count": 2,
+   "tris_total": 36,
+   "tris_one": 21,
+   "draws": 2,
+   "mats": [
+    "models/props_structures/tile_stone_000_50.vmat"
+   ],
+   "size": [
+    1302.0,
+    16533.0,
+    480.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "ancient_giant_skeleton",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 6987,
+   "tris_one": 6987,
+   "draws": 1,
+   "mats": [
+    "materials/models/props_structures/ancient_giant_skeleton.vmat"
+   ],
+   "size": [
+    680.0,
+    865.0,
+    305.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "bad_ancient_destruction_pit",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 5144,
+   "tris_one": 5144,
+   "draws": 1,
+   "mats": [
+    "materials/models/props_structures/bad_ancient_destruction_pit.vmat"
+   ],
+   "size": [
+    1550.0,
+    1334.0,
+    964.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "bad_chains001",
+   "layer": "world_layer_base",
+   "count": 8,
+   "tris_total": 7200,
+   "tris_one": 900,
+   "draws": 8,
+   "mats": [
+    "materials/models/props_debris/bad_chains001.vmat"
+   ],
+   "size": [
+    33.0,
+    44.0,
+    300.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "bad_shop001",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 7791,
+   "tris_one": 7791,
+   "draws": 1,
+   "mats": [
+    "materials/models/props_structures/bad_shop001.vmat"
+   ],
+   "size": [
+    1149.0,
+    1166.0,
+    1307.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "bad_sticks001",
+   "layer": "world_layer_base",
+   "count": 3,
+   "tris_total": 1170,
+   "tris_one": 390,
+   "draws": 3,
+   "mats": [
+    "materials/models/props_debris/bad_sticks001.vmat"
+   ],
+   "size": [
+    72.0,
+    266.0,
+    38.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "bad_wallstatue002a",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 3650,
+   "tris_one": 3650,
+   "draws": 1,
+   "mats": [
+    "materials/models/props_structures/bad_wallstatue002a.vmat"
+   ],
+   "size": [
+    226.0,
+    313.0,
+    524.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "bones_tintable_002",
+   "layer": "world_layer_base",
+   "count": 365,
+   "tris_total": 454638,
+   "tris_one": 1470,
+   "draws": 365,
+   "mats": [
+    "materials/models/props_bones/bones_tintable_002.vmat"
+   ],
+   "size": [
+    228.0,
+    209.0,
+    108.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "bridge_mines001",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 6533,
+   "tris_one": 6533,
+   "draws": 1,
+   "mats": [
+    "materials/models/props_mines/bridge_mines001.vmat"
+   ],
+   "size": [
+    379.0,
+    1099.0,
+    460.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "campfire_rocks001",
+   "layer": "world_layer_base",
+   "count": 2243,
+   "tris_total": 325188,
+   "tris_one": 1078,
+   "draws": 2243,
+   "mats": [
+    "materials/models/props_nature/campfire_rocks001.vmat"
+   ],
+   "size": [
+    656.0,
+    378.0,
+    55.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "candles001",
+   "layer": "world_layer_base",
+   "count": 108,
+   "tris_total": 31546,
+   "tris_one": 492,
+   "draws": 108,
+   "mats": [
+    "materials/models/props_debris/candles001.vmat"
+   ],
+   "size": [
+    62.0,
+    64.0,
+    41.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "clay_pots_broken003",
+   "layer": "world_layer_base",
+   "count": 8,
+   "tris_total": 4216,
+   "tris_one": 527,
+   "draws": 8,
+   "mats": [
+    "materials/models/props_debris/clay_pots_broken003.vmat"
+   ],
+   "size": [
+    93.0,
+    88.0,
+    97.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "cliff_wall001",
+   "layer": "world_layer_base",
+   "count": 103,
+   "tris_total": 107214,
+   "tris_one": 1518,
+   "draws": 103,
+   "mats": [
+    "materials/models/props_nature/cliff_wall001.vmat"
+   ],
+   "size": [
+    292.0,
+    453.0,
+    298.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "cliff_wall002",
+   "layer": "world_layer_base",
+   "count": 60,
+   "tris_total": 39282,
+   "tris_one": 810,
+   "draws": 60,
+   "mats": [
+    "materials/models/props_nature/cliff_wall002.vmat"
+   ],
+   "size": [
+    236.0,
+    357.0,
+    194.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "cliff_wall003",
+   "layer": "world_layer_base",
+   "count": 259,
+   "tris_total": 156426,
+   "tris_one": 722,
+   "draws": 259,
+   "mats": [
+    "materials/models/props_nature/cliff_wall003.vmat"
+   ],
+   "size": [
+    177.0,
+    391.0,
+    483.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "creep_camps001",
+   "layer": "world_layer_base",
+   "count": 2,
+   "tris_total": 3151,
+   "tris_one": 2461,
+   "draws": 2,
+   "mats": [
+    "materials/models/props_debris/creep_camps001.vmat"
+   ],
+   "size": [
+    231.0,
+    169.0,
+    100.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "crystal_01_color",
+   "layer": "world_layer_base",
+   "count": 5,
+   "tris_total": 440,
+   "tris_one": 88,
+   "draws": 5,
+   "mats": [
+    "materials/models/props_rock/crystal_01_color.vmat"
+   ],
+   "size": [
+    38.0,
+    46.0,
+    153.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "dark_statue",
+   "layer": "world_layer_base",
+   "count": 2,
+   "tris_total": 2876,
+   "tris_one": 2251,
+   "draws": 2,
+   "mats": [
+    "materials/models/props_structures/dark_statue/dark_statue.vmat"
+   ],
+   "size": [
+    200.0,
+    244.0,
+    344.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "dire_chain001_tint",
+   "layer": "world_layer_base",
+   "count": 80,
+   "tris_total": 20028,
+   "tris_one": 264,
+   "draws": 80,
+   "mats": [
+    "materials/models/props_debris/dire_chain001_tint.vmat"
+   ],
+   "size": [
+    17.0,
+    70.0,
+    116.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "dire_river_statue",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 19447,
+   "tris_one": 19447,
+   "draws": 1,
+   "mats": [
+    "materials/models/props_structures/dire_river_statue/dire_river_statue.vmat"
+   ],
+   "size": [
+    366.0,
+    482.0,
+    664.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "flowers_00",
+   "layer": "world_layer_base",
+   "count": 1148,
+   "tris_total": 68880,
+   "tris_one": 60,
+   "draws": 1148,
+   "mats": [
+    "materials/models/props_nature/flowers_00.vmat"
+   ],
+   "size": [
+    272.0,
+    305.0,
+    36.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "flowers_02",
+   "layer": "world_layer_base",
+   "count": 878,
+   "tris_total": 52680,
+   "tris_one": 60,
+   "draws": 878,
+   "mats": [
+    "materials/models/props_nature/flowers_02.vmat"
+   ],
+   "size": [
+    272.0,
+    305.0,
+    36.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "good_base_wall001",
+   "layer": "world_layer_base",
+   "count": 11,
+   "tris_total": 18528,
+   "tris_one": 2328,
+   "draws": 11,
+   "mats": [
+    "materials/models/props_structures/good_base_wall001.vmat"
+   ],
+   "size": [
+    300.0,
+    444.0,
+    1008.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "good_base_wall003",
+   "layer": "world_layer_base",
+   "count": 7,
+   "tris_total": 10238,
+   "tris_one": 1463,
+   "draws": 7,
+   "mats": [
+    "materials/models/props_structures/good_base_wall003.vmat"
+   ],
+   "size": [
+    106.0,
+    600.0,
+    228.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "good_base_wall004",
+   "layer": "world_layer_base",
+   "count": 7,
+   "tris_total": 3562,
+   "tris_one": 510,
+   "draws": 7,
+   "mats": [
+    "materials/models/props_structures/good_base_wall004.vmat"
+   ],
+   "size": [
+    72.0,
+    441.0,
+    462.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "good_shop001_items",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 11205,
+   "tris_one": 11205,
+   "draws": 1,
+   "mats": [
+    "materials/models/props_structures/good_shop001_items.vmat"
+   ],
+   "size": [
+    867.0,
+    688.0,
+    648.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "ground_rock001",
+   "layer": "world_layer_base",
+   "count": 24,
+   "tris_total": 16875,
+   "tris_one": 776,
+   "draws": 24,
+   "mats": [
+    "materials/models/props_nature/ground_rock001.vmat"
+   ],
+   "size": [
+    354.0,
+    364.0,
+    49.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "leanto_fur_color",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 1211,
+   "tris_one": 1211,
+   "draws": 1,
+   "mats": [
+    "materials/models/props_structures/leanto_fur_color.vmat"
+   ],
+   "size": [
+    205.0,
+    179.0,
+    207.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "leanto_sticks_color",
+   "layer": "world_layer_base",
+   "count": 12,
+   "tris_total": 18432,
+   "tris_one": 1536,
+   "draws": 12,
+   "mats": [
+    "materials/models/props_structures/leanto_sticks_color.vmat"
+   ],
+   "size": [
+    190.0,
+    178.0,
+    164.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "lily_flower_00",
+   "layer": "world_layer_base",
+   "count": 28,
+   "tris_total": 3790,
+   "tris_one": 248,
+   "draws": 28,
+   "mats": [
+    "materials/models/props_nature/lily_flower_00.vmat"
+   ],
+   "size": [
+    276.0,
+    478.0,
+    138.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_RENDER_BACKFACES"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "lily_pad001",
+   "layer": "world_layer_base",
+   "count": 5,
+   "tris_total": 80,
+   "tris_one": 16,
+   "draws": 5,
+   "mats": [
+    "materials/models/props_nature/lily_pad001.vmat"
+   ],
+   "size": [
+    184.0,
+    270.0,
+    5.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_RENDER_BACKFACES",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "liquid_pour_00",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 2554,
+   "tris_one": 2554,
+   "draws": 1,
+   "mats": [
+    "materials/models/effects/liquid_pour_00.vmat"
+   ],
+   "size": [
+    405.0,
+    743.0,
+    513.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_RENDER_BACKFACES",
+    "F_SCROLL_UV",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "log002",
+   "layer": "world_layer_base",
+   "count": 90,
+   "tris_total": 50040,
+   "tris_one": 556,
+   "draws": 90,
+   "mats": [
+    "materials/models/props_nature/log002.vmat"
+   ],
+   "size": [
+    37.0,
+    267.0,
+    48.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "mushrooms_wild_00",
+   "layer": "world_layer_base",
+   "count": 210,
+   "tris_total": 81480,
+   "tris_one": 388,
+   "draws": 210,
+   "mats": [
+    "materials/models/props_nature/mushrooms_wild_00.vmat"
+   ],
+   "size": [
+    41.0,
+    54.0,
+    63.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "neutral_creep_camp001",
+   "layer": "world_layer_base",
+   "count": 107,
+   "tris_total": 201149,
+   "tris_one": 3250,
+   "draws": 107,
+   "mats": [
+    "materials/models/props_debris/neutral_creep_camp001.vmat"
+   ],
+   "size": [
+    518.0,
+    312.0,
+    362.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ENABLE_WIND",
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "old_well_color",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 6496,
+   "tris_one": 6496,
+   "draws": 1,
+   "mats": [
+    "materials/models/props_structures/old_well_color.vmat"
+   ],
+   "size": [
+    255.0,
+    256.0,
+    260.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "petals_pink001",
+   "layer": "world_layer_base",
+   "count": 15,
+   "tris_total": 30,
+   "tris_one": 2,
+   "draws": 15,
+   "mats": [
+    "materials/models/props_nature/petals_pink001.vmat"
+   ],
+   "size": [
+    247.0,
+    83.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "plants001",
+   "layer": "world_layer_base",
+   "count": 999,
+   "tris_total": 80949,
+   "tris_one": 283,
+   "draws": 999,
+   "mats": [
+    "materials/models/props_nature/plants001.vmat"
+   ],
+   "size": [
+    275.0,
+    499.0,
+    242.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "present_color",
+   "layer": "world_layer_base",
+   "count": 6,
+   "tris_total": 1836,
+   "tris_one": 306,
+   "draws": 6,
+   "mats": [
+    "materials/models/props_winter/present_color.vmat"
+   ],
+   "size": [
+    86.0,
+    85.0,
+    112.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_RENDER_BACKFACES"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "radiant_barracks_pool001",
+   "layer": "world_layer_base",
+   "count": 4,
+   "tris_total": 10224,
+   "tris_one": 2556,
+   "draws": 4,
+   "mats": [
+    "materials/models/props_structures/radiant_barracks_pool001.vmat"
+   ],
+   "size": [
+    200.0,
+    260.0,
+    43.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "radiant_statue002",
+   "layer": "world_layer_base",
+   "count": 2,
+   "tris_total": 5956,
+   "tris_one": 2978,
+   "draws": 2,
+   "mats": [
+    "materials/models/props_structures/radiant_statue002.vmat"
+   ],
+   "size": [
+    159.0,
+    182.0,
+    272.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "radiant_tower_base002",
+   "layer": "world_layer_base",
+   "count": 2,
+   "tris_total": 3512,
+   "tris_one": 1756,
+   "draws": 2,
+   "mats": [
+    "materials/models/props_structures/radiant_tower_base002.vmat"
+   ],
+   "size": [
+    191.0,
+    191.0,
+    41.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "radiant_wall001",
+   "layer": "world_layer_base",
+   "count": 11,
+   "tris_total": 26620,
+   "tris_one": 2420,
+   "draws": 11,
+   "mats": [
+    "materials/models/props_structures/radiant_wall001.vmat"
+   ],
+   "size": [
+    50.0,
+    474.0,
+    641.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "river_rocks001",
+   "layer": "world_layer_base",
+   "count": 902,
+   "tris_total": 206628,
+   "tris_one": 238,
+   "draws": 902,
+   "mats": [
+    "materials/models/props_nature/river_rocks001.vmat"
+   ],
+   "size": [
+    119.0,
+    113.0,
+    49.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "riveredge_rock001a",
+   "layer": "world_layer_base",
+   "count": 2,
+   "tris_total": 914,
+   "tris_one": 457,
+   "draws": 2,
+   "mats": [
+    "materials/models/props_rock/riveredge_rock001a.vmat"
+   ],
+   "size": [
+    268.0,
+    442.0,
+    117.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "riveredge_rocks_small",
+   "layer": "world_layer_base",
+   "count": 3,
+   "tris_total": 2586,
+   "tris_one": 1238,
+   "draws": 3,
+   "mats": [
+    "materials/models/props_rock/riveredge_rocks_small.vmat"
+   ],
+   "size": [
+    304.0,
+    478.0,
+    120.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "rock_forest_04_cliff_mossy",
+   "layer": "world_layer_base",
+   "count": 2,
+   "tris_total": 9964,
+   "tris_one": 4982,
+   "draws": 2,
+   "mats": [
+    "models/heroes/dawnbreaker/debut/models/rocks/rock_forest/materials/rock_forest_04_cliff_mossy.vmat"
+   ],
+   "size": [
+    408.0,
+    315.0,
+    234.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "roots_radiant",
+   "layer": "world_layer_base",
+   "count": 2,
+   "tris_total": 2006,
+   "tris_one": 1003,
+   "draws": 2,
+   "mats": [
+    "materials/models/props_structures/roots/roots_radiant.vmat"
+   ],
+   "size": [
+    157.0,
+    127.0,
+    295.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "roots_radiant_leaves",
+   "layer": "world_layer_base",
+   "count": 3,
+   "tris_total": 452,
+   "tris_one": 320,
+   "draws": 3,
+   "mats": [
+    "materials/models/props_structures/roots/roots_radiant_leaves.vmat"
+   ],
+   "size": [
+    283.0,
+    305.0,
+    344.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_RENDER_BACKFACES",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "secretshop_dire001",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 6269,
+   "tris_one": 6269,
+   "draws": 1,
+   "mats": [
+    "materials/models/props_structures/secretshop_dire001.vmat"
+   ],
+   "size": [
+    416.0,
+    413.0,
+    332.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "secretshop_radiant001",
+   "layer": "world_layer_base",
+   "count": 1,
+   "tris_total": 7354,
+   "tris_one": 7354,
+   "draws": 1,
+   "mats": [
+    "materials/models/props_structures/secretshop_radiant001.vmat"
+   ],
+   "size": [
+    484.0,
+    659.0,
+    410.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "statue001",
+   "layer": "world_layer_base",
+   "count": 30,
+   "tris_total": 112950,
+   "tris_one": 3765,
+   "draws": 30,
+   "mats": [
+    "materials/models/props_structures/statue001.vmat"
+   ],
+   "size": [
+    160.0,
+    242.0,
+    566.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "stone_wall001",
+   "layer": "world_layer_base",
+   "count": 42,
+   "tris_total": 40638,
+   "tris_one": 1015,
+   "draws": 42,
+   "mats": [
+    "materials/models/props_structures/stone_wall001.vmat"
+   ],
+   "size": [
+    161.0,
+    70.0,
+    261.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "stone_wall002",
+   "layer": "world_layer_base",
+   "count": 22,
+   "tris_total": 21360,
+   "tris_one": 1016,
+   "draws": 22,
+   "mats": [
+    "materials/models/props_structures/stone_wall002.vmat"
+   ],
+   "size": [
+    127.0,
+    56.0,
+    172.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "stone_wall003",
+   "layer": "world_layer_base",
+   "count": 24,
+   "tris_total": 45012,
+   "tris_one": 2012,
+   "draws": 24,
+   "mats": [
+    "materials/models/props_structures/stone_wall003.vmat"
+   ],
+   "size": [
+    189.0,
+    71.0,
+    268.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "stone_wall004",
+   "layer": "world_layer_base",
+   "count": 7,
+   "tris_total": 9548,
+   "tris_one": 1364,
+   "draws": 7,
+   "mats": [
+    "materials/models/props_structures/stone_wall004.vmat"
+   ],
+   "size": [
+    105.0,
+    147.0,
+    261.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "temple_stairs001",
+   "layer": "world_layer_base",
+   "count": 965,
+   "tris_total": 429438,
+   "tris_one": 2484,
+   "draws": 965,
+   "mats": [
+    "materials/models/props_structures/temple_stairs001.vmat"
+   ],
+   "size": [
+    381.0,
+    355.0,
+    156.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "temple_stairs_blocks002",
+   "layer": "world_layer_base",
+   "count": 33,
+   "tris_total": 44517,
+   "tris_one": 1349,
+   "draws": 33,
+   "mats": [
+    "materials/models/props_structures/temple_stairs_blocks002.vmat"
+   ],
+   "size": [
+    96.0,
+    118.0,
+    231.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "torch001",
+   "layer": "world_layer_base",
+   "count": 4,
+   "tris_total": 3992,
+   "tris_one": 998,
+   "draws": 4,
+   "mats": [
+    "materials/models/props_structures/torch001.vmat"
+   ],
+   "size": [
+    50.0,
+    106.0,
+    172.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "tree_gnarly001",
+   "layer": "world_layer_base",
+   "count": 17,
+   "tris_total": 45866,
+   "tris_one": 2698,
+   "draws": 17,
+   "mats": [
+    "materials/models/props_tree/tree_gnarly001.vmat"
+   ],
+   "size": [
+    424.0,
+    444.0,
+    446.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "tree_oak_leaves_05",
+   "layer": "world_layer_base",
+   "count": 1319,
+   "tris_total": 99600,
+   "tris_one": 146,
+   "draws": 1319,
+   "mats": [
+    "materials/models/props_tree/tree_oak_leaves_05.vmat"
+   ],
+   "size": [
+    486.0,
+    261.0,
+    563.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "tree_oak_leaves_08",
+   "layer": "world_layer_base",
+   "count": 1055,
+   "tris_total": 84668,
+   "tris_one": 100,
+   "draws": 1055,
+   "mats": [
+    "materials/models/props_tree/tree_oak_leaves_08.vmat"
+   ],
+   "size": [
+    242.0,
+    261.0,
+    55.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "tree_oak_leaves_blank",
+   "layer": "world_layer_base",
+   "count": 8,
+   "tris_total": 16200,
+   "tris_one": 2025,
+   "draws": 8,
+   "mats": [
+    "materials/models/props_tree/tree_oak_leaves_blank.vmat"
+   ],
+   "size": [
+    343.0,
+    377.0,
+    191.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "universal_vines001",
+   "layer": "world_layer_base",
+   "count": 22,
+   "tris_total": 18629,
+   "tris_one": 1337,
+   "draws": 22,
+   "mats": [
+    "materials/models/props_structures/universal_vines001.vmat"
+   ],
+   "size": [
+    721.0,
+    747.0,
+    763.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "urn001",
+   "layer": "world_layer_base",
+   "count": 35,
+   "tris_total": 77105,
+   "tris_one": 2203,
+   "draws": 35,
+   "mats": [
+    "materials/models/props_structures/urn001.vmat"
+   ],
+   "size": [
+    64.0,
+    64.0,
+    100.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "urn002",
+   "layer": "world_layer_base",
+   "count": 67,
+   "tris_total": 100902,
+   "tris_one": 1506,
+   "draws": 67,
+   "mats": [
+    "materials/models/props_structures/urn002.vmat"
+   ],
+   "size": [
+    56.0,
+    60.0,
+    98.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "urn002b",
+   "layer": "world_layer_base",
+   "count": 17,
+   "tris_total": 22287,
+   "tris_one": 1311,
+   "draws": 17,
+   "mats": [
+    "materials/models/props_structures/urn002b.vmat"
+   ],
+   "size": [
+    57.0,
+    160.0,
+    245.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "water_creep_camp_huts",
+   "layer": "world_layer_base",
+   "count": 7,
+   "tris_total": 137438,
+   "tris_one": 19634,
+   "draws": 7,
+   "mats": [
+    "materials/models/props_debris/water_creep_camp/water_creep_camp_huts.vmat"
+   ],
+   "size": [
+    222.0,
+    179.0,
+    263.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "water_creep_camp_huts_dire",
+   "layer": "world_layer_base",
+   "count": 8,
+   "tris_total": 157072,
+   "tris_one": 19634,
+   "draws": 8,
+   "mats": [
+    "materials/models/props_debris/water_creep_camp/water_creep_camp_huts_dire.vmat"
+   ],
+   "size": [
+    222.0,
+    179.0,
+    263.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "water_creep_camp_lily_pads",
+   "layer": "world_layer_base",
+   "count": 14,
+   "tris_total": 232876,
+   "tris_one": 21348,
+   "draws": 14,
+   "mats": [
+    "materials/models/props_debris/water_creep_camp/water_creep_camp_lily_pads.vmat"
+   ],
+   "size": [
+    495.0,
+    480.0,
+    34.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "water_creep_camp_lily_pads_b",
+   "layer": "world_layer_base",
+   "count": 10,
+   "tris_total": 160,
+   "tris_one": 16,
+   "draws": 10,
+   "mats": [
+    "materials/models/props_debris/water_creep_camp/water_creep_camp_lily_pads_b.vmat"
+   ],
+   "size": [
+    231.0,
+    618.0,
+    9.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "water_creep_camp_lily_pads_b_dire",
+   "layer": "world_layer_base",
+   "count": 4,
+   "tris_total": 64,
+   "tris_one": 16,
+   "draws": 4,
+   "mats": [
+    "materials/models/props_debris/water_creep_camp/water_creep_camp_lily_pads_b_dire.vmat"
+   ],
+   "size": [
+    157.0,
+    282.0,
+    6.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "water_creep_camp_lily_pads_dire",
+   "layer": "world_layer_base",
+   "count": 14,
+   "tris_total": 239638,
+   "tris_one": 21348,
+   "draws": 14,
+   "mats": [
+    "materials/models/props_debris/water_creep_camp/water_creep_camp_lily_pads_dire.vmat"
+   ],
+   "size": [
+    495.0,
+    480.0,
+    34.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "water_creep_camp_torch",
+   "layer": "world_layer_base",
+   "count": 7,
+   "tris_total": 48279,
+   "tris_one": 6897,
+   "draws": 7,
+   "mats": [
+    "materials/models/props_debris/water_creep_camp/water_creep_camp_torch.vmat"
+   ],
+   "size": [
+    106.0,
+    89.0,
+    186.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "water_creep_camp_torch_dire",
+   "layer": "world_layer_base",
+   "count": 9,
+   "tris_total": 62073,
+   "tris_one": 6897,
+   "draws": 9,
+   "mats": [
+    "materials/models/props_debris/water_creep_camp/water_creep_camp_torch_dire.vmat"
+   ],
+   "size": [
+    106.0,
+    89.0,
+    186.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "waterfall_bridge_statue002_tintable",
+   "layer": "world_layer_base",
+   "count": 18,
+   "tris_total": 28512,
+   "tris_one": 1584,
+   "draws": 18,
+   "mats": [
+    "materials/models/props_structures/waterfall_bridge_statue002_tintable.vmat"
+   ],
+   "size": [
+    145.0,
+    382.0,
+    612.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "waterfall_hole_02_color",
+   "layer": "world_layer_base",
+   "count": 7,
+   "tris_total": 1540,
+   "tris_one": 220,
+   "draws": 7,
+   "mats": [
+    "materials/models/props_structures/waterfall_hole_02_color.vmat"
+   ],
+   "size": [
+    120.0,
+    256.0,
+    352.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "waterfall_hole_color",
+   "layer": "world_layer_base",
+   "count": 7,
+   "tris_total": 3304,
+   "tris_one": 472,
+   "draws": 7,
+   "mats": [
+    "materials/models/props_structures/waterfall_hole_color.vmat"
+   ],
+   "size": [
+    363.0,
+    589.0,
+    589.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "wood_fence001_tintable",
+   "layer": "world_layer_base",
+   "count": 11,
+   "tris_total": 2712,
+   "tris_one": 280,
+   "draws": 11,
+   "mats": [
+    "materials/models/props_debris/wood_fence001_tintable.vmat"
+   ],
+   "size": [
+    307.0,
+    247.0,
+    215.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "prop",
+   "model": "wood_walls001",
+   "layer": "world_layer_base",
+   "count": 5,
+   "tris_total": 2711,
+   "tris_one": 614,
+   "draws": 5,
+   "mats": [
+    "materials/models/props_mines/wood_walls001.vmat"
+   ],
+   "size": [
+    29.0,
+    263.0,
+    320.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "dire_lava",
+   "layer": "world_layer_dire_destruction",
+   "count": 1,
+   "tris_total": 512,
+   "tris_one": 512,
+   "draws": 1,
+   "mats": [
+    "materials/blends/dire_lava.vmat"
+   ],
+   "size": [
+    1024.0,
+    1024.0,
+    136.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_dire_path_000",
+   "layer": "world_layer_dire_destruction",
+   "count": 5,
+   "tris_total": 7298,
+   "tris_one": 1774,
+   "draws": 5,
+   "mats": [
+    "materials/blends/mod_dire_path_000.vmat"
+   ],
+   "size": [
+    4352.0,
+    4352.0,
+    24.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_1",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_dire_path_cracked_000",
+   "layer": "world_layer_dire_destruction",
+   "count": 3,
+   "tris_total": 576,
+   "tris_one": 224,
+   "draws": 3,
+   "mats": [
+    "materials/blends/mod_dire_path_cracked_000.vmat"
+   ],
+   "size": [
+    3072.0,
+    3328.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_1",
+    "F_PARALLAX_MAP_ON_3",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_radiant_path_destruction_000",
+   "layer": "world_layer_dire_destruction",
+   "count": 2,
+   "tris_total": 863,
+   "tris_one": 466,
+   "draws": 2,
+   "mats": [
+    "materials/blends/mod_radiant_path_destruction_000.vmat"
+   ],
+   "size": [
+    2159.0,
+    2304.0,
+    1456.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_radiant_base_angled_000",
+   "layer": "world_layer_radiant_base",
+   "count": 1,
+   "tris_total": 1248,
+   "tris_one": 1248,
+   "draws": 1,
+   "mats": [
+    "materials/blends/mod_radiant_base_angled_000.vmat"
+   ],
+   "size": [
+    2560.0,
+    2816.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_0",
+    "F_PARALLAX_MAP_ON_3",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_radiant_path_000",
+   "layer": "world_layer_radiant_base",
+   "count": 2,
+   "tris_total": 4960,
+   "tris_one": 3438,
+   "draws": 2,
+   "mats": [
+    "materials/blends/mod_radiant_path_000.vmat"
+   ],
+   "size": [
+    4096.0,
+    4096.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_0",
+    "F_PARALLAX_MAP_ON_3",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_radiant_base_angled_000",
+   "layer": "world_layer_radiant_destruction",
+   "count": 3,
+   "tris_total": 2582,
+   "tris_one": 1453,
+   "draws": 3,
+   "mats": [
+    "materials/blends/mod_radiant_base_angled_000.vmat"
+   ],
+   "size": [
+    2560.0,
+    2560.0,
+    13.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_0",
+    "F_PARALLAX_MAP_ON_3",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_radiant_path_000",
+   "layer": "world_layer_radiant_destruction",
+   "count": 8,
+   "tris_total": 6915,
+   "tris_one": 1717,
+   "draws": 8,
+   "mats": [
+    "materials/blends/mod_radiant_path_000.vmat"
+   ],
+   "size": [
+    4096.0,
+    4096.0,
+    12.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_0",
+    "F_PARALLAX_MAP_ON_3",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_radiant_path_destruction_000",
+   "layer": "world_layer_radiant_destruction",
+   "count": 3,
+   "tris_total": 2618,
+   "tris_one": 1017,
+   "draws": 3,
+   "mats": [
+    "materials/blends/mod_radiant_path_destruction_000.vmat"
+   ],
+   "size": [
+    3456.0,
+    3840.0,
+    128.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_dire_path_000",
+   "layer": "world_layer_dire_base",
+   "count": 2,
+   "tris_total": 6368,
+   "tris_one": 3488,
+   "draws": 2,
+   "mats": [
+    "materials/blends/mod_dire_path_000.vmat"
+   ],
+   "size": [
+    4352.0,
+    4352.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_1",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "ground",
+   "model": "mod_dire_path_cracked_000",
+   "layer": "world_layer_dire_base",
+   "count": 1,
+   "tris_total": 832,
+   "tris_one": 832,
+   "draws": 1,
+   "mats": [
+    "materials/blends/mod_dire_path_cracked_000.vmat"
+   ],
+   "size": [
+    3328.0,
+    3584.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "multiblend.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_PARALLAX_MAP_ON_1",
+    "F_PARALLAX_MAP_ON_3",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_WORLDSPACE_UVS"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:prop_dynamic_clientside",
+   "model": "models/props_nature/cattails001.vmdl",
+   "layer": "default_ents",
+   "count": 117,
+   "tris_total": 33111,
+   "tris_one": 283,
+   "draws": 117,
+   "mats": [
+    "materials/models/props_nature/plants001.vmat"
+   ],
+   "size": [
+    156.0,
+    139.0,
+    268.0
+   ],
+   "lods": 1,
+   "bones": 4,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:prop_dynamic_clientside",
+   "model": "models/props_nature/lily_pads001.vmdl",
+   "layer": "default_ents",
+   "count": 97,
+   "tris_total": 2134,
+   "tris_one": 22,
+   "draws": 97,
+   "mats": [
+    "materials/models/props_nature/plants001.vmat"
+   ],
+   "size": [
+    189.0,
+    338.0,
+    0.0
+   ],
+   "lods": 1,
+   "bones": 5,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ambient_creatures",
+   "model": "models/props_wildlife/wildlife_frog001.vmdl",
+   "layer": "default_ents",
+   "count": 12,
+   "tris_total": 3312,
+   "tris_one": 276,
+   "draws": 12,
+   "mats": [
+    "materials/models/props_wildlife/wildlife001.vmat"
+   ],
+   "size": [
+    47.0,
+    46.0,
+    25.0
+   ],
+   "lods": 1,
+   "bones": 21,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_RENDER_BACKFACES",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ambient_creatures",
+   "model": "models/props_wildlife/wildlife_fish005.vmdl",
+   "layer": "default_ents",
+   "count": 74,
+   "tris_total": 12136,
+   "tris_one": 164,
+   "draws": 74,
+   "mats": [
+    "materials/models/props_wildlife/wildlife001.vmat"
+   ],
+   "size": [
+    72.0,
+    53.0,
+    15.0
+   ],
+   "lods": 1,
+   "bones": 9,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_RENDER_BACKFACES",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ambient_creatures",
+   "model": "models/props_wildlife/wildlife_frog003.vmdl",
+   "layer": "default_ents",
+   "count": 20,
+   "tris_total": 5440,
+   "tris_one": 272,
+   "draws": 20,
+   "mats": [
+    "materials/models/props_wildlife/wildlife001.vmat"
+   ],
+   "size": [
+    39.0,
+    37.0,
+    20.0
+   ],
+   "lods": 1,
+   "bones": 6,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_RENDER_BACKFACES",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ambient_creatures",
+   "model": "models/props_wildlife/wildlife_birdsmall005.vmdl",
+   "layer": "default_ents",
+   "count": 22,
+   "tris_total": 7260,
+   "tris_one": 330,
+   "draws": 22,
+   "mats": [
+    "materials/models/props_wildlife/wildlife001.vmat"
+   ],
+   "size": [
+    32.0,
+    11.0,
+    18.0
+   ],
+   "lods": 1,
+   "bones": 9,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_RENDER_BACKFACES",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ambient_creatures",
+   "model": "models/props_wildlife/wildlife_ladybug001.vmdl",
+   "layer": "default_ents",
+   "count": 12,
+   "tris_total": 1056,
+   "tris_one": 88,
+   "draws": 12,
+   "mats": [
+    "materials/models/props_wildlife/wildlife001.vmat"
+   ],
+   "size": [
+    13.0,
+    17.0,
+    7.0
+   ],
+   "lods": 1,
+   "bones": 1,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_RENDER_BACKFACES",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ambient_creatures",
+   "model": "models/props_wildlife/wildlife_varmint003.vmdl",
+   "layer": "default_ents",
+   "count": 10,
+   "tris_total": 3920,
+   "tris_one": 392,
+   "draws": 10,
+   "mats": [
+    "materials/models/props_wildlife/wildlife_001.vmat"
+   ],
+   "size": [
+    97.0,
+    21.0,
+    26.0
+   ],
+   "lods": 1,
+   "bones": 8,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_tree",
+   "model": "models/props_tree/tree_pine_01.vmdl",
+   "layer": "default_ents",
+   "count": 469,
+   "tris_total": 651441,
+   "tris_one": 1389,
+   "draws": 1407,
+   "mats": [
+    "materials/models/props_tree/tree_pine_frond_00.vmat"
+   ],
+   "size": [
+    362.0,
+    340.0,
+    842.0
+   ],
+   "lods": 1,
+   "bones": 3,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ambient_creatures",
+   "model": "models/props_wildlife/wildlife_birdsmall004.vmdl",
+   "layer": "default_ents",
+   "count": 27,
+   "tris_total": 8910,
+   "tris_one": 330,
+   "draws": 27,
+   "mats": [
+    "materials/models/props_wildlife/wildlife001.vmat"
+   ],
+   "size": [
+    26.0,
+    9.0,
+    14.0
+   ],
+   "lods": 1,
+   "bones": 9,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_RENDER_BACKFACES",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ambient_creatures",
+   "model": "models/props_wildlife/wildlife_turtle001.vmdl",
+   "layer": "default_ents",
+   "count": 4,
+   "tris_total": 1312,
+   "tris_one": 328,
+   "draws": 4,
+   "mats": [
+    "materials/models/props_wildlife/wildlife001.vmat"
+   ],
+   "size": [
+    65.0,
+    42.0,
+    24.0
+   ],
+   "lods": 1,
+   "bones": 11,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_RENDER_BACKFACES",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ambient_creatures",
+   "model": "models/props_wildlife/wildlife_caterpillar001.vmdl",
+   "layer": "default_ents",
+   "count": 4,
+   "tris_total": 760,
+   "tris_one": 190,
+   "draws": 4,
+   "mats": [
+    "materials/models/props_wildlife/wildlife001.vmat"
+   ],
+   "size": [
+    20.0,
+    50.0,
+    14.0
+   ],
+   "lods": 1,
+   "bones": 7,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_RENDER_BACKFACES",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_tree",
+   "model": "models/props_tree/tree_oak_01.vmdl",
+   "layer": "default_ents",
+   "count": 130,
+   "tris_total": 288990,
+   "tris_one": 2223,
+   "draws": 390,
+   "mats": [
+    "materials/models/props_tree/tree_oak_leaves_00.vmat"
+   ],
+   "size": [
+    535.0,
+    562.0,
+    810.0
+   ],
+   "lods": 1,
+   "bones": 3,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_tree",
+   "model": "models/props_tree/tree_oak_01b.vmdl",
+   "layer": "default_ents",
+   "count": 222,
+   "tris_total": 451992,
+   "tris_one": 2036,
+   "draws": 666,
+   "mats": [
+    "materials/models/props_tree/tree_oak_leaves_00.vmat"
+   ],
+   "size": [
+    409.0,
+    429.0,
+    593.0
+   ],
+   "lods": 1,
+   "bones": 3,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_tree",
+   "model": "models/props_tree/tree_pine_02.vmdl",
+   "layer": "default_ents",
+   "count": 124,
+   "tris_total": 179924,
+   "tris_one": 1451,
+   "draws": 372,
+   "mats": [
+    "materials/models/props_tree/tree_pine_frond_00.vmat"
+   ],
+   "size": [
+    361.0,
+    372.0,
+    1221.0
+   ],
+   "lods": 1,
+   "bones": 3,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_tree",
+   "model": "models/props_tree/tree_pine_03b.vmdl",
+   "layer": "default_ents",
+   "count": 54,
+   "tris_total": 92988,
+   "tris_one": 1722,
+   "draws": 162,
+   "mats": [
+    "materials/models/props_tree/tree_pine_frond_00.vmat"
+   ],
+   "size": [
+    198.0,
+    164.0,
+    967.0
+   ],
+   "lods": 1,
+   "bones": 3,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_tree",
+   "model": "models/props_tree/tree_oak_02.vmdl",
+   "layer": "default_ents",
+   "count": 122,
+   "tris_total": 287676,
+   "tris_one": 2358,
+   "draws": 366,
+   "mats": [
+    "materials/models/props_tree/tree_oak_leaves_00.vmat"
+   ],
+   "size": [
+    607.0,
+    575.0,
+    934.0
+   ],
+   "lods": 1,
+   "bones": 3,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_tree",
+   "model": "models/props_tree/tree_cine_02_low.vmdl",
+   "layer": "default_ents",
+   "count": 8,
+   "tris_total": 34368,
+   "tris_one": 4296,
+   "draws": 16,
+   "mats": [
+    "materials/models/props_tree/tree_cine_02_low.vmat"
+   ],
+   "size": [
+    162.0,
+    142.0,
+    600.0
+   ],
+   "lods": 1,
+   "bones": 1,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_tree",
+   "model": "models/props_tree/tree_bamboo_02.vmdl",
+   "layer": "default_ents",
+   "count": 69,
+   "tris_total": 67758,
+   "tris_one": 982,
+   "draws": 207,
+   "mats": [
+    "materials/models/props_tree/tree_bamboo_leaves_01.vmat"
+   ],
+   "size": [
+    336.0,
+    312.0,
+    939.0
+   ],
+   "lods": 1,
+   "bones": 2,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:prop_dynamic_clientside",
+   "model": "models/props_debris/neutral_creep_camp001h.vmdl",
+   "layer": "default_ents",
+   "count": 35,
+   "tris_total": 89215,
+   "tris_one": 2549,
+   "draws": 35,
+   "mats": [
+    "materials/models/props_debris/neutral_creep_camp001.vmat"
+   ],
+   "size": [
+    148.0,
+    44.0,
+    347.0
+   ],
+   "lods": 1,
+   "bones": 9,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ENABLE_WIND",
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:prop_dynamic_clientside",
+   "model": "models/props_debris/neutral_creep_camp001b.vmdl",
+   "layer": "default_ents",
+   "count": 16,
+   "tris_total": 104960,
+   "tris_one": 6560,
+   "draws": 16,
+   "mats": [
+    "materials/models/props_debris/neutral_creep_camp001.vmat"
+   ],
+   "size": [
+    174.0,
+    376.0,
+    416.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ENABLE_WIND",
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_tree",
+   "model": "models/props_tree/tree_bamboo_01.vmdl",
+   "layer": "default_ents",
+   "count": 34,
+   "tris_total": 22576,
+   "tris_one": 664,
+   "draws": 102,
+   "mats": [
+    "materials/models/props_tree/tree_bamboo_leaves_01.vmat"
+   ],
+   "size": [
+    305.0,
+    352.0,
+    742.0
+   ],
+   "lods": 1,
+   "bones": 2,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:prop_dynamic_clientside",
+   "model": "models/props_teams/banner_radiant.vmdl",
+   "layer": "default_ents",
+   "count": 25,
+   "tris_total": 19800,
+   "tris_one": 792,
+   "draws": 50,
+   "mats": [
+    "materials/models/props_teams/bannerbase_radiant.vmat",
+    "materials/models/props_teams/team_banner_radiant.vmat"
+   ],
+   "size": [
+    21.0,
+    128.0,
+    458.0
+   ],
+   "lods": 1,
+   "bones": 7,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:prop_dynamic_clientside",
+   "model": "models/props_debris/neutral_creep_camp001e.vmdl",
+   "layer": "default_ents",
+   "count": 28,
+   "tris_total": 71036,
+   "tris_one": 2537,
+   "draws": 28,
+   "mats": [
+    "materials/models/props_debris/neutral_creep_camp001.vmat"
+   ],
+   "size": [
+    39.0,
+    85.0,
+    331.0
+   ],
+   "lods": 1,
+   "bones": 11,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ENABLE_WIND",
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:prop_dynamic_clientside",
+   "model": "models/props_teams/logo_radiant_default.vmdl",
+   "layer": "default_ents",
+   "count": 4,
+   "tris_total": 1024,
+   "tris_one": 256,
+   "draws": 8,
+   "mats": [
+    "materials/models/props_teams/logo_plate_round_00.vmat",
+    "materials/models/props_teams/team_logo_radiant.vmat"
+   ],
+   "size": [
+    398.0,
+    398.0,
+    28.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:prop_dynamic_clientside",
+   "model": "models/props_teams/banner_dire_small.vmdl",
+   "layer": "default_ents",
+   "count": 18,
+   "tris_total": 20520,
+   "tris_one": 1140,
+   "draws": 36,
+   "mats": [
+    "materials/models/props_teams/bannerbase_dire.vmat",
+    "materials/models/props_teams/team_banner_dire.vmat"
+   ],
+   "size": [
+    47.0,
+    164.0,
+    381.0
+   ],
+   "lods": 1,
+   "bones": 6,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_tree",
+   "model": "models/props_tree/dire_tree008.vmdl",
+   "layer": "default_ents",
+   "count": 219,
+   "tris_total": 626340,
+   "tris_one": 2860,
+   "draws": 657,
+   "mats": [
+    "materials/models/props_tree/dire_tree007_moss.vmat"
+   ],
+   "size": [
+    562.0,
+    562.0,
+    1220.0
+   ],
+   "lods": 1,
+   "bones": 1,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_RENDER_BACKFACES",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_tree",
+   "model": "models/props_tree/dire_tree004b.vmdl",
+   "layer": "default_ents",
+   "count": 277,
+   "tris_total": 490013,
+   "tris_one": 1769,
+   "draws": 831,
+   "mats": [
+    "materials/models/props_tree/dire_tree007c.vmat"
+   ],
+   "size": [
+    167.0,
+    195.0,
+    334.0
+   ],
+   "lods": 1,
+   "bones": 1,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_tree",
+   "model": "models/props_tree/dire_tree004.vmdl",
+   "layer": "default_ents",
+   "count": 323,
+   "tris_total": 578493,
+   "tris_one": 1791,
+   "draws": 969,
+   "mats": [
+    "materials/models/props_tree/dire_tree007c.vmat"
+   ],
+   "size": [
+    203.0,
+    220.0,
+    690.0
+   ],
+   "lods": 1,
+   "bones": 1,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_tree",
+   "model": "models/props_tree/dire_tree007.vmdl",
+   "layer": "default_ents",
+   "count": 170,
+   "tris_total": 493850,
+   "tris_one": 2905,
+   "draws": 510,
+   "mats": [
+    "materials/models/props_tree/dire_tree007_moss.vmat"
+   ],
+   "size": [
+    441.0,
+    509.0,
+    938.0
+   ],
+   "lods": 1,
+   "bones": 1,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_RENDER_BACKFACES",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ambient_creatures",
+   "model": "models/props_wildlife/wildlife_rat001.vmdl",
+   "layer": "default_ents",
+   "count": 5,
+   "tris_total": 2370,
+   "tris_one": 474,
+   "draws": 5,
+   "mats": [
+    "materials/models/props_wildlife/wildlife001.vmat"
+   ],
+   "size": [
+    32.0,
+    63.0,
+    17.0
+   ],
+   "lods": 1,
+   "bones": 8,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_RENDER_BACKFACES",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ambient_creatures",
+   "model": "models/props_wildlife/wildlife_millipede001.vmdl",
+   "layer": "default_ents",
+   "count": 10,
+   "tris_total": 3080,
+   "tris_one": 308,
+   "draws": 10,
+   "mats": [
+    "materials/models/props_wildlife/wildlife001.vmat"
+   ],
+   "size": [
+    24.0,
+    52.0,
+    10.0
+   ],
+   "lods": 1,
+   "bones": 9,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_RENDER_BACKFACES",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ambient_creatures",
+   "model": "models/props_wildlife/wildlife_spider001.vmdl",
+   "layer": "default_ents",
+   "count": 2,
+   "tris_total": 1036,
+   "tris_one": 518,
+   "draws": 2,
+   "mats": [
+    "materials/models/props_wildlife/wildlife001.vmat"
+   ],
+   "size": [
+    38.0,
+    32.0,
+    11.0
+   ],
+   "lods": 1,
+   "bones": 11,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_RENDER_BACKFACES",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:prop_dynamic_clientside",
+   "model": "models/props_teams/logo_dire_medium.vmdl",
+   "layer": "default_ents",
+   "count": 4,
+   "tris_total": 232,
+   "tris_one": 58,
+   "draws": 4,
+   "mats": [
+    "materials/models/props_teams/team_logo_dire.vmat"
+   ],
+   "size": [
+    198.0,
+    205.0,
+    8.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ambient_creatures",
+   "model": "models/props_wildlife/wildlife_hercules_beetle001.vmdl",
+   "layer": "default_ents",
+   "count": 5,
+   "tris_total": 2150,
+   "tris_one": 430,
+   "draws": 5,
+   "mats": [
+    "materials/models/props_wildlife/wildlife001.vmat"
+   ],
+   "size": [
+    42.0,
+    35.0,
+    16.0
+   ],
+   "lods": 1,
+   "bones": 7,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_RENDER_BACKFACES",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ambient_creatures",
+   "model": "models/props_wildlife/wildlife_snake001.vmdl",
+   "layer": "default_ents",
+   "count": 2,
+   "tris_total": 560,
+   "tris_one": 280,
+   "draws": 2,
+   "mats": [
+    "materials/models/props_wildlife/wildlife001.vmat"
+   ],
+   "size": [
+    176.0,
+    12.0,
+    8.0
+   ],
+   "lods": 1,
+   "bones": 11,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_RENDER_BACKFACES",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:prop_dynamic_clientside",
+   "model": "models/props_teams/logo_dire_small.vmdl",
+   "layer": "default_ents",
+   "count": 1,
+   "tris_total": 58,
+   "tris_one": 58,
+   "draws": 1,
+   "mats": [
+    "materials/models/props_teams/team_logo_dire.vmat"
+   ],
+   "size": [
+    128.0,
+    133.0,
+    8.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ambient_creatures",
+   "model": "models/props_wildlife/wildlife_birdsmall003.vmdl",
+   "layer": "default_ents",
+   "count": 4,
+   "tris_total": 1320,
+   "tris_one": 330,
+   "draws": 4,
+   "mats": [
+    "materials/models/props_wildlife/wildlife001.vmat"
+   ],
+   "size": [
+    32.0,
+    11.0,
+    18.0
+   ],
+   "lods": 1,
+   "bones": 9,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_RENDER_BACKFACES",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ambient_creatures",
+   "model": "models/props_wildlife/wildlife_fish004.vmdl",
+   "layer": "default_ents",
+   "count": 6,
+   "tris_total": 984,
+   "tris_one": 164,
+   "draws": 6,
+   "mats": [
+    "materials/models/props_wildlife/wildlife001.vmat"
+   ],
+   "size": [
+    71.0,
+    48.0,
+    14.0
+   ],
+   "lods": 1,
+   "bones": 10,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_RENDER_BACKFACES",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ambient_creatures",
+   "model": "models/props_wildlife/wildlife_fish001.vmdl",
+   "layer": "default_ents",
+   "count": 4,
+   "tris_total": 656,
+   "tris_one": 164,
+   "draws": 4,
+   "mats": [
+    "materials/models/props_wildlife/wildlife001.vmat"
+   ],
+   "size": [
+    48.0,
+    59.0,
+    15.0
+   ],
+   "lods": 1,
+   "bones": 7,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_RENDER_BACKFACES",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ambient_creatures",
+   "model": "models/props_wildlife/wildlife_fish003.vmdl",
+   "layer": "default_ents",
+   "count": 4,
+   "tris_total": 656,
+   "tris_one": 164,
+   "draws": 4,
+   "mats": [
+    "materials/models/props_wildlife/wildlife001.vmat"
+   ],
+   "size": [
+    40.0,
+    26.0,
+    12.0
+   ],
+   "lods": 1,
+   "bones": 9,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_RENDER_BACKFACES",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:prop_dynamic_clientside",
+   "model": "models/effects/waterfall_02.vmdl",
+   "layer": "default_ents",
+   "count": 1,
+   "tris_total": 1450,
+   "tris_one": 1450,
+   "draws": 1,
+   "mats": [
+    "materials/models/effects/waterfall_00.vmat"
+   ],
+   "size": [
+    832.0,
+    559.0,
+    1112.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ADDITIVE_BLEND",
+    "F_ALLOW_LIGHTING_ON_TRANSLUCENT",
+    "F_RENDER_BACKFACES",
+    "F_SCROLL_UV",
+    "F_SPECULAR",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_shop",
+   "model": "models/props_gameplay/shopkeeper_fountain/shopkeeper_fountain.vmdl",
+   "layer": "default_ents",
+   "count": 2,
+   "tris_total": 6044,
+   "tris_one": 3022,
+   "draws": 2,
+   "mats": [
+    "materials/models/props_gameplay/shopkeeper_fountain/shopkeeper_fountain_color.vmat"
+   ],
+   "size": [
+    128.0,
+    225.0,
+    224.0
+   ],
+   "lods": 2,
+   "bones": 54,
+   "error": null,
+   "shader": [
+    "hero.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_MASKS_1",
+    "F_MASKS_2",
+    "F_RENDER_BACKFACES"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_halloffame",
+   "model": "models/trophies/mesh/aegis_shield1.vmdl",
+   "layer": "default_ents",
+   "count": 2,
+   "tris_total": 3168,
+   "tris_one": 1584,
+   "draws": 2,
+   "mats": [
+    "materials/models/trophies/aegisshield/aegis_shield.vmat"
+   ],
+   "size": [
+    29.0,
+    125.0,
+    125.0
+   ],
+   "lods": 1,
+   "bones": 1,
+   "error": null,
+   "shader": [
+    "hero.vfx"
+   ],
+   "flags": [
+    "F_MASKS_1",
+    "F_MASKS_2",
+    "F_SPECULAR_CUBE_MAP"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:prop_dynamic",
+   "model": "models/props_gameplay/divine_sentinel/divine_sentinel.vmdl",
+   "layer": "default_ents",
+   "count": 2,
+   "tris_total": 19306,
+   "tris_one": 9653,
+   "draws": 4,
+   "mats": [
+    "materials/models/props_gameplay/divine_sentinel/pedastal/divine_sentinel_base.vmat",
+    "materials/models/props_gameplay/divine_sentinel/pedastal/divine_sentinel_base_dormant.vmat"
+   ],
+   "size": [
+    871.0,
+    839.0,
+    415.0
+   ],
+   "lods": 1,
+   "bones": 39,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:filter_activator_model",
+   "model": "models/props_gameplay/divine_sentinel/divine_sentinel_cube.vmdl",
+   "layer": "default_ents",
+   "count": 1,
+   "tris_total": 6132,
+   "tris_one": 6132,
+   "draws": 2,
+   "mats": [
+    "materials/models/props_gameplay/divine_sentinel/cube/divine_sentinel_cube.vmat",
+    "materials/models/props_gameplay/divine_sentinel/cube/divine_sentinel_cube_metal.vmat"
+   ],
+   "size": [
+    379.0,
+    382.0,
+    552.0
+   ],
+   "lods": 1,
+   "bones": 29,
+   "error": null,
+   "shader": [
+    "hero.vfx"
+   ],
+   "flags": [
+    "F_DETAIL",
+    "F_MASKS_1",
+    "F_MASKS_2",
+    "F_MASK_CUBE_MAP_BY_METALNESS",
+    "F_SPECULAR_CUBE_MAP",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:prop_dynamic_client_fadeout",
+   "model": "models/props_structures/dark_statue/dark_statue.vmdl",
+   "layer": "default_ents",
+   "count": 1,
+   "tris_total": 3435,
+   "tris_one": 3435,
+   "draws": 1,
+   "mats": [
+    "materials/models/props_structures/dark_statue/dark_statue.vmat"
+   ],
+   "size": [
+    215.0,
+    250.0,
+    653.0
+   ],
+   "lods": 1,
+   "bones": 1,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:prop_dynamic_clientside",
+   "model": "models/props_structures/dire_river_statue/dire_river_statue.vmdl",
+   "layer": "default_ents",
+   "count": 1,
+   "tris_total": 19447,
+   "tris_one": 19447,
+   "draws": 1,
+   "mats": [
+    "materials/models/props_structures/dire_river_statue/dire_river_statue.vmat"
+   ],
+   "size": [
+    366.0,
+    482.0,
+    664.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_fountain",
+   "model": "models/props_structures/dire_fountain002.vmdl",
+   "layer": "default_ents",
+   "count": 1,
+   "tris_total": 3834,
+   "tris_one": 3834,
+   "draws": 1,
+   "mats": [
+    "materials/models/props_structures/dire_fountain002.vmat"
+   ],
+   "size": [
+    428.0,
+    429.0,
+    175.0
+   ],
+   "lods": 1,
+   "bones": 1,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_fountain",
+   "model": "models/props_structures/radiant_fountain002.vmdl",
+   "layer": "default_ents",
+   "count": 1,
+   "tris_total": 4902,
+   "tris_one": 4902,
+   "draws": 1,
+   "mats": [
+    "materials/models/props_structures/radiant_fountain002.vmat"
+   ],
+   "size": [
+    304.0,
+    377.0,
+    180.0
+   ],
+   "lods": 1,
+   "bones": 1,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_shop",
+   "model": "models/heroes/shopkeeper_dire/shopkeeper_dire.vmdl",
+   "layer": "default_ents",
+   "count": 1,
+   "tris_total": 3824,
+   "tris_one": 3824,
+   "draws": 1,
+   "mats": [
+    "materials/models/props_gameplay/secretshopkeeper_dire/secretshopkeeper_dire_color.vmat"
+   ],
+   "size": [
+    108.0,
+    151.0,
+    239.0
+   ],
+   "lods": 1,
+   "bones": 113,
+   "error": null,
+   "shader": [
+    "hero.vfx"
+   ],
+   "flags": [
+    "F_DIFFUSE_WARP",
+    "F_MASKS_1",
+    "F_MASKS_2"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_neutral_item_stash",
+   "model": "models/props_gameplay/neutral_stash.vmdl",
+   "layer": "default_ents",
+   "count": 2,
+   "tris_total": 6260,
+   "tris_one": 3130,
+   "draws": 2,
+   "mats": [
+    "materials/models/props_gameplay/neutral_stash_box.vmat"
+   ],
+   "size": [
+    148.0,
+    216.0,
+    224.0
+   ],
+   "lods": 1,
+   "bones": 4,
+   "error": null,
+   "shader": [
+    "hero.vfx"
+   ],
+   "flags": [
+    "F_MASKS_1",
+    "F_MASKS_2",
+    "F_SPECULAR_CUBE_MAP"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:prop_dynamic_clientside",
+   "model": "models/creeps/neutral_creeps/n_creep_forest_trolls/neutral_stash_troll.vmdl",
+   "layer": "default_ents",
+   "count": 2,
+   "tris_total": 6800,
+   "tris_one": 3400,
+   "draws": 4,
+   "mats": [
+    "materials/models/creeps/neutral_creeps/neutral_stash_troll_bag.vmat",
+    "materials/models/creeps/neutral_creeps/neutral_troll_a.vmat"
+   ],
+   "size": [
+    114.0,
+    110.0,
+    174.0
+   ],
+   "lods": 1,
+   "bones": 43,
+   "error": null,
+   "shader": [
+    "hero.vfx"
+   ],
+   "flags": [
+    "F_MASKS_1",
+    "F_MASKS_2",
+    "F_USE_STATUS_EFFECTS_PROXY"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:prop_dynamic_clientside",
+   "model": "models/creeps/neutral_creeps/n_creep_centaur_lrg/neutral_stash_centaur.vmdl",
+   "layer": "default_ents",
+   "count": 2,
+   "tris_total": 19206,
+   "tris_one": 9603,
+   "draws": 4,
+   "mats": [
+    "materials/models/creeps/neutral_creeps/n_creep_centaur_conqueror/n_creep_centaur_conqueror.vmat",
+    "materials/models/props_gameplay/neutral_stash_centaur_gear.vmat"
+   ],
+   "size": [
+    234.0,
+    147.0,
+    236.0
+   ],
+   "lods": 1,
+   "bones": 48,
+   "error": null,
+   "shader": [
+    "hero.vfx"
+   ],
+   "flags": [
+    "F_DETAIL",
+    "F_DIFFUSE_WARP",
+    "F_MASKS_1",
+    "F_MASKS_2",
+    "F_USE_STATUS_EFFECTS_PROXY"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_shop",
+   "model": "models/heroes/shopkeeper/shopkeeper.vmdl",
+   "layer": "default_ents",
+   "count": 1,
+   "tris_total": 6663,
+   "tris_one": 6663,
+   "draws": 2,
+   "mats": [
+    "materials/models/heroes/shopkeeper/shopkeeper.vmat",
+    "materials/models/heroes/shopkeeper/shopkeeper_weapon.vmat"
+   ],
+   "size": [
+    155.0,
+    206.0,
+    316.0
+   ],
+   "lods": 2,
+   "bones": 114,
+   "error": null,
+   "shader": [
+    "hero.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_DIFFUSE_WARP",
+    "F_MASKS_1",
+    "F_MASKS_2",
+    "F_MORPH_SUPPORTED",
+    "F_RENDER_BACKFACES",
+    "F_USE_STATUS_EFFECTS_PROXY"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:prop_dynamic_clientside",
+   "model": "models/props_structures/secretshop_radiant002_flag.vmdl",
+   "layer": "default_ents",
+   "count": 4,
+   "tris_total": 320,
+   "tris_one": 80,
+   "draws": 4,
+   "mats": [
+    "materials/models/props_structures/secretshop_radiant001.vmat"
+   ],
+   "size": [
+    0.0,
+    80.0,
+    32.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:npc_dota_lantern",
+   "model": "models/props_gameplay/lantern/lantern_of_sight.vmdl",
+   "layer": "default_ents",
+   "count": 10,
+   "tris_total": 83620,
+   "tris_one": 8362,
+   "draws": 10,
+   "mats": [
+    "materials/models/props_gameplay/lantern_of_sight_neutral.vmat"
+   ],
+   "size": [
+    102.0,
+    102.0,
+    206.0
+   ],
+   "lods": 1,
+   "bones": 77,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:npc_dota_xp_fountain",
+   "model": "models/props_structures/xp_shrine/xp_shrine.vmdl",
+   "layer": "default_ents",
+   "count": 2,
+   "tris_total": 138472,
+   "tris_one": 69236,
+   "draws": 6,
+   "mats": [
+    "materials/models/props_structures/xp_shrine/xp_shrine.vmat",
+    "materials/models/props_structures/xp_shrine/xp_shrine_ground.vmat"
+   ],
+   "size": [
+    449.0,
+    454.0,
+    348.0
+   ],
+   "lods": 1,
+   "bones": 11,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:npc_dota_tower",
+   "model": "models/props_structures/radiant_tower002.vmdl",
+   "layer": "default_ents",
+   "count": 11,
+   "tris_total": 62711,
+   "tris_one": 5701,
+   "draws": 22,
+   "mats": [
+    "materials/models/props_structures/radiant_tower002.vmat",
+    "materials/models/props_structures/radiant_tower_base002.vmat"
+   ],
+   "size": [
+    137.0,
+    134.0,
+    355.0
+   ],
+   "lods": 1,
+   "bones": 2,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:npc_dota_barracks",
+   "model": "models/props_structures/radiant_melee_barracks001.vmdl",
+   "layer": "default_ents",
+   "count": 3,
+   "tris_total": 12243,
+   "tris_one": 4081,
+   "draws": 9,
+   "mats": [
+    "materials/models/props_structures/radiant_melee_barracks001.vmat",
+    "materials/models/props_structures/roots/roots_radiant.vmat",
+    "materials/models/props_structures/roots/roots_radiant_leaves.vmat"
+   ],
+   "size": [
+    400.0,
+    451.0,
+    232.0
+   ],
+   "lods": 1,
+   "bones": 1,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_RENDER_BACKFACES",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:npc_dota_barracks",
+   "model": "models/props_structures/radiant_ranged_barracks001.vmdl",
+   "layer": "default_ents",
+   "count": 3,
+   "tris_total": 21762,
+   "tris_one": 7254,
+   "draws": 9,
+   "mats": [
+    "materials/models/props_structures/radiant_ranged_barracks001.vmat",
+    "materials/models/props_structures/roots/roots_radiant.vmat",
+    "materials/models/props_structures/roots/roots_radiant_leaves.vmat"
+   ],
+   "size": [
+    444.0,
+    338.0,
+    349.0
+   ],
+   "lods": 1,
+   "bones": 1,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_RENDER_BACKFACES",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:npc_dota_barracks",
+   "model": "models/props_structures/dire_barracks_melee001.vmdl",
+   "layer": "default_ents",
+   "count": 3,
+   "tris_total": 11820,
+   "tris_one": 3940,
+   "draws": 3,
+   "mats": [
+    "materials/models/props_structures/dire_barracks_melee001.vmat"
+   ],
+   "size": [
+    460.0,
+    316.0,
+    260.0
+   ],
+   "lods": 1,
+   "bones": 1,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:npc_dota_barracks",
+   "model": "models/props_structures/dire_barracks_ranged001.vmdl",
+   "layer": "default_ents",
+   "count": 3,
+   "tris_total": 13740,
+   "tris_one": 4580,
+   "draws": 3,
+   "mats": [
+    "materials/models/props_structures/dire_barracks_ranged001.vmat"
+   ],
+   "size": [
+    440.0,
+    349.0,
+    354.0
+   ],
+   "lods": 1,
+   "bones": 1,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:npc_dota_fort",
+   "model": "models/props_structures/dire_ancient_base001.vmdl",
+   "layer": "default_ents",
+   "count": 1,
+   "tris_total": 17996,
+   "tris_one": 17996,
+   "draws": 2,
+   "mats": [
+    "materials/models/props_structures/dire_ancient_base001.vmat",
+    "materials/models/props_structures/dire_ancient_pillar001.vmat"
+   ],
+   "size": [
+    780.0,
+    857.0,
+    612.0
+   ],
+   "lods": 1,
+   "bones": 1,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:prop_dynamic",
+   "model": "models/props_structures/bad_ancient_destruction_camera.vmdl",
+   "layer": "default_ents",
+   "count": 1,
+   "tris_total": 1,
+   "tris_one": 1,
+   "draws": 1,
+   "mats": [
+    "materials/models/props_structures/bad_ancient_tempgroundpatch.vmat"
+   ],
+   "size": [
+    39.0,
+    44.0,
+    101.0
+   ],
+   "lods": 1,
+   "bones": 1,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [],
+   "dead": false
+  },
+  {
+   "kind": "entity:npc_dota_fort",
+   "model": "models/props_structures/radiant_ancient001.vmdl",
+   "layer": "default_ents",
+   "count": 1,
+   "tris_total": 8495,
+   "tris_one": 8495,
+   "draws": 2,
+   "mats": [
+    "materials/models/props_structures/radiant_ancient001.vmat",
+    "materials/models/props_structures/radiant_ancient_tree001.vmat"
+   ],
+   "size": [
+    629.0,
+    593.0,
+    435.0
+   ],
+   "lods": 1,
+   "bones": 1,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:prop_dynamic",
+   "model": "models/props_structures/radiant_endcam.vmdl",
+   "layer": "default_ents",
+   "count": 1,
+   "tris_total": 7,
+   "tris_one": 7,
+   "draws": 1,
+   "mats": [
+    "materials/models/props_structures/solid_white.vmat"
+   ],
+   "size": [
+    5.0,
+    6.0,
+    6.0
+   ],
+   "lods": 1,
+   "bones": 1,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [],
+   "dead": false
+  },
+  {
+   "kind": "entity:npc_dota_tower",
+   "model": "models/props_structures/dire_tower002.vmdl",
+   "layer": "default_ents",
+   "count": 11,
+   "tris_total": 43824,
+   "tris_one": 3984,
+   "draws": 11,
+   "mats": [
+    "materials/models/props_structures/dire_tower002.vmat"
+   ],
+   "size": [
+    136.0,
+    220.0,
+    338.0
+   ],
+   "lods": 1,
+   "bones": 2,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:npc_dota_building",
+   "model": "models/props_structures/radiant_statue001.vmdl",
+   "layer": "default_ents",
+   "count": 7,
+   "tris_total": 9163,
+   "tris_one": 1309,
+   "draws": 21,
+   "mats": [
+    "materials/models/props_structures/radiant_statue001.vmat",
+    "materials/models/props_structures/roots/roots_radiant.vmat",
+    "materials/models/props_structures/roots/roots_radiant_leaves.vmat"
+   ],
+   "size": [
+    255.0,
+    244.0,
+    196.0
+   ],
+   "lods": 1,
+   "bones": 1,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_RENDER_BACKFACES",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:npc_dota_building",
+   "model": "models/props_structures/dire_column001.vmdl",
+   "layer": "default_ents",
+   "count": 7,
+   "tris_total": 15568,
+   "tris_one": 2224,
+   "draws": 7,
+   "mats": [
+    "materials/models/props_structures/dire_column001.vmat"
+   ],
+   "size": [
+    165.0,
+    212.0,
+    391.0
+   ],
+   "lods": 1,
+   "bones": 1,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:npc_dota_watch_tower",
+   "model": "models/props_structures/outpost.vmdl",
+   "layer": "default_ents",
+   "count": 2,
+   "tris_total": 29206,
+   "tris_one": 14603,
+   "draws": 8,
+   "mats": [
+    "materials/models/effects/waterfall_00.vmat",
+    "materials/models/props_structures/outpost.vmat",
+    "materials/models/props_structures/roots/roots_outpost.vmat",
+    "materials/models/props_structures/roots/roots_outpost_leaves.vmat"
+   ],
+   "size": [
+    404.0,
+    432.0,
+    446.0
+   ],
+   "lods": 1,
+   "bones": 42,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ADDITIVE_BLEND",
+    "F_ALLOW_LIGHTING_ON_TRANSLUCENT",
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_RENDER_BACKFACES",
+    "F_SCROLL_UV",
+    "F_SPECULAR",
+    "F_TINT_MASK",
+    "F_TRANSLUCENT"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:npc_dota_unit_twin_gate",
+   "model": "models/props_gameplay/team_portal/team_portal.vmdl",
+   "layer": "default_ents",
+   "count": 2,
+   "tris_total": 16212,
+   "tris_one": 8106,
+   "draws": 4,
+   "mats": [
+    "materials/models/props_structures/team_portal_base_radiant.vmat",
+    "materials/models/props_structures/team_portal_base_radiant_tree.vmat"
+   ],
+   "size": [
+    351.0,
+    550.0,
+    428.0
+   ],
+   "lods": 1,
+   "bones": 73,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:npc_dota_lotus_pool",
+   "model": "models/props_gameplay/fountain_of_life/fountain_of_life_update.vmdl",
+   "layer": "default_ents",
+   "count": 2,
+   "tris_total": 53928,
+   "tris_one": 26964,
+   "draws": 18,
+   "mats": [
+    "materials/models/props_gameplay/fountain_of_life/fountain_of_life_algae.vmat",
+    "materials/models/props_gameplay/fountain_of_life/fountain_of_life_consumable.vmat",
+    "materials/models/props_gameplay/fountain_of_life/fountain_of_life_plants_radiant.vmat",
+    "materials/models/props_gameplay/fountain_of_life/fountain_of_life_update.vmat"
+   ],
+   "size": [
+    783.0,
+    817.0,
+    342.0
+   ],
+   "lods": 1,
+   "bones": 25,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_tree",
+   "model": "models/props_tree/dire_tree007.vmdl",
+   "layer": "world_layer_dire_base",
+   "count": 31,
+   "tris_total": 90055,
+   "tris_one": 2905,
+   "draws": 93,
+   "mats": [
+    "materials/models/props_tree/dire_tree007_moss.vmat"
+   ],
+   "size": [
+    441.0,
+    509.0,
+    938.0
+   ],
+   "lods": 1,
+   "bones": 1,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_RENDER_BACKFACES",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_tree",
+   "model": "models/props_tree/dire_tree004b.vmdl",
+   "layer": "world_layer_dire_base",
+   "count": 7,
+   "tris_total": 12383,
+   "tris_one": 1769,
+   "draws": 21,
+   "mats": [
+    "materials/models/props_tree/dire_tree007c.vmat"
+   ],
+   "size": [
+    167.0,
+    195.0,
+    334.0
+   ],
+   "lods": 1,
+   "bones": 1,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_tree",
+   "model": "models/props_tree/dire_tree008.vmdl",
+   "layer": "world_layer_dire_base",
+   "count": 16,
+   "tris_total": 45760,
+   "tris_one": 2860,
+   "draws": 48,
+   "mats": [
+    "materials/models/props_tree/dire_tree007_moss.vmat"
+   ],
+   "size": [
+    562.0,
+    562.0,
+    1220.0
+   ],
+   "lods": 1,
+   "bones": 1,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_RENDER_BACKFACES",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_tree",
+   "model": "models/props_tree/dire_tree004.vmdl",
+   "layer": "world_layer_dire_base",
+   "count": 25,
+   "tris_total": 44775,
+   "tris_one": 1791,
+   "draws": 75,
+   "mats": [
+    "materials/models/props_tree/dire_tree007c.vmat"
+   ],
+   "size": [
+    203.0,
+    220.0,
+    690.0
+   ],
+   "lods": 1,
+   "bones": 1,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:prop_dynamic_clientside",
+   "model": "models/props_teams/logo_dire_small.vmdl",
+   "layer": "world_layer_dire_base",
+   "count": 3,
+   "tris_total": 174,
+   "tris_one": 58,
+   "draws": 3,
+   "mats": [
+    "materials/models/props_teams/team_logo_dire.vmat"
+   ],
+   "size": [
+    128.0,
+    133.0,
+    8.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_tree",
+   "model": "models/props_tree/tree_oak_01.vmdl",
+   "layer": "world_layer_dire_base",
+   "count": 1,
+   "tris_total": 2223,
+   "tris_one": 2223,
+   "draws": 3,
+   "mats": [
+    "materials/models/props_tree/tree_oak_leaves_00.vmat"
+   ],
+   "size": [
+    535.0,
+    562.0,
+    810.0
+   ],
+   "lods": 1,
+   "bones": 3,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_tree",
+   "model": "models/props_tree/tree_oak_01b.vmdl",
+   "layer": "world_layer_dire_base",
+   "count": 1,
+   "tris_total": 2036,
+   "tris_one": 2036,
+   "draws": 3,
+   "mats": [
+    "materials/models/props_tree/tree_oak_leaves_00.vmat"
+   ],
+   "size": [
+    409.0,
+    429.0,
+    593.0
+   ],
+   "lods": 1,
+   "bones": 3,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:prop_dynamic_clientside",
+   "model": "models/props_teams/logo_dire_small.vmdl",
+   "layer": "world_layer_dire_destruction",
+   "count": 3,
+   "tris_total": 174,
+   "tris_one": 58,
+   "draws": 3,
+   "mats": [
+    "materials/models/props_teams/team_logo_dire.vmat"
+   ],
+   "size": [
+    128.0,
+    133.0,
+    8.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_tree",
+   "model": "models/props_tree/tree_oak_01.vmdl",
+   "layer": "world_layer_radiant_base",
+   "count": 38,
+   "tris_total": 84474,
+   "tris_one": 2223,
+   "draws": 114,
+   "mats": [
+    "materials/models/props_tree/tree_oak_leaves_00.vmat"
+   ],
+   "size": [
+    535.0,
+    562.0,
+    810.0
+   ],
+   "lods": 1,
+   "bones": 3,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_tree",
+   "model": "models/props_tree/tree_oak_01b.vmdl",
+   "layer": "world_layer_radiant_base",
+   "count": 31,
+   "tris_total": 63116,
+   "tris_one": 2036,
+   "draws": 93,
+   "mats": [
+    "materials/models/props_tree/tree_oak_leaves_00.vmat"
+   ],
+   "size": [
+    409.0,
+    429.0,
+    593.0
+   ],
+   "lods": 1,
+   "bones": 3,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_tree",
+   "model": "models/props_tree/tree_pine_01.vmdl",
+   "layer": "world_layer_radiant_base",
+   "count": 9,
+   "tris_total": 12501,
+   "tris_one": 1389,
+   "draws": 27,
+   "mats": [
+    "materials/models/props_tree/tree_pine_frond_00.vmat"
+   ],
+   "size": [
+    362.0,
+    340.0,
+    842.0
+   ],
+   "lods": 1,
+   "bones": 3,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_tree",
+   "model": "models/props_tree/tree_pine_03b.vmdl",
+   "layer": "world_layer_radiant_base",
+   "count": 1,
+   "tris_total": 1722,
+   "tris_one": 1722,
+   "draws": 3,
+   "mats": [
+    "materials/models/props_tree/tree_pine_frond_00.vmat"
+   ],
+   "size": [
+    198.0,
+    164.0,
+    967.0
+   ],
+   "lods": 1,
+   "bones": 3,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_tree",
+   "model": "models/props_tree/tree_pine_02.vmdl",
+   "layer": "world_layer_radiant_base",
+   "count": 1,
+   "tris_total": 1451,
+   "tris_one": 1451,
+   "draws": 3,
+   "mats": [
+    "materials/models/props_tree/tree_pine_frond_00.vmat"
+   ],
+   "size": [
+    361.0,
+    372.0,
+    1221.0
+   ],
+   "lods": 1,
+   "bones": 3,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ent_dota_tree",
+   "model": "models/props_tree/tree_oak_02.vmdl",
+   "layer": "world_layer_radiant_base",
+   "count": 23,
+   "tris_total": 54234,
+   "tris_one": 2358,
+   "draws": 69,
+   "mats": [
+    "materials/models/props_tree/tree_oak_leaves_00.vmat"
+   ],
+   "size": [
+    607.0,
+    575.0,
+    934.0
+   ],
+   "lods": 1,
+   "bones": 3,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_ENABLE_WIND",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:prop_dynamic_clientside",
+   "model": "models/props_teams/logo_radiant_default.vmdl",
+   "layer": "world_layer_radiant_base",
+   "count": 3,
+   "tris_total": 768,
+   "tris_one": 256,
+   "draws": 6,
+   "mats": [
+    "materials/models/props_teams/logo_plate_round_00.vmat",
+    "materials/models/props_teams/team_logo_radiant.vmat"
+   ],
+   "size": [
+    398.0,
+    398.0,
+    28.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:ambient_creatures",
+   "model": "models/props_wildlife/wildlife_turtle001.vmdl",
+   "layer": "world_layer_radiant_base",
+   "count": 1,
+   "tris_total": 328,
+   "tris_one": 328,
+   "draws": 1,
+   "mats": [
+    "materials/models/props_wildlife/wildlife001.vmat"
+   ],
+   "size": [
+    65.0,
+    42.0,
+    24.0
+   ],
+   "lods": 1,
+   "bones": 11,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_RENDER_BACKFACES",
+    "F_SPECULAR"
+   ],
+   "dead": false
+  },
+  {
+   "kind": "entity:prop_dynamic_clientside",
+   "model": "models/props_teams/logo_radiant_default.vmdl",
+   "layer": "world_layer_radiant_destruction",
+   "count": 5,
+   "tris_total": 1280,
+   "tris_one": 256,
+   "draws": 10,
+   "mats": [
+    "materials/models/props_teams/logo_plate_round_00.vmat",
+    "materials/models/props_teams/team_logo_radiant.vmat"
+   ],
+   "size": [
+    398.0,
+    398.0,
+    28.0
+   ],
+   "lods": 1,
+   "bones": 0,
+   "error": null,
+   "shader": [
+    "global_lit_simple.vfx"
+   ],
+   "flags": [
+    "F_ALPHA_TEST",
+    "F_MODULATE_SPECULAR_BY_ALPHA",
+    "F_NORMAL_MAP",
+    "F_SPECULAR",
+    "F_TINT_MASK"
+   ],
+   "dead": false
+  }
+ ],
+ "effects": [
+  [
+   "env_deferred_light_client_only",
+   "-",
+   333
+  ],
+  [
+   "dota_world_particle_system",
+   "particles/world_creature_fx/fireflies_dire.vpcf",
+   149
+  ],
+  [
+   "dota_world_particle_system",
+   "particles/world_creature_fx/fireflies.vpcf",
+   136
+  ],
+  [
+   "info_particle_system",
+   "particles/world_environmental_fx/map_riverflow_edges.vpcf",
+   126
+  ],
+  [
+   "dota_world_particle_system",
+   "particles/addons_gameplay/lamp_flame_tintable.vpcf",
+   66
+  ],
+  [
+   "dota_world_particle_system",
+   "particles/world_creature_fx/butterflies_512.vpcf",
+   63
+  ],
+  [
+   "dota_world_particle_system",
+   "particles/world_environmental_fx/lamp_flame_dire_default.vpcf",
+   61
+  ],
+  [
+   "dota_world_particle_system",
+   "particles/world_environmental_fx/candle_flame_medium_bl.vpcf",
+   61
+  ],
+  [
+   "info_particle_system",
+   "particles/world_environmental_fx/map_riverflow_edges_small.vpcf",
+   56
+  ],
+  [
+   "dota_world_particle_system",
+   "particles/world_environmental_fx/candle_flame_medium_nl.vpcf",
+   44
+  ],
+  [
+   "info_particle_system",
+   "particles/world_environmental_fx/map_riverflow_surface.vpcf",
+   42
+  ],
+  [
+   "ent_dota_lightinfo",
+   "-",
+   40
+  ],
+  [
+   "dota_world_particle_system",
+   "particles/world_environmental_fx/map_riverflow_waterfall_top_splash.vpcf",
+   29
+  ],
+  [
+   "dota_world_particle_system",
+   "particles/world_creature_fx/dragonflies_group.vpcf",
+   21
+  ],
+  [
+   "dota_world_particle_system",
+   "particles/world_creature_fx/moths.vpcf",
+   21
+  ],
+  [
+   "dota_world_particle_system",
+   "particles/world_creature_fx/moths_smaller.vpcf",
+   15
+  ],
+  [
+   "dota_world_particle_system",
+   "particles/dire_fx/dire_lava_gloops_10sec.vpcf",
+   13
+  ],
+  [
+   "dota_world_particle_system",
+   "particles/world_creature_fx/bats.vpcf",
+   12
+  ],
+  [
+   "npc_dota_tower",
+   "particles/radiant_fx/tower_good3_lamp.vpcf",
+   11
+  ],
+  [
+   "npc_dota_tower",
+   "particles/dire_fx/tower_bad_lamp.vpcf",
+   11
+  ],
+  [
+   "dota_world_particle_system",
+   "particles/world_environmental_fx/map_riverflow_waterfall_splash.vpcf",
+   10
+  ],
+  [
+   "dota_world_particle_system",
+   "particles/dire_fx/dire_lava_falling_rocks.vpcf",
+   8
+  ],
+  [
+   "npc_dota_building",
+   "particles/radiant_fx/good_statue008_amb.vpcf",
+   7
+  ],
+  [
+   "npc_dota_building",
+   "particles/dire_fx/bad_column001_ambient.vpcf",
+   7
+  ],
+  [
+   "dota_world_particle_system",
+   "particles/world_environmental_fx/map_riverflow_waterfall_splash_medium.vpcf",
+   6
+  ],
+  [
+   "dota_world_particle_system",
+   "particles/world_environmental_fx/map_riverflow_waterfall_splash_small.vpcf",
+   6
+  ],
+  [
+   "dota_world_particle_system",
+   "particles/world_environmental_fx/map_riverflow_waterfall_side_splash.vpcf",
+   5
+  ],
+  [
+   "dota_world_particle_system",
+   "particles/dire_fx/dire_lava_gloops_7sec.vpcf",
+   5
+  ],
+  [
+   "dota_world_particle_system",
+   "particles/dire_fx/dire_lava_gloops_13sec.vpcf",
+   4
+  ],
+  [
+   "dota_world_particle_system",
+   "particles/dire_fx/dire_lfr_19sec.vpcf",
+   4
+  ],
+  [
+   "dota_world_particle_system",
+   "particles/dire_fx/dire_lfr_13sec.vpcf",
+   4
+  ],
+  [
+   "npc_dota_barracks",
+   "particles/radiant_fx/good_barracks_melee001_amb.vpcf",
+   3
+  ],
+  [
+   "npc_dota_barracks",
+   "particles/radiant_fx/good_barracks_ranged001_amb.vpcf",
+   3
+  ],
+  [
+   "npc_dota_barracks",
+   "particles/dire_fx/barracks_bad_melee_ambient.vpcf",
+   3
+  ],
+  [
+   "npc_dota_barracks",
+   "particles/dire_fx/barracks_bad_ranged_ambient.vpcf",
+   3
+  ],
+  [
+   "dota_world_particle_system",
+   "particles/dire_fx/dire_lfr_glow_19sec.vpcf",
+   2
+  ],
+  [
+   "dota_world_particle_system",
+   "particles/world_environmental_fx/rune_ambient_01_bounty.vpcf",
+   2
+  ],
+  [
+   "dota_world_particle_system",
+   "particles/dire_fx/dire_lfr_glow_13sec.vpcf",
+   2
+  ],
+  [
+   "dota_world_particle_system",
+   "particles/world_environmental_fx/rune_ambient_01.vpcf",
+   2
+  ],
+  [
+   "npc_dota_lotus_pool",
+   "particles/world_fountain_of_life/fol_ambient.vpcf",
+   2
+  ],
+  [
+   "env_global_light",
+   "-",
+   1
+  ],
+  [
+   "info_particle_system",
+   "particles/world_creature_fx/moths.vpcf",
+   1
+  ],
+  [
+   "ent_dota_fountain",
+   "particles/addons_gameplay/fountain_tintable_ambient.vpcf",
+   1
+  ],
+  [
+   "info_particle_system",
+   "particles/dire_fx/bad_ancient002_pit_lava_blast.vpcf",
+   1
+  ],
+  [
+   "npc_dota_fort",
+   "particles/dire_fx/bad_ancient_ambient.vpcf",
+   1
+  ],
+  [
+   "npc_dota_fort",
+   "particles/radiant_fx2/good_ancient001_ambient.vpcf",
+   1
+  ]
+ ]
+}

@@ -1,0 +1,212 @@
+#OPSkins { width: 1180px; height: 800px; visibility: collapse; opacity: 0; border-radius: 16px; overflow: clip; transition-property: opacity; transition-duration: 0.2s; transition-timing-function: ease-out; }
+#OPSkins.Live { visibility: visible; }
+#OPSkins.On { opacity: 1; }
+#OPSkins.OPC0 { border-radius: 4px; }
+#OPSkins.OPC2 { border-radius: 25px; }
+#OPSkins.OPC0 .SKSegs, #OPSkins.OPC0 .SKSeg, #OPSkins.OPC0 .SKRound, #OPSkins.OPC0 .SKNum, #OPSkins.OPC0 #SKFind, #OPSkins.OPC0 #SKHeroFind, #OPSkins.OPC0 #SKApply, #OPSkins.OPC0 .SKMain, #OPSkins.OPC0 .SKSecond, #OPSkins.OPC0 .SKWorldBtn { border-radius: 3px; }
+#OPSkins.OPC0 .SKTile, #OPSkins.OPC0 .SKThumb, #OPSkins.OPC0 .SKCard, #OPSkins.OPC0 .SKRow, #OPSkins.OPC0 #SKTitle, #OPSkins.OPC0 #SKAsk, #OPSkins.OPC0 .SKStar, #OPSkins.OPC0 .SKMine, #OPSkins.OPC0 .SKView.Wide { border-radius: 2px; }
+#OPSkins.OPC2 .SKTile, #OPSkins.OPC2 .SKThumb { border-radius: 13px; } #OPSkins.OPC2 .SKCard { border-radius: 10px; } #OPSkins.OPC2 .SKRow, #OPSkins.OPC2 #SKTitle { border-radius: 18px; } #OPSkins.OPC2 #SKAsk { border-radius: 24px; }
+#SKCorner { width: 18px; height: 18px; horizontal-align: right; vertical-align: bottom; margin: 0px 3px 3px 0px; }
+#SKLight { width: 900px; height: 760px; margin-left: 230px; margin-top: -60px; }
+#SKStage { width: 1168px; height: 640px; margin-left: 100px; margin-top: 0px; }
+#SKWheel { width: 100%; height: 100%; overflow: squish scroll; }
+#SKReel { width: 100%; height: 41000px; }
+#SKTurn { width: 100%; height: 100%; opacity-brush: gradient( linear, 0% 0%, 100% 0%, from( #ffffff00 ), color-stop( 0.09, #ffffff ), to( #ffffff ) ); }      /* a long tail fades out instead of being cut */
+.Full #SKTurn { opacity-brush: gradient( linear, 0% 0%, 100% 0%, from( #ffffff ), to( #ffffff ) ); }
+#SKWheel VerticalScrollBar { width: 0px; opacity: 0; }
+.SKView { width: 100%; height: 100%; opacity: 0.01; transition-property: opacity, transform; transition-duration: 0.2s; transition-timing-function: ease-out; }
+.SKView.On { opacity: 1; }
+#SKFlat { width: 780px; height: 440px; margin-left: 330px; margin-top: 112px; border-radius: 14px; opacity: 0; transition-property: opacity; transition-duration: 0.2s; }
+#SKFlat.On { opacity: 1; }
+.SKView.Wide { width: 750px; height: 474px; margin-left: 344px; margin-top: 96px; border-radius: 14px; }
+#SKWait { width: 90px; height: 2px; border-radius: 1px; margin-left: 639px; margin-top: 330px; opacity: 0; transition-property: opacity; transition-duration: 0.3s; }
+#SKWait.On { opacity: 1; animation-name: OPBusyBeat; animation-duration: 1.1s; animation-iteration-count: infinite; }
+#SKTop { position: 24px 20px 0px; }
+#SKTopRight { horizontal-align: right; margin: 20px 24px 0px 0px; flow-children: right; }
+#SKTopRight .SKRound { margin-left: 10px; }
+.SKSegs { flow-children: right; height: 36px; border-radius: 18px; padding: 3px; }
+.SKSeg { height: 30px; border-radius: 15px; padding: 0px 16px; transition-property: background-color; transition-duration: 0.16s; }
+#SKTop { width: 194px; height: 36px; } #SKTabs0 { width: 100%; height: 100%; } #SKToStats { width: 115px; height: 100%; }
+.SKSeg Label, .SKNum Label { vertical-align: center; horizontal-align: center; font-size: 16px; font-weight: semi-bold; transition-property: color; transition-duration: 0.16s; }
+.SKRound { width: 36px; height: 36px; border-radius: 18px; transition-property: background-color, opacity, transform; transition-duration: 0.14s; }
+.SKRound:active, .SKTile:active, .SKCard:active { transform: scale3d(0.95, 0.95, 1); }
+.SKRound.Off { opacity: 0.35; }
+.SKIcon { width: 18px; height: 18px; horizontal-align: center; vertical-align: center; background-size: 100% 100%; }
+#SKTitle { flow-children: right; position: 24px 84px 0px; padding: 0px 10px 0px 8px; border-radius: 12px; transition-property: background-color; transition-duration: 0.14s; }
+#SKName { font-size: 40px; font-weight: bold; vertical-align: center; }
+#SKTitle .SKIcon { margin-left: 12px; margin-top: 8px; width: 20px; height: 20px; }
+#SKLooks { flow-children: right; position: 32px 142px 0px; height: 28px; }
+#SKLooks > Label { vertical-align: center; margin-right: 8px; }
+.SKNum { width: 28px; height: 28px; border-radius: 14px; margin-right: 2px; transition-property: background-color; transition-duration: 0.16s; }
+.World #SKLooks, .World #SKSide, .World #SKTabSets, .World #SKStyles { visibility: collapse; }
+.SKDim { font-size: 15px; font-weight: semi-bold; }
+#SKRows { flow-children: down; position: 26px 192px 0px; width: 296px; }
+.SKRow { flow-children: right; width: 100%; height: 72px; padding: 6px; border-radius: 12px; transition-property: background-color; transition-duration: 0.14s; }
+.Many .SKRow { height: 56px; padding: 4px 6px; }
+.Lots .SKRow { height: 45px; padding: 2px 6px; }
+.SKThumb { width: 84px; height: 56px; border-radius: 8px; overflow: clip; border: 2px solid #00000000; transition-property: border; transition-duration: 0.16s; }
+.Many .SKThumb { width: 72px; height: 48px; }
+.Lots .SKThumb { width: 61px; height: 41px; }
+.SKPic { width: 100%; height: 100%; }
+.SKRow.Plain .SKPic { opacity: 0.55; }
+.SKRowText { flow-children: down; vertical-align: center; margin-left: 14px; width: fill-parent-flow(1.0); }
+.SKItem { font-size: 16px; line-height: 18px; font-weight: semi-bold; width: 100%; max-height: 36px; text-overflow: ellipsis; }
+#SKRows.More { height: 428px; width: 306px; overflow: squish scroll; }
+.More .SKRow { width: 292px; }
+.Many .SKItem { max-height: 60px; line-height: 20px; white-space: nowrap; }
+#SKSpin { horizontal-align: right; margin: 148px 24px 0px 0px; }
+#SKSpin.On .SKPlayOff { visibility: collapse; }
+#SKSpin.On .SKPlayOn { visibility: visible; }
+#SKMoves { flow-children: down; horizontal-align: right; margin: 148px 72px 0px 0px; opacity: 0; transform: translateX(10px); transition-property: opacity, transform; transition-duration: 0.18s; }
+.Still #SKMoves { opacity: 1; transform: translateX(0px); }
+#SKMoves .SKSeg { horizontal-align: right; margin-bottom: 6px; }
+.Grid #SKMoves, .World #SKMoves { visibility: collapse; }
+#SKSide { flow-children: down; horizontal-align: right; margin: 192px 24px 0px 0px; }
+#SKSide .SKRound { margin-bottom: 8px; }
+#SKStylesRow, #SKSayRow { width: 640px; height: 40px; margin-left: 364px; margin-top: 546px; }
+#SKSayRow { margin-top: 592px; }
+#SKStyles { horizontal-align: center; opacity: 0; transition-property: opacity; transition-duration: 0.16s; }
+#SKStyles.On { opacity: 1; }
+#SKSay { horizontal-align: center; max-width: 640px; height: 30px; padding: 5px 14px 0px 14px; border-radius: 15px; text-align: center; white-space: nowrap; text-overflow: ellipsis; font-size: 17px; font-weight: semi-bold; opacity: 0; transition-property: opacity; transition-duration: 0.14s; }
+#SKSay.On { opacity: 1; }
+#SKBar { flow-children: right; position: 32px 628px 0px; width: 1124px; height: 40px; }
+#SKBar > Panel, #SKBar > Button, #SKBar > TextEntry { vertical-align: center; }
+#SKBar > .SKRound { margin-left: 10px; }
+.SKFill { width: fill-parent-flow(1.0); height: 1px; }
+#SKFind, #SKHeroFind { height: 36px; border-radius: 18px; font-size: 16px; padding: 7px 16px 0px 16px; border: 0px solid #00000000; margin-left: 10px; width: 190px; }
+#SKFind #PlaceholderText, #SKHeroFind #PlaceholderText { font-size: 16px; margin-top: 0px; }
+#SKHeroFind { width: 340px; margin-left: 0px; }
+#SKApply { height: 40px; border-radius: 20px; overflow: clip; transition-property: background-color, opacity, transform; transition-duration: 0.16s; }
+#SKApply Label { vertical-align: center; font-size: 17px; font-weight: bold; }
+#SKApply:active { transform: scale3d(0.97, 0.97, 1); }
+
+#SKApplyIn { flow-children: right; height: 100%; horizontal-align: center; margin: 0px 22px; }
+#SKApplyPic { width: 44px; height: 25px; border-radius: 6px; vertical-align: center; margin-right: 10px; visibility: collapse; }
+#SKApply.Hero #SKApplyPic { visibility: visible; }
+#SKApplyBar { height: 100%; width: 0%; border-radius: 20px; overflow: clip; opacity: 0; transition-property: width, opacity; transition-duration: 0.3s; transition-timing-function: linear; }
+#SKApply.Busy, #SKApply.Done { width: 300px; }
+#SKApply.Busy #SKApplyBar, #SKApply.Done #SKApplyBar { opacity: 1; }
+#SKApplyShine { width: 90px; height: 100%; visibility: collapse; }
+#SKApply.Busy #SKApplyShine { visibility: visible; animation-name: SKShine; animation-duration: 1.5s; animation-iteration-count: infinite; animation-timing-function: linear; }
+@keyframes 'SKShine' { 0% { transform: translateX(-90px); } 100% { transform: translateX(300px); } }
+#SKStrip { position: 28px 680px 0px; width: 1124px; height: 108px; padding: 4px; flow-children: right; overflow: scroll clip; }
+.SKTile { width: 132px; height: 88px; border-radius: 8px; overflow: clip; margin-right: 8px; border: 2px solid #00000000; transition-property: border, transform; transition-duration: 0.14s; }
+.SKRar { width: 14px; height: 3px; border-radius: 2px; position: 8px 0px 0px; vertical-align: bottom; margin-bottom: 6px; }
+.SKSetName { width: 100%; vertical-align: bottom; font-size: 13px; line-height: 15px; font-weight: semi-bold; padding: 16px 8px 5px 8px; max-height: 48px; text-overflow: ellipsis; }
+.SKMine { horizontal-align: right; margin: 5px; padding: 1px 6px; border-radius: 6px; opacity: 0; transition-property: opacity; transition-duration: 0.14s; }
+.SKMine Label { font-size: 12px; font-weight: semi-bold; }
+.SKTile:hover .SKMine { opacity: 0.75; }
+.SKTile:hover .SKMine:hover, .SKOwned .SKMine { opacity: 1; }
+.Grid #SKStrip { position: 356px 84px 0px; width: 760px; height: 636px; flow-children: right-wrap; overflow: squish scroll; }
+.Grid #SKStage { width: 440px; height: 520px; margin-left: -44px; margin-top: 190px; }
+.Grid #SKBar { position: 32px 736px 0px; }
+.Grid #SKRows { visibility: collapse; }
+.Grid .SKTile { margin: 0px 13px 12px 0px; }
+#SKNone { position: 0px 712px 0px; width: 100%; text-align: center; font-size: 17px; opacity: 0; }
+#SKNone.On { opacity: 1; }
+#SKLost { horizontal-align: center; margin-top: 60px; font-size: 15px; opacity: 0; transition-property: opacity; transition-duration: 0.2s; }
+#SKLost.On { opacity: 1; }
+#SKAsk { width: 420px; horizontal-align: right; vertical-align: bottom; margin: 0px 24px 184px 0px; padding: 22px 24px; border-radius: 16px; flow-children: down; opacity: 0; visibility: collapse; box-shadow: #00000080 0px 8px 30px 0px; }
+.Asking #SKAsk { visibility: visible; opacity: 1; animation-name: SKRise; animation-duration: 0.18s; }
+@keyframes 'SKRise' { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: translateY(0px); } }
+.SKAskHead { font-size: 20px; font-weight: bold; }
+.SKAskText { font-size: 16px; line-height: 21px; margin-top: 8px; width: 100%; }
+.SKAskRow { flow-children: right; margin-top: 18px; }
+.SKMain, .SKSecond { height: 36px; border-radius: 18px; padding: 0px 16px; margin-right: 8px; transition-property: background-color; transition-duration: 0.14s; }
+.SKMain Label, .SKSecond Label, .SKWorldBtn Label { vertical-align: center; font-size: 16px; font-weight: semi-bold; }
+#SKPicker { position: 0px 68px 0px; width: 100%; height: 732px; padding: 8px 32px 10px 32px; flow-children: down; opacity: 0; visibility: collapse; }
+.Picking #SKPicker { visibility: visible; opacity: 1; animation-name: SKRise; animation-duration: 0.18s; }
+#SKPickTop { flow-children: right; width: 100%; margin-bottom: 14px; }
+.SKWorldBtn { height: 36px; border-radius: 18px; padding: 0px 16px; margin-left: 8px; transition-property: background-color; transition-duration: 0.14s; }
+.SKAttr { flow-children: down; width: 100%; margin-bottom: 7px; }
+.SKCards { flow-children: right-wrap; width: 100%; margin-top: 4px; }
+.SKCard { width: 71px; height: 41px; border-radius: 6px; overflow: clip; margin: 0px 8px 7px 0px; border: 2px solid #00000000; transition-property: opacity, border, transform; transition-duration: 0.14s; }
+.SKCard:hover { transform: scale3d(1.06, 1.06, 1); }
+.SKCard.Off { opacity: 0.12; }
+#SKStrip HorizontalScrollBar, #SKStrip VerticalScrollBar, #SKRows VerticalScrollBar { height: 6px; margin: 0px; border: 0px solid #00000000; box-shadow: none; border-radius: 3px; }
+#SKStrip HorizontalScrollBar .ScrollThumb, #SKStrip VerticalScrollBar .ScrollThumb, #SKRows VerticalScrollBar .ScrollThumb { height: 6px; min-width: 48px; border: 0px solid #00000000; border-radius: 3px; brightness: 1; }
+#SKStrip VerticalScrollBar, #SKRows VerticalScrollBar { width: 6px; height: 100%; }
+#SKStrip VerticalScrollBar .ScrollThumb, #SKRows VerticalScrollBar .ScrollThumb { width: 6px; min-width: 6px; height: 100%; min-height: 48px; }
+.SKStar { width: 26px; height: 26px; margin: 3px; opacity: 0; transition-property: opacity; transition-duration: 0.14s; }
+.SKStar .SKIcon { width: 19px; height: 19px; }
+.SKTile:hover .SKStar, .SKFav .SKStar { opacity: 1; }
+.SKHas { width: 8px; height: 8px; border-radius: 4px; margin: 4px; opacity: 0; }
+.Has .SKHas { opacity: 1; }
+#SKHeroSay { vertical-align: center; margin-left: 16px; font-size: 17px; font-weight: semi-bold; }
+.Near #SKStage { width: 1410px; height: 960px; margin-left: -22px; margin-top: -90px; }
+#SKStage { transition-property: width, height, margin-left, margin-top; transition-duration: 0.2s; transition-timing-function: ease-out; }
+.SKUnder { visibility: collapse; }
+#OPPics.SKUnder { visibility: visible; opacity: 0.01; }      /* set when the section has covered it, taken away before the section fades: no transition of its own, or the game shows through */
+.Grid #SKSayRow { width: 316px; margin-left: 24px; margin-top: 698px; }
+
+#SKFlat.Under.On { opacity: 0; }
+#SKMedia { width: 780px; height: 440px; margin-left: 330px; margin-top: 112px; border-radius: 14px; overflow: clip; visibility: collapse; }
+#SKMedia.On { visibility: visible; }
+.SKFilm { width: 100%; height: 100%; }
+#SKMedia.Sound { height: 72px; margin-top: 468px; overflow: noclip; z-index: 3; }
+.SKPlays { horizontal-align: center; flow-children: right; }
+.SKPlay { width: 56px; height: 56px; border-radius: 28px; margin: 6px; box-shadow: #00000080 0px 4px 14px 0px; transition-property: transform, background-color; transition-duration: 0.14s; }
+.SKPlay:active { transform: scale3d(0.94, 0.94, 1); }
+.SKPlay .SKIcon { width: 26px; height: 26px; }
+.SKPlayOff, .SKPlayOn { width: 100%; height: 100%; }
+.SKPlayOn, .SKPlay.On .SKPlayOff { visibility: collapse; }
+.SKPlay.On .SKPlayOn { visibility: visible; }
+.SKGemPart { flow-children: down; margin-right: 26px; }
+.SKGemHead { flow-children: right; margin: 0px 0px 3px 5px; }
+.SKGemAll { margin-left: 14px; height: 20px; border-radius: 10px; padding: 0px 10px; vertical-align: center; }
+.SKGemAll Label { font-size: 14px; vertical-align: center; }
+.SKGemHead .SKItem { width: fit-children; max-height: 20px; white-space: nowrap; margin-left: 8px; font-size: 16px; font-weight: semi-bold; }
+.SKGemLine { flow-children: right; height: 34px; }
+.SKGemC { width: 26px; height: 26px; vertical-align: center; border-radius: 13px; border: 2px solid #00000000; margin-right: 0px; transition-property: border; transition-duration: 0.14s; }
+.SKGemIn { width: 18px; height: 18px; border-radius: 9px; horizontal-align: center; vertical-align: center; }
+.SKGemIn .SKIcon { width: 14px; height: 14px; }
+.SKGemLine .SKSeg { margin-right: 4px; padding: 0px 11px; }
+#SKMix { position: 356px 398px 0px; width: 500px; height: 218px; padding: 16px; border-radius: 16px; flow-children: right; opacity: 0; visibility: collapse; box-shadow: #00000080 0px 8px 30px 0px; }
+.Mixing #SKMix { visibility: visible; opacity: 1; animation-name: SKRise; animation-duration: 0.18s; }
+.SKMixLeft { flow-children: down; }
+.SKMixField { width: 220px; height: 150px; border-radius: 8px; overflow: clip; }
+.SKMixWhite, .SKMixBlack { width: 100%; height: 100%; }
+.SKMixWhite { background-color: gradient(linear, 0% 0%, 100% 0%, from(#ffffffff), to(#ffffff00)); }
+.SKMixBlack { background-color: gradient(linear, 0% 0%, 0% 100%, from(#00000000), to(#000000ff)); }
+.SKMixDot { width: 14px; height: 14px; margin: -7px 0px 0px -7px; border-radius: 7px; border: 2px solid #ffffff; box-shadow: #000000a0 0px 0px 3px 0px; }
+.SKMixHue { width: 220px; height: 22px; margin-top: 14px; border-radius: 8px; overflow: clip; background-color: gradient(linear, 0% 0%, 100% 0%, from(#ff0000), color-stop(0.167, #ffff00), color-stop(0.333, #00ff00), color-stop(0.5, #00ffff), color-stop(0.667, #0000ff), color-stop(0.833, #ff00ff), to(#ff0000)); }
+.SKMixMark { width: 4px; height: 100%; margin-left: -2px; background-color: #ffffff; box-shadow: #000000a0 0px 0px 3px 0px; }
+.SKMixRight { flow-children: down; margin-left: 20px; width: 228px; height: 100%; }
+.SKMixRow { flow-children: right; height: 36px; margin-bottom: 14px; }
+.SKMixNew { width: 36px; height: 36px; border-radius: 18px; margin-right: 8px; }
+.SKMixName { vertical-align: center; margin: 0px 6px 0px 0px; font-size: 16px; }
+.SKMixText { width: 50px; height: 34px; margin-right: 8px; vertical-align: center; border-radius: 8px; border: 0px solid #00000000; padding: 6px 6px 0px 8px; font-size: 16px; }
+.SKMixHex { width: 104px; }
+.SKNoGem { margin: 34px 4px; }
+.SKMosaic { width: 100%; height: 100%; flow-children: right-wrap; }
+.SKBit { width: 50%; height: 66%; }
+.SKPlus .SKIcon { margin-bottom: 18px; width: 24px; height: 24px; }
+.Gone { visibility: collapse; }
+#SKWhole { horizontal-align: right; margin: 104px 24px 0px 0px; }
+#SKPart { position: 24px 24px 0px; visibility: collapse; }
+.SKDot { width: 9px; height: 9px; border-radius: 5px; margin: 4px; horizontal-align: right; visibility: collapse; }
+.SKDot.On { visibility: visible; }
+.Full #SKPart { visibility: visible; }
+.Full #SKTop, .Full #SKTopRight, .Full #SKTitle, .Full #SKLooks, .Full #SKRows, .Full #SKSpin, .Full #SKWhole, .Full #SKMoves, .Full #SKSide, .Full #SKStylesRow, .Full #SKSayRow, .Full #SKBar, .Full #SKStrip, .Full #SKNone, .Full #SKAsk, .Full #SKPicker { visibility: collapse; }
+.Full #SKStage { width: 1282px; height: 860px; margin-left: -22px; margin-top: -45px; }
+.Full #SKLight { width: 1180px; height: 1000px; margin-left: 0px; }
+.Full #SKFlat, .Full #SKMedia { width: 1060px; height: 598px; margin-left: 60px; margin-top: 101px; }
+.Full #SKMedia.Sound { height: 72px; margin-top: 716px; }
+.Full .SKView.Wide { width: 1060px; height: 670px; margin-left: 90px; margin-top: 65px; }
+.SKRow.SKOut { visibility: collapse; }
+
+/* an own theme or accent (opMixer in overplus.src.js) */
+#OPMix { width: 100%; height: 100%; background-color: #00000099; border-radius: 16px; opacity: 0; transition-property: opacity; transition-duration: 0.14s; }
+#OPMix.On { opacity: 1; }
+#OPMixBox { horizontal-align: center; vertical-align: center; flow-children: down; padding: 22px 24px 20px 24px; border-radius: 16px; box-shadow: #00000080 0px 8px 30px 0px; }
+.OPMixHead { font-size: 22px; font-weight: bold; }
+.OPMixSay { font-size: 15px; margin: 2px 0px 16px 0px; }
+.OPMixRow { flow-children: right; }
+.OPMixIn { flow-children: right; margin-left: 24px; }
+#OPMixTry { width: 220px; height: 186px; }
+#OPMixTry Image { width: 220px; height: 186px; opacity: 0.01; }
+#OPMixTry Image.Ready { opacity: 1; }
+.OPMixName { width: 244px; font-size: 15px; vertical-align: center; }
+.OPMixRow .OPMixName { margin-top: 16px; }
+.OPMixIdea { width: 30px; height: 30px; border-radius: 15px; margin: 16px 12px 0px 0px; border: 1px solid #80808080; transition-property: pre-transform-scale2d; transition-duration: 0.12s; }
+.OPMixIdea:hover { pre-transform-scale2d: 1.14; }

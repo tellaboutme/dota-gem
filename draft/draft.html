@@ -1,0 +1,91 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Draft</title>
+<style>
+:root{color-scheme:dark;--bg:#000;--s1:#1c1c1e;--s2:#2c2c2e;--tx:#f5f5f7;--mu:#86868b;--ln:rgba(255,255,255,.1);--ac:#2997ff;--g:#30d158;--r:#ff453a;--ease:cubic-bezier(.4,0,.2,1)}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#f5f5f7;--s1:#fff;--s2:#e8e8ed;--tx:#1d1d1f;--ln:rgba(0,0,0,.1);--ac:#0071e3;--g:#248a3d;--r:#d70015}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:400 17px/1.47 "SF Pro Text","Inter",system-ui,sans-serif;letter-spacing:-.022em;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter-spacing:inherit}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 80px}
+.top{display:flex;justify-content:center;position:relative;margin-bottom:36px}
+.seg{display:flex;background:var(--s1);border-radius:999px;padding:3px;gap:2px}
+.seg button{padding:7px 16px;border-radius:999px;color:var(--mu);font-size:15px;font-weight:500;transition:.3s var(--ease);min-width:44px}
+.seg button.on{background:var(--s2);color:var(--tx)}
+.live{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:12px;color:var(--mu);display:flex;gap:6px;align-items:center}
+.live i{width:7px;height:7px;border-radius:50%;background:var(--mu)}.live.on i{background:var(--g)}
+.team{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.team>i{width:8px;height:8px;border-radius:50%;flex:none}.team.a>i{background:var(--g)}.team.e>i{background:var(--r)}
+.slots{align-items:start;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;flex:1}
+.slot{display:block;width:100%;height:auto;aspect-ratio:16/10;padding:0;border-radius:14px;background:var(--s1);overflow:hidden;position:relative;transition:transform .3s var(--ease)}
+.slot:hover{transform:scale(1.03)}.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot.blank{background:var(--s2);line-height:0;color:var(--mu);font-size:22px;font-weight:300}
+.bans{display:flex;gap:8px;margin:18px 0 44px 20px;align-items:center;min-height:30px}
+.ban{width:44px;height:27px;border-radius:8px;overflow:hidden;opacity:.55;filter:grayscale(1);cursor:pointer}.ban img{width:100%;height:100%;object-fit:cover;display:block}
+.add{width:44px;height:27px;border-radius:8px;border:1px dashed var(--ln);color:var(--mu);font-size:16px;line-height:1}
+.row{display:grid;grid-template-columns:32px 88px 1fr auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--ln);animation:in .5s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.rk{color:var(--mu);font-size:15px;text-align:center;font-variant-numeric:tabular-nums}
+.row>img{width:88px;height:50px;border-radius:10px;object-fit:cover}
+.nm{font-weight:600;font-size:19px;letter-spacing:-.02em}.nm small{font-weight:500;font-size:12px;margin-left:8px;color:var(--mu);vertical-align:2px}.nm small.S{color:var(--ac)}
+.ch{display:flex;gap:12px;flex-wrap:wrap;margin-top:4px;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}
+.ch span{display:inline-flex;align-items:center;gap:5px}.ch img{width:20px;height:20px;border-radius:50%;object-fit:cover}.ch .p{color:var(--g)}.ch .n{color:var(--r)}
+.sc{font-size:34px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;text-align:right;line-height:1}
+.empty{color:var(--mu);text-align:center;padding:60px 0}
+.sheet{position:fixed;inset:0;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.4);backdrop-filter:blur(8px);z-index:10}
+.sheet.open{display:flex;animation:fade .25s both}.sheet>div{width:min(760px,100%);height:72vh;background:rgba(28,28,30,.82);backdrop-filter:blur(40px) saturate(180%);border-radius:28px 28px 0 0;padding:20px;display:flex;flex-direction:column;gap:14px;animation:up .4s var(--ease) both}
+@media(prefers-color-scheme:light){.sheet>div{background:rgba(255,255,255,.82)}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}@keyframes fade{from{opacity:0}}
+.sheet input{width:100%;background:var(--s2);border:0;border-radius:12px;padding:11px 16px;color:var(--tx);font:inherit;outline:none}
+.sheet input::placeholder{color:var(--mu)}
+.pk{overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;align-content:start}
+.h{aspect-ratio:16/10;border-radius:10px;overflow:hidden;cursor:pointer;transition:transform .25s var(--ease)}.h:hover{transform:scale(1.06)}.h img{width:100%;height:100%;object-fit:cover;display:block}
+.h.used{opacity:.2;pointer-events:none}.h.hide{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:560px){.row{grid-template-columns:24px 64px 1fr auto;gap:10px}.row>img{width:64px;height:36px}.sc{font-size:26px}}
+</style>
+<div class="wrap">
+<div class="top"><div class="seg" id="pos" role="tablist"></div><div class="live" id="live"><i></i><span id="ls"></span></div></div>
+<div class="team a"><i></i><div class="slots" id="allies"></div></div>
+<div class="team e"><i></i><div class="slots" id="enemies"></div></div>
+<div class="bans" id="banned"></div>
+<div id="rows"></div>
+</div>
+<div class="sheet" id="sheet"><div><input id="q" placeholder="Поиск" autocomplete="off"><div class="pk" id="pk"></div></div></div>
+<script>
+const S={pos:1,allies:[],enemies:[],banned:[]};let H=[],IMG={},NM={},mode="enemies",manual=false;const CDN="https://cdn.cloudflare.steamstatic.com";
+const $=id=>document.getElementById(id),img=id=>`<img src="${CDN}${IMG[id]}" alt="">`;
+const POS=["Carry","Mid","Offlane","Support","Hard Support"];
+POS.forEach((n,i)=>{const b=document.createElement("button");b.id="p"+(i+1);b.onclick=()=>{S.pos=i+1;draw();rank()};$("pos").append(b)});
+const used=()=>new Set([...S.allies,...S.enemies,...S.banned].map(x=>x[0]));
+function slots(k){let o="";for(let i=0;i<5;i++){const x=S[k][i];o+=x?`<div role="button" tabindex="0" class="slot" data-k="${k}" data-i="${i}" aria-label="${NM[x[0]]}">${img(x[0])}</div>`:`<div role="button" tabindex="0" class="slot blank" data-open="${k}" aria-label="Добавить"><span style="position:absolute;inset:0;display:grid;place-items:center">+</span></div>`}return o}
+function draw(){POS.forEach((n,i)=>{const b=$("p"+(i+1));b.className=S.pos==i+1?"on":"";b.textContent=S.pos==i+1?n:i+1});
+ $("allies").innerHTML=slots("allies");$("enemies").innerHTML=slots("enemies");
+ $("banned").innerHTML=S.banned.map((x,i)=>`<button class="ban" data-k="banned" data-i="${i}" aria-label="${NM[x[0]]}">${img(x[0])}</button>`).join("")+`<button class="add" data-open="banned" aria-label="Бан">+</button>`;
+ const u=used();document.querySelectorAll(".h").forEach(h=>h.classList.toggle("used",u.has(+h.dataset.id)))}
+document.addEventListener("click",e=>{const s=e.target.closest("[data-k]"),o=e.target.closest("[data-open]"),h=e.target.closest(".h");
+ if(s){S[s.dataset.k].splice(+s.dataset.i,1);manual=true;draw();rank()}
+ else if(o){mode=o.dataset.open;$("sheet").classList.add("open");$("q").value="";filter();setTimeout(()=>$("q").focus(),50)}
+ else if(h){add(+h.dataset.id)}
+ else if(e.target===$("sheet"))close()});
+document.addEventListener("keydown",e=>{if(e.key=="Escape")close()});
+const close=()=>$("sheet").classList.remove("open");
+function add(id){if(used().has(id))return;const cap={allies:5,enemies:5,banned:20}[mode];if(S[mode].length>=cap)return;S[mode].push([id,null]);manual=true;
+ if(S[mode].length>=cap)close();$("q").value="";filter();draw();rank()}
+function buildPicker(){$("pk").innerHTML=H.map(h=>`<div class="h" data-id="${h[0]}" data-n="${h[1].toLowerCase()}" title="${h[1]}">${img(h[0])}</div>`).join("")}
+function filter(){const v=$("q").value.trim().toLowerCase();document.querySelectorAll(".h").forEach(h=>h.classList.toggle("hide",!!v&&!h.dataset.n.includes(v)))}
+$("q").oninput=filter;$("q").onkeydown=e=>{if(e.key=="Enter"){const h=document.querySelector(".h:not(.hide):not(.used)");if(h)add(+h.dataset.id)}};
+const f1=x=>(x.d>0?"+":"")+x.d.toFixed(1);
+const chip=x=>`<span class="${x.d>=0?"p":"n"}">${img(x.id)}${f1(x)}</span>`;
+async function rank(){const f=a=>a.map(x=>x[1]?x[0]+"@"+x[1]:x[0]).join(",");
+ const r=await (await fetch(`/api/rank?pos=${S.pos}&allies=${f(S.allies)}&enemies=${f(S.enemies)}&banned=${S.banned.map(x=>x[0])}`)).json();
+ $("rows").innerHTML=r.rows.length?r.rows.slice(0,12).map((x,i)=>`<div class="row" style="animation-delay:${i*30}ms"><div class="rk">${i+1}</div>${img(x.id)}
+ <div><div class="nm">${x.name}<small class="${x.tier}">${x.tier}</small></div><div class="ch">${[...x.vs,...x.with].map(chip).join("")||`<span>${x.base.toFixed(1)}%</span>`}</div></div>
+ <div class="sc">${x.score.toFixed(1)}</div></div>`).join(""):'<div class="empty">Загружаю данные…</div>'}
+async function poll(){const j=await (await fetch("/api/state")).json();if(!H.length){H=j.heroes;H.forEach(h=>{IMG[h[0]]=h[2].split("?")[0];NM[h[0]]=h[1]});buildPicker()}
+ const age=j.seen?Date.now()/1000-j.seen:1e9,ok=age<120;$("live").className="live"+(ok?" on":"");
+ $("ls").textContent=ok?"Драфт":(j.have<j.total?`${j.have}/${j.total}`:"");
+ if(ok&&!manual){S.allies=j.allies;S.enemies=j.enemies;S.banned=j.banned.map(x=>[x,null])}draw();rank()}
+{const m=new URLSearchParams(location.hash.slice(1));const l=k=>(m.get(k)||"").split(",").filter(Boolean).map(x=>[+x,null]);
+ if(m.has("e")||m.has("a")){S.enemies=l("e");S.allies=l("a");S.banned=l("b");S.pos=+(m.get("p")||1);manual=true}}
+let sig="";const _p=poll;poll=async function(){const j=await (await fetch("/api/state")).json();const g=JSON.stringify([j.allies,j.enemies,j.banned]);if(g!==sig){sig=g;if(j.seen)manual=false}return _p()};
+poll();setInterval(()=>{if(!manual||!$("sheet").classList.contains("open"))poll()},3000);
+</script></html>

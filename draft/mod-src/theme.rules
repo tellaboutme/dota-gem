@@ -1,0 +1,18 @@
+& { background-color: {bg}; }
+#D2PTDraftBar { background-color: {s1}; }
+.D2PTPosBtn Label { color: {mu}; }
+.D2PTPosBtn:hover { background-color: {s2}; }
+.D2PTPosBtn.On { background-color: {on}; }
+.D2PTPosBtn.On Label { color: {onfg}; }
+.D2PTRow:hover, .D2PTOwnRow:hover { background-color: {s2}; }
+.D2PTTier, .D2PTTeamLabel, .D2PTTitle, .D2PTOwnGames, .D2PTOwnMini { color: {mu}; }
+.D2PTTier.TS { color: {ac}; }
+.D2PTTier.TA { color: {tx}; }
+.D2PTTeamRow.Enemy .D2PTTeamLabel { color: {loss}; }
+.D2PTTeamRow.Ally .D2PTTeamLabel { color: {win}; }
+.D2PTTeamRow.Enemy .D2PTTeamHero, .D2PTMark.Vs .D2PTMarkImg { border-color: {lossb}; }
+.D2PTTeamRow.Ally .D2PTTeamHero, .D2PTMark.Syn .D2PTMarkImg { border-color: {winb}; }
+.D2PTTeamRole { wash-color: {tx}; }
+.D2PTMark.Pos .D2PTMarkNum, .D2PTScore.Pos, .D2PTOwnWr.Pos { color: {win}; }
+.D2PTMark.Neg .D2PTMarkNum, .D2PTScore.Neg, .D2PTOwnWr.Neg { color: {loss}; }
+.D2PTOwnWr.Mid, .D2PTScore.Mid { color: {tx}; }

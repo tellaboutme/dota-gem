@@ -1,0 +1,2 @@
+a = load("ramp.obj") | remesh() | decimate(ratio=0.03) | flat() | color(0.5,0.4,0.3)
+b = load("river_rocks001_0.obj") | decimate(ratio=0.15) | flat() | vcolor(color=(0.2,0.6,0.1), sun=(0.3,0.2,1), steps=3)

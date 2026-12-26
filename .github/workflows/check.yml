@@ -1,0 +1,32 @@
+name: check
+on:
+  push: { branches: [main] }
+  pull_request:
+  release: { types: [published] }
+  workflow_dispatch:
+    inputs: { tag: { description: "release to try, for example v1.0.0", required: true } }
+permissions: { contents: read }
+jobs:
+  code:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.14" }
+      - run: python app/test_gem.py && python -m compileall -q app panel shop draft && bash -n install.sh
+  life:      # install, answer, update by the button, remove without a trace, on a made-up Steam
+    if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+    strategy: { fail-fast: false, matrix: { os: [windows-latest, macos-latest, macos-15-intel, ubuntu-latest] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env: { TAG: "${{ inputs.tag || github.event.release.tag_name }}", PYTHONUTF8: "1" }
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: |
+          U="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG"; I=install.sh
+          if [ "$RUNNER_OS" = Windows ]; then I=Gem-Setup.exe; curl -fsSLO "$U/$I"; fi
+          python app/smoke.py "$U/gem.json" "$I"

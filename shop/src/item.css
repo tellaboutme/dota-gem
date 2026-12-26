@@ -1,0 +1,25 @@
+/* g:panorama/styles/dota_ui_shop_item */
+/* native shop-item labels that make no sense in a build list (stock "10" on tango etc.) */
+.D2PTPanel #StockAmount,
+.D2PTPanel #SuggestionPct,
+.D2PTPanel #PopularOverlay {
+  visibility: collapse;
+}
+
+/* beat ".ShowStockAmount #StockAmount" from the native item stylesheet */
+#D2PTPanel DOTAShopItem.ShowStockAmount #StockAmount,
+#D2PTPanel DOTAShopItem #StockAmount,
+#D2PTPanel DOTAShopItem.HasSuggestionPct #SuggestionPct {
+  visibility: collapse;
+}
+
+
+/* the game's gold frame on everything the gold is enough for: in a build it is noise, the next item says it in its own bar */
+#D2PTPanel DOTAShopItem #CanPurchaseOverlay {
+  visibility: collapse;
+}
+
+/* the game keeps 1 px free under the picture: a gap inside our rings */
+#D2PTPanel DOTAShopItem #ItemImage {
+  margin-bottom: 0px;
+}

@@ -1,0 +1,95 @@
+/* g:panorama/styles/hud/dota_hud_pregame */
+/* far-right strip: the 200px right of the pick screen's right column is free (the column holds Lock In) */
+#D2PTDraft {
+  width: 184px;
+  height: fit-children;
+  horizontal-align: right;
+  vertical-align: center;
+  margin-right: 6px;
+  margin-top: 20px;
+  padding: 10px;
+  flow-children: down;
+  background-color: #1c1c1ed9;
+  border-radius: 16px;
+  opacity: 0;
+  visibility: collapse;
+  transition-property: opacity;
+  transition-duration: 0.3s;
+}
+#D2PTDraft.Show { opacity: 1; visibility: visible; }
+#D2PTDraftBar { width: 100%; height: 28px; flow-children: right; margin-bottom: 10px; background-color: #2c2c2e; border-radius: 14px; }
+.D2PTPosBtn { width: 20%; height: 100%; border-radius: 14px; }
+.D2PTPosBtn Label { horizontal-align: center; vertical-align: center; color: #86868b; font-size: 14px; font-weight: medium; }
+.D2PTPosBtn:hover { background-color: #38383b; }
+.D2PTPosBtn.On { background-color: #f5f5f7; }
+.D2PTPosBtn.On Label { color: #1d1d1f; }
+#D2PTDraftRows { width: 100%; height: fit-children; flow-children: down; }
+.D2PTRow { width: 100%; height: fit-children; flow-children: down; margin-bottom: 10px; border-radius: 10px; }
+.D2PTRow:hover { background-color: #ffffff14; }
+.D2PTPosBtn:active, .D2PTRow:active, .D2PTOwnRow:active, .D2PTWho:active { brightness: 0.85; }
+.D2PTHead { width: 100%; height: 54px; flow-children: right; }
+.D2PTHero { width: 90px; height: 51px; border-radius: 9px; }
+.D2PTTier { width: 30px; margin-left: 10px; vertical-align: center; font-size: 22px; font-weight: bold; color: #86868b; }
+.D2PTTier.TS { color: #ffd60a; }
+.D2PTTier.TA { color: #2997ff; }
+#D2PTTeams { width: 100%; height: fit-children; flow-children: down; margin-bottom: 10px; }
+.D2PTTeamRow { width: 100%; height: fit-children; min-height: 24px; flow-children: right; margin-bottom: 3px; }
+.D2PTTeamLabel { width: 40px; vertical-align: center; font-size: 11px; font-weight: bold; color: #86868b; letter-spacing: 1px; }
+.D2PTTeamRow.Enemy .D2PTTeamLabel { color: #ff6961; }
+.D2PTTeamRow.Ally .D2PTTeamLabel { color: #30d158; }
+.D2PTTeamHero { width: 24px; height: 24px; border-radius: 12px; margin-right: 3px; }
+.D2PTTeamRow.Enemy .D2PTTeamHero { border: 2px solid #ff453a; }
+.D2PTTeamRow.Ally .D2PTTeamHero { border: 2px solid #30d158; }
+.D2PTMarks { width: 100%; height: 24px; flow-children: right; margin-top: 4px; }
+.D2PTMark { width: 54px; height: 24px; flow-children: right; margin-right: 2px; }
+.D2PTMarkImg { width: 22px; height: 22px; border-radius: 11px; vertical-align: center; }
+.D2PTMark.Vs .D2PTMarkImg { border: 1px solid #ff453a; }
+.D2PTMark.Syn .D2PTMarkImg { border: 1px solid #30d158; }
+.D2PTMarkNum { margin-left: 3px; vertical-align: center; font-size: 13px; font-weight: bold; }
+.D2PTMark.Pos .D2PTMarkNum { color: #30d158; }
+.D2PTMark.Neg .D2PTMarkNum { color: #ff453a; }
+
+.D2PTTeamCell { width: 27px; flow-children: down; }
+.D2PTTeamRole { width: 14px; height: 14px; horizontal-align: center; margin: 2px 3px 0px 0px; wash-color: #f5f5f7; }
+.Second { opacity: 0.55; }
+#D2PTDraftData { width: 1px; height: 1px; opacity: 0.01; overflow: noclip; }
+.D2PTTier { width: 22px; }
+.D2PTScore { width: fill-parent-flow(1.0); text-align: right; vertical-align: center; font-size: 13px; font-weight: bold; }
+.D2PTTitle { font-size: 12px; font-weight: bold; letter-spacing: 1px; color: #a8a8ad; margin: 2px 0px 6px 0px; }
+#D2PTOwn { width: 100%; flow-children: down; }
+.D2PTOwnRow { width: 100%; height: 28px; flow-children: right; border-radius: 8px; margin-bottom: 2px; }
+.D2PTOwnHero { width: 24px; height: 24px; vertical-align: center; margin-left: 2px; }
+.D2PTOwnWr { width: 60px; text-align: center; vertical-align: center; font-size: 15px; font-weight: bold; margin-left: 10px; }
+.D2PTOwnGames { width: fill-parent-flow(1.0); text-align: right; vertical-align: center; font-size: 13px; color: #a8a8ad; margin-right: 6px; }
+#D2PTDraft.OPC0 { border-radius: 3px; }
+#D2PTDraft.OPC2 { border-radius: 24px; }
+.OPC0 .D2PTHero, .OPC0 .D2PTRow, .OPC0 .D2PTPosBtn, .OPC0 #D2PTDraftBar, .OPC0 .D2PTOwnRow { border-radius: 2px; }
+/* same quiet titles as the menu panel and the shop */
+.D2PTTitle, .D2PTTeamLabel { font-size: 14px; letter-spacing: 0px; font-weight: bold; }
+.D2PTTeamLabel { width: 41px; font-size: 13px; }
+.D2PTTeamRow { margin-bottom: 6px; }
+.D2PTTeamCell { width: 24.6px; }      /* five fit: 41 + 5 x 24.6 = the row */
+.D2PTTeamHero { margin-right: 0px; }
+.D2PTTeamRole { margin: 2px 0px 0px 0px; }
+.D2PTTier { margin-left: 6px; width: 20px; }
+.D2PTSide { width: fill-parent-flow(1.0); flow-children: down; vertical-align: center; }
+.D2PTScore { width: 100%; white-space: nowrap; font-size: 16px; text-align: right; }
+.D2PTOwnMini { width: 100%; font-size: 11px; white-space: nowrap; text-align: right; color: #a8a8ad; }
+.D2PTMarks { margin-top: 6px; }
+/* narrower screens leave 103 (16:10) and 92 (4:3) px beside Valve's right column, not 200: only the heroes and the numbers, or the panel lies on the hero's abilities and on the Random button */
+.AspectRatio16x10 #D2PTDraft, .AspectRatio4x3 #D2PTDraft { width: 90px; padding: 6px; margin-right: 1px; }
+.AspectRatio16x10 #D2PTTeams, .AspectRatio4x3 #D2PTTeams, .AspectRatio16x10 .D2PTMarks, .AspectRatio4x3 .D2PTMarks, .AspectRatio16x10 .D2PTOwnGames, .AspectRatio4x3 .D2PTOwnGames, .AspectRatio16x10 #D2PTOwnTitle, .AspectRatio4x3 #D2PTOwnTitle { visibility: collapse; }
+.AspectRatio16x10 .D2PTHead, .AspectRatio4x3 .D2PTHead { height: fit-children; flow-children: right-wrap; }
+.AspectRatio16x10 .D2PTHero, .AspectRatio4x3 .D2PTHero { width: 78px; height: 44px; }
+.AspectRatio16x10 .D2PTTier, .AspectRatio4x3 .D2PTTier { margin-left: 2px; }
+.AspectRatio16x10 .D2PTSide, .AspectRatio4x3 .D2PTSide { width: 54px; }
+.AspectRatio16x10 .D2PTOwnWr, .AspectRatio4x3 .D2PTOwnWr { width: 46px; margin-left: 4px; }
+/* ten players: a card under every place at the top */
+#D2PTTen { width: 100%; height: 60px; margin-top: 104px; visibility: collapse; }
+#D2PTTen.Show { visibility: visible; }
+.D2PTWho { width: 116px; height: 52px; horizontal-align: left; opacity: 0.96; transition-property: brightness, transform; transition-duration: 0.15s; }
+.D2PTWho:hover { brightness: 1.15; transform: translateY(-1px); }
+.D2PTWhoImg { width: 116px; height: 52px; opacity: 0.01; transition-property: opacity; transition-duration: 0.18s; }
+.D2PTWhoImg.Ready { opacity: 1; }
+.Slim .D2PTWho, .Slim .D2PTWhoImg { height: 28px; }
+#D2PTTenData { width: 1px; height: 1px; opacity: 0.01; overflow: noclip; }

@@ -1,0 +1,13 @@
+#GemBarData { width: 0px; height: 0px; overflow: noclip; }
+#GemBar { width: 10px; height: 34px; horizontal-align: right; vertical-align: top; z-index: 60; visibility: collapse; opacity: 0.01; transition-property: opacity; transition-duration: 0.2s; transition-timing-function: ease-out; border-radius: 9px; box-shadow: #00000070 0px 4px 14px 0px; }
+#GemBar.On { visibility: visible; }
+#GemBar.Ready.Lit { opacity: 1; }
+#GemBar.GBRound0 { border-radius: 2px; }
+#GemBar.GBRound2 { border-radius: 17px; }
+#GemBar.Bare { box-shadow: #00000000 0px 0px 0px 0px; }
+#GemBar.GBDrag { transition-duration: 0s; }
+.GBImg { opacity: 0.01; }
+.GBImg.Shown { opacity: 1; }
+.GBImg.Soft { transition-property: opacity; transition-duration: 0.18s; }
+.GBSettle, #GemBar.GBSettle { transition-property: transform, opacity; transition-duration: 0.32s; transition-timing-function: ease-out; }
+.GBSettle.GBSpring, #GemBar.GBSettle.GBSpring { transition-duration: 0.45s; transition-timing-function: cubic-bezier(0.2, 1.6, 0.4, 1.0); }

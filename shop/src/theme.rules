@@ -1,0 +1,38 @@
+& { background-color: {bg}; }
+.D2PTBtnLabel, .D2PTSecTitle, .D2PTDim, .D2PTItemSub, .D2PTTalStat { color: {mu}; }
+.D2PTTab:hover .D2PTBtnLabel, .D2PTTabIcon:hover .D2PTBtnLabel { color: {tx}; }
+.D2PTSegBtn:hover, .D2PTMiniBtn:hover { background-color: {s2}; }
+.D2PTTab.Active, .D2PTSegBtn.Active, .D2PTMiniBtn.Active { background-color: {on}; }
+.D2PTTab.Active .D2PTBtnLabel, .D2PTSegBtn.Active .D2PTBtnLabel, .D2PTMiniBtn.Active .D2PTBtnLabel { color: {onfg}; }
+.D2PTHeroName, .D2PTTalText, .D2PTProName { color: {tx}; }
+.D2PTSeg, .D2PTMiniBtn, .D2PTTalRow { background-color: {s1}; }
+.D2PTTalLvl, .D2PTWarn { color: {ac}; }
+.D2PTOwnFill { background-color: {bg}cc; border-right: 2px solid {ac}; }
+.WrGood { color: {win}; }
+.WrMid { color: {tx}; }
+.WrBad { color: {loss}; }
+.D2PTOrderNum, .D2PTStackNum { color: {tx}; background-color: {bg}cc; text-shadow: none; }
+.D2PTRefresh { wash-color: {tx}; }
+.D2PTPhName { color: {tx}; }
+.D2PTStripNum { color: {mu}; }
+.D2PTTile.Next .D2PTTileIcon { border: 2px solid {ac}; }
+.D2PTTile.Next .D2PTItemSub, .D2PTPh.Now .D2PTPhName, .D2PTStripCell.Now .D2PTStripNum { color: {ac}; }
+.D2PTArtSide { background-color: gradient( linear, 0% 0%, 100% 0%, from( {bg} ), color-stop( 0.55, {bg}d0 ), to( {bg}00 ) ); }
+.D2PTArtFloor { background-color: gradient( linear, 0% 0%, 0% 100%, from( {bg}00 ), to( {bg} ) ); }
+.D2PTNextBox, .D2PTProRow { background-color: {s1}; }
+.D2PTNextName, .D2PTNextNeed { color: {tx}; }
+.D2PTNextMin { color: {mu}; }
+.D2PTNextMin.Late { color: {loss}; }
+.D2PTNextBar { background-color: {s2}; }
+.D2PTNextFill { background-color: {ac}; }
+.D2PTNextBox.Ready .D2PTNextNeed { color: {ac}; }
+.D2PTNextPic { box-shadow: {ac}55 0px 0px 18px 0px; }
+.D2PTStripCell.Now { background-color: {s2}; }
+.D2PTPhBody { border-left: 2px solid {ln}; }
+.D2PTPh.Past .D2PTPhBody { border-left: 2px solid {ac}; }
+.D2PTPh.Past .D2PTPhName { color: {mu}; }
+.D2PTNow { background-color: {ac}; box-shadow: {ac}88 0px 0px 10px 0px; }
+.D2PTProBar { background-color: {lossb}; }
+.D2PTProRow.Won .D2PTProBar { background-color: {winb}; }
+.D2PTBody VerticalScrollBar .ScrollThumb { background-color: {s2}; }
+.D2PTBody VerticalScrollBar:hover .ScrollThumb { background-color: {mu}; }

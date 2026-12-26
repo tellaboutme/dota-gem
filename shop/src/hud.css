@@ -1,0 +1,6 @@
+/* g:panorama/styles/hud/dota_hud_ability_panel */
+.D2PTOwnHint #RecommendedUpgradeOverlay, .D2PTOwnHint #RecommendedUpgradePct { visibility: collapse; }
+/* g:panorama/styles/hud/dota_hud_stat_branch */
+.BranchChoice.D2PTOwnHint #RecommendedUpgradeOverlay { visibility: collapse; }
+/* g:panorama/styles/hud/dota_hud_level_stats_frame */
+.D2PTOwnHint #RecommendedUpgradeOverlay { visibility: collapse; }

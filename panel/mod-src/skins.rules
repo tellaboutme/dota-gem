@@ -1,0 +1,53 @@
+&, #SKPicker { background-color: {bg}; }
+&.OPO1 { background-color: {bg}f0; }
+&.OPO2 { background-color: {bg}dc; }
+#SKLight { background-color: gradient( radial, 50% 50%, 0% 0%, 50% 50%, from( {s2} ), to( {bg}00 ) ); }
+#SKWait { background-color: {ac}; }
+#SKMoves .SKSeg { background-color: {bg}e6; }
+#SKMoves .SKSeg.Active { background-color: {on}; }
+.SKSegs, .SKRound, #SKFind, #SKHeroFind, .SKTile, .SKThumb, #SKAsk, .SKWorldBtn { background-color: {s1}; }
+.SKRound:hover, .SKWorldBtn:hover, .SKRow:hover, #SKTitle:hover, .SKSecond:hover, #SKFind:focus, #SKHeroFind:focus { background-color: {s2}; }
+#SKName, .SKItem, #SKSay, .SKSeg:hover Label, .SKNum:hover Label, #SKFind, #SKHeroFind, .SKAskHead, .SKWorldBtn Label, .SKGemAll Label, .SKSecond Label { color: {tx}; }
+.SKDim, .SKSeg Label, .SKNum Label, .SKAskText, #SKNone, #SKLost, #PlaceholderText, .SKRow.Plain .SKItem { color: {mu}; }
+.SKSeg.Active, .SKNum.Active, #SKApply, .SKMain { background-color: {on}; }
+.SKSeg.Active Label, .SKNum.Active Label, #SKApply Label, .SKMain Label { color: {onfg}; }
+.SKIcon { wash-color: {tx}; }
+.SKRow.Active .SKThumb, .SKTile.Active, .SKCard.Active { border: 2px solid {on}; }
+.SKTile:hover { border: 2px solid {mu}; }
+.SKSecond { background-color: {bg}; }
+#SKApply.Idle { background-color: {s1}; }
+#SKApply.Idle Label { color: {mu}; }
+#SKApply.Busy, #SKApply.Done { background-color: {s1}; }
+#SKApply.Busy Label, #SKApply.Done Label { color: {tx}; }
+#SKApplyBar { background-color: {ac}55; border-right: 2px solid {ac}; }
+#SKApplyShine { background-color: gradient( linear, 0% 0%, 100% 0%, from( {ac}00 ), color-stop( 0.5, {ac}33 ), to( {ac}00 ) ); }
+#SKStrip HorizontalScrollBar, #SKStrip VerticalScrollBar, #SKRows VerticalScrollBar { background-color: {s1}; }
+#SKStrip HorizontalScrollBar .ScrollThumb, #SKStrip VerticalScrollBar .ScrollThumb, #SKRows VerticalScrollBar .ScrollThumb { background-color: {mu}; }
+#SKStrip HorizontalScrollBar:hover .ScrollThumb, #SKStrip VerticalScrollBar:hover .ScrollThumb, #SKRows VerticalScrollBar:hover .ScrollThumb, #SKStrip HorizontalScrollBar:active .ScrollThumb, #SKStrip VerticalScrollBar:active .ScrollThumb, #SKRows VerticalScrollBar:active .ScrollThumb { background-color: {tx}; }
+.SKSetName { color: {tx}; background-color: gradient( linear, 0% 0%, 0% 100%, from( {bg}00 ), color-stop( 0.4, {bg}d0 ), to( {bg}f4 ) ); }
+.SKTile.Bare .SKSetName { background-color: none; padding-top: 8px; }
+.SKMine { background-color: {bg}dc; }
+.SKMine Label { color: {tx}; }
+.SKOwned .SKMine { background-color: {on}; }
+.SKOwned .SKMine Label { color: {onfg}; }
+#SKRows .SKItem, #SKRows .SKDim { text-shadow: 0px 0px 5px 3.0 {bg}; }
+#SKCorner .SKIcon { wash-color: {mu}; }
+.SKHas { background-color: {on}; }
+#SKHeroSay { color: {tx}; }
+.SKWorldBtn.Active { background-color: {on}; }
+.SKWorldBtn.Active Label { color: {onfg}; }
+.SKStar .SKIcon { wash-color: #9a9a9a; }
+.SKStar:hover .SKIcon { wash-color: #c9b57a; }
+.SKFav .SKStar .SKIcon { wash-color: #f5b915; }
+#SKSay { background-color: {bg}e6; }
+.SKGemPart .SKSeg, .SKGemAll { background-color: {s1}; }
+.SKGemPart .SKSeg:hover, .SKGemAll:hover { background-color: {s2}; }
+.SKGemPart .SKSeg.Active { background-color: {on}; }
+.SKGemC:hover { border: 2px solid {mu}; }
+.SKGemC.Active { border: 2px solid {on}; }
+.SKPlay { background-color: {on}; }
+.SKPlay .SKIcon { wash-color: {onfg}; }
+#SKMix { background-color: {s1}; }
+.SKMixText { background-color: {bg}; color: {tx}; }
+.SKMixText:focus { background-color: {s2}; }
+#SKMixOpen .SKIcon { wash-color: {tx}; }
