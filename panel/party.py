@@ -5,7 +5,7 @@ What helps, measured on 6100 matches of other people (party_fit.json) and checke
  - games played in one party before, in public histories or in my own matches; two open histories without such a game: almost never a party;
  - one guild, alike names, a big gap between medals, roles that friends take (carry and hard support);
  - what a player does lately: whoever was in a party of two a quarter of an hour ago is in one now in 86%, and on the same side of the friend in 94%.
-Nothing is read from a hidden history: such a player counts only by his place, medal, name, guild and by my own matches."""
+Nothing is read from a hidden history: such a player counts only by his place, medal, name, guild, by my own matches and by the open matches of the friend he played with."""
 import difflib, itertools, json, math, os, re, time, unicodedata
 from roles_model import picks
 
@@ -65,6 +65,11 @@ def common(a, b, now):
     return (len(got), max(got)) if got else (None if dark else 0, 0)
 
 
+def beside(rows, pid, now):
+    """The same from one public history, when the other one is hidden or not here: (his games in one party with pid, when the last of them was)."""
+    got = [m["start_time"] for m in rows or [] if pid in m.get("with", ()) and m["start_time"] < now]; return len(got), max(got, default=0)
+
+
 def met(mine, a, b, now):
     """The same from my own matches, where Dota shows the parties of all ten after the end: (in one party, when, on one side without a party)."""
     n = last = no = 0
@@ -103,6 +108,7 @@ def guess(ids, heroes, info, mine=(), own=None, ranked=.6, now=None):
             a, b, f = d[i], d[j], 1.0
             if ids[i] and ids[j]:
                 n, last = common(a["rows"], b["rows"], now) if a.get("rows") and b.get("rows") else (None, 0); m, mlast, no = met(mine, ids[i], ids[j], now)
+                if not n: n, last = max((n, last), beside(a.get("rows"), ids[j], now), beside(b.get("rows"), ids[i], now), key=lambda x: x[0] or 0)
                 f *= 200 if n or m else .04 if n == 0 and min(len(a["rows"]), len(b["rows"])) > 9 else .3 if no else 1
                 if n or m: why[i, j] = ("games", max(n or 0, m), max(last, mlast))
                 if a.get("guild") and a["guild"] == b.get("guild"): f *= 300; why.setdefault((i, j), ("guild",))

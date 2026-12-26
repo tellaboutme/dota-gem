@@ -157,7 +157,7 @@ class Store:
         while self.want:                                 # somebody may have been named while the last ones were loading
             pids, self.want = sorted(self.want), set(); done = True; t0 = time.time()
             here = {p: self.cached(f"matches:v5:{p}") for p in pids}
-            since = {p: t - 2 * 86400 for p, (t, v) in here.items() if v and t and "party" in v[-1]}      # only what is new: two days back also catches games the source learned late. A list that OpenDota began has no parties: all of it again
+            since = {p: t - 2 * 86400 for p, (t, v) in here.items() if v and t and "with" in v[-1]}      # only what is new: two days back also catches games the source learned late. A list that OpenDota began has no parties: all of it again
             def show(got): self._keep([p for p in pids if p in got], got, t0); self.changed()
             got = stratz_players.fetch(pids, since, show=show); self._keep(pids, got, t0)
             bad = [p for p in pids if got[p].get("failed")]

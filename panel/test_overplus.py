@@ -267,7 +267,10 @@ view.LAST[0] = None; party.guess = lambda *a, **k: [{"at": [2, 3], "p": .7, "why
 for _i in (7, 8): _l.live, _l.mates = {"ids": list(range(1, 11)), "heroes": [0] * 10, "mine": True, "t": int(time.time())}, [1, 2]; _l.warm(_i); time.sleep(.2)
 party.guess = _pg; assert _got == [(2, 1), "new"] and _l.live is None, _got
 for k, v in _was.items(): setattr(_l.st, k, v) if v else delattr(_l.st, k)
-view.LAST[0] = None; print("party ok")
+view.LAST[0] = None; # one history is open, the other hidden: the friend's own match names them both
+_h = {1: {"rows": [{"match_id": 7, "start_time": 1000, "duration": 1800, "player_slot": 0, "party": 5, "party_size": 2, "party_at": 0, "with": [1, 2]}]}}; _g = lambda now: [x["at"] for x in party.guess(list(range(1, 11)), [0] * 10, lambda p: _h.get(p, {}), now=now) if x["why"][0] == "games"]
+assert _g(90000) == [[0, 1]] and _g(900) == [], "and never by a match that is still to come"
+print("party ok")
 assert {p["pid"] for p in view.table(_S(), 1, {**_live, "mates": None})["a"][:2]} == {1, 2} and view.table(_S(), 1, {**_live, "mates": []})["a"][0]["party"] is None
 _t = view.table(_S(), 1, {**_live, "ids": [None] * 10, "mates": [1, 4]}); assert [p["pid"] for p in _t["a"]] == [1, 4, None, None, None] and _t["a"][1]["slot"] is None, "my party is there before Dota shows the players"
 print("live match ok")

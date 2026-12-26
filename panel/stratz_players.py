@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 TOKEN = os.path.expanduser("~/.config/d2-overplus/stratz.token"); URL = "https://api.stratz.com/graphql"
 PAGE = 100                 # STRATZ gives at most 100 matches at a time
-MATCH = """id didRadiantWin startDateTime durationSeconds gameMode lobbyType all:players{partyId}
+MATCH = """id didRadiantWin startDateTime durationSeconds gameMode lobbyType all:players{partyId steamAccountId}
 players(steamAccountId:$ID){playerSlot heroId kills deaths assists numLastHits goldPerMinute experiencePerMinute partyId position lane}"""      # "all" stands first: once their server has picked one player out of a match it forgets the other nine
 MODE = {"ALL_PICK_RANKED": 22, "TURBO": 23, "EVENT": 19, "ALL_PICK": 1, "CAPTAINS_MODE": 2, "SINGLE_DRAFT": 4, "RANDOM_DRAFT": 3, "ALL_RANDOM": 5, "ABILITY_DRAFT": 18, "ALL_RANDOM_DEATH_MATCH": 20, "SOLO_MID": 21}
 LOBBY = {"UNRANKED": 0, "PRACTICE": 1, "TOURNAMENT": 2, "COOP_VS_BOTS": 4, "TEAM_MATCH": 5, "SOLO_QUEUE": 6, "RANKED": 7, "SOLO_MID": 8, "BATTLE_CUP": 9, "EVENT": 12}
@@ -40,7 +40,7 @@ def row(m: dict) -> dict | None:
     pos = POS.get(p.get("position")); party = p.get("partyId"); size = 1 if party is None else max(2, sum(q.get("partyId") == party for q in m.get("all") or []))
     i = p["playerSlot"] - 123 * (p["playerSlot"] > 5); at = sum(q.get("partyId") == party for q in (m.get("all") or [])[:i]) if party is not None else 0      # which of his party he sits as: they come in the order of their places
     return {"match_id": m["id"], "player_slot": p["playerSlot"], "radiant_win": m["didRadiantWin"], "hero_id": p["heroId"], "start_time": m["startDateTime"], "duration": m["durationSeconds"],
-            "kills": p["kills"], "deaths": p["deaths"], "assists": p["assists"], "party_size": size, "party": party, "party_at": at, "last_hits": p["numLastHits"], "gold_per_min": p["goldPerMinute"],
+            "kills": p["kills"], "deaths": p["deaths"], "assists": p["assists"], "party_size": size, "party": party, "party_at": at, "with": [q.get("steamAccountId") for q in m.get("all") or [] if party is not None and q.get("partyId") == party], "last_hits": p["numLastHits"], "gold_per_min": p["goldPerMinute"],
             "xp_per_min": p["experiencePerMinute"], "lane_role": {1: 1, 2: 2, 3: 3, 4: 3, 5: 1}.get(pos), "pos": pos, "game_mode": MODE.get(m["gameMode"], 0), "lobby_type": LOBBY.get(m["lobbyType"], 0)}
 
 
