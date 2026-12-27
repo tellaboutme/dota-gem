@@ -117,16 +117,19 @@ c2["files"]["61"]["cursor"] = "resource/cursor/z"; w.world("cursor", 61); w.appl
 v = skins.voices(["o/announcer_twr_01.vsnd_c", "o/announcer_twr_02.vsnd_c", "o/announcer_gone_01.vsnd_c", "n/tech_ann_twr_01.vsnd_c", "n/tech_ann_x_01.vsnd_c"], "o", "n"); assert v == {"o/announcer_twr_01.vsnd_c": "n/tech_ann_twr_01.vsnd_c", "o/announcer_twr_02.vsnd_c": "n/tech_ann_twr_01.vsnd_c"}, v
 assert list(skins.kv('"a" { "asset_modifier" { "t" "1" } "asset_modifier" { "t" "2" } }')["a"].values()) == [{"t": "1"}, {"t": "2"}]
 print("skins ok")
-# the backdrop of Valve's pictures goes, a grey part inside the item stays, a picture with its own scene is left alone
+# Valve's backdrop is subtracted: on it the icon is the original again, so nothing is bitten off; with a mask the thing keeps its own grey and the smoke fades
 import numpy as np
 from PIL import Image
-B = np.asarray(Image.open(skins.BACK).convert("RGB"), np.float32).reshape(-1, 170, 256, 3)
-for one in B:
-    x = one.astype("uint8").copy(); x[60:110, 80:170] = (200, 30, 40); x[80:90, 100:120] = one[80:90, 100:120]
-    r = skins.cut(Image.fromarray(x), B); assert r.mode == "RGBA" and r.getpixel((20, 20))[3] == 0 and r.getpixel((90, 70)) == (200, 30, 40, 255) and r.getpixel((110, 85))[3] == 255
+B = np.asarray(Image.open(skins.BACK).convert("RGB"), np.float32).reshape(-1, 170, 256, 3); y_, x_ = np.mgrid[:170, :256]; assert len(B) == 4
+small = lambda v: np.asarray(Image.fromarray(v[4:-4, 4:-4].astype("uint8")).resize((198, 129), Image.LANCZOS), np.float32)
+for b in B:
+    x = b - 45 * np.exp(-((x_ - 60) ** 2 + (y_ - 60) ** 2) / 500)[..., None]; x += (255 - x) * (.6 * np.exp(-((x_ - 200) ** 2 + (y_ - 50) ** 2) / 300))[..., None] * np.array([.2, .6, 1]); x[90:130, 100:160] = b[90:130, 100:160] + 9; x[90:130, 160:166] = 15      # smoke, blue light, a blade almost as grey as the backdrop
+    x = x.clip(0, 255).astype("uint8").astype(np.float32); im = Image.fromarray(x.astype("uint8")); r = np.asarray(skins.cut(im, B), np.float32); a = r[..., 3:] / 255
+    assert np.abs(r[..., :3] * a + small(b) * (1 - a) - small(x)).max() < 4 and r[5, 100, 3] == 0
+    m = np.zeros((170, 256), "uint8"); m[90:130, 100:166] = 255; r = np.asarray(skins.cut(im, B, Image.fromarray(m[4:-4, 4:-4]).resize((128, 84), Image.BOX)))
+    k = lambda y, x: r[round((y - 4) * 129 / 162), round((x - 4) * 198 / 248)]
+    assert k(110, 130)[3] == 255 and abs(k(110, 130)[:3].astype(float) - x[110, 130]).max() < 4 and k(60, 60)[3] < 60 and k(50, 200)[3] > 100 and k(20, 128)[3] == 0, (x[110, 130], k(110, 130), k(60, 60), k(50, 200), k(20, 128))
 assert skins.cut(Image.new("RGB", (256, 170), (10, 90, 40)), B).mode == "RGB"
-# smoke painted on the backdrop goes, a dark thing with an edge stays (the weapons of Pudge, 2026-12-27)
-y_, x_ = np.mgrid[:170, :256]; q_ = B[0].astype(float) - 45 * np.exp(-((x_ - 128) ** 2 + (y_ - 60) ** 2) / 500)[..., None]; q_[90:130, 100:160] = 20; r = np.asarray(skins.cut(Image.fromarray(q_.clip(0, 255).astype("uint8")), B))[..., 3]; assert r[40:80, 100:156].max() < 40 and r[95:125, 105:155].min() == 255
 # a package bigger than the service may hold is copied file by file
 import tracemalloc
 big = {f"maps/dota/{i}.v": bytes([i]) * 2_000_000 for i in range(8)}; skins.pack(big, T + "/big.vpk"); del big; P = skins.Pak(T + "/big.vpk"); tracemalloc.start()

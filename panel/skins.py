@@ -1719,24 +1719,8 @@ class Skins:
 
 
 # ---- pictures of the items without Valve's grey backdrop, so that a tile has the colour of the theme
-CUT = 3                                                            # raise it when cut() or texture() changes: all pictures are made again
+CUT = 4                                                            # raise it when cut() or texture() changes: all pictures are made again
 PICS = SHARE + "/skins-pics"; BACK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "skins-back.png")
-
-
-def flood(near, out):
-    """`out` grown over all points of `near` that touch it."""
-    while True:
-        o = out.copy(); o[1:] |= out[:-1]; o[:-1] |= out[1:]; o[:, 1:] |= o[:, :-1]; o[:, :-1] |= o[:, 1:]; o &= near
-        if (o == out).all(): return out
-        out = o
-
-
-def size(m, k):
-    """The area `m` wider (k > 0) or narrower (k < 0): in a square of k points."""
-    if k < 0: return ~size(~m, -k)
-    for _ in range(k // 2):
-        o = m.copy(); o[1:] |= m[:-1]; o[:-1] |= m[1:]; m = o.copy(); m[:, 1:] |= o[:, :-1]; m[:, :-1] |= o[:, 1:]
-    return m
 
 
 def top(a): return np.maximum(np.maximum(a[..., 0], a[..., 1]), a[..., 2])      # ten times as fast as a.max(2)
@@ -1746,37 +1730,50 @@ def spread(a): return top(a) + top(-a)
 def blur(a, r): return np.dstack([np.asarray(Image.fromarray(a[..., i].astype(np.uint8)).filter(ImageFilter.BoxBlur(r)), np.float32) for i in range(a.shape[2])])
 
 
-def cut(im, back):
-    """The item alone. Valve uses three backdrops (`back`, one after another); the one that fits is taken away where it can be reached from the edge, so grey parts of the item stay. So are the light, the smoke and the shadows painted on it: they change slowly, the edge of a thing does not. Light with a colour stays as light. A picture with a scene of its own is left whole."""
+def ramp(v, a, b): t = np.clip((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
+def soft(m, r): return blur(m[..., None] * 255., r)[..., 0] / 255
+
+
+def backdrop(im, back):
+    """The picture without Valve's thin frame and the backdrop it is painted on; None when it has a scene of its own."""
     if im.size != (256, 170) and abs(im.width / im.height - 1.506) < .02: im = im.resize((256, 170), Image.LANCZOS)
-    x = np.asarray(im.convert("RGB"), np.float32); best = .5
-    if x.shape != back.shape[1:]: return im.convert("RGB")
-    for one in back:
-        e = top(np.abs(x - one)); m = e < 20; fits = m[6:-6, [6, -7]].mean() + m[[6, -7], 6:-6].mean()
-        if fits >= best: best, b, d, near = fits, one, e, m
-    if best == .5: return im.convert("RGB")
-    rim = np.zeros_like(near); rim[:5] = rim[-5:] = True; rim[:, :5] = rim[:, -5:] = True; near |= rim; out = flood(near, rim)
-    thick = size(size(~out, -3), 5); out |= ~thick & (d < 45)
-    a = np.where(out, np.clip((d - 3) / 20, 0, 1), 1)
-    # light, smoke and shadows painted on the backdrop
-    q = x - b; k = blur(np.clip(q / 2 + 128, 0, 255), 1); k = (k - 128) * 2; s = np.zeros_like(d)
-    g = top(np.abs(k[2:] - k[:-2])) / 2; s[1:-1] = g; g = top(np.abs(k[:, 2:] - k[:, :-2])) / 2; s[:, 1:-1] = np.maximum(s[:, 1:-1], g)
-    tone, hue_ = spread(x), spread(k); grey = hue_ < 10; mid = k.sum(2) / 3; low = mid < 0; dark = grey & low; lum = x.mean(2)
-    dummy = (grey & ~low & (tone < 9) & (mid > 25) & (lum > 85) & (lum < 200) & (s < 5)).mean() > .06      # Valve's grey body under the thing: it looks like light
-    ok = (d < 12) & (s < 4) | rim; gone = size(flood(size(ok, -7) | rim, rim), 7) & ok      # not through a narrow gap: that is an edge with a leak, behind it lies dark metal
-    for r in (8, 6, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4):
-        w = (gone & ~rim)[..., None]; n = blur(w * 255., r) / 255; f = np.where(n > .08, (blur((k / 2 + 128) * w, r) / np.maximum(n, .08) - 128) * 2, 0); e = top(np.abs(k - f))
-        ok = np.where(dark, (e < 13) & (s < 9) & (top(-f) < 95), (e < 9) & (s < np.where(grey, 2, 7)) & (top(f) < np.where(grey, 60, 150)) & (~grey | (not dummy))) & (n[..., 0] > .08)
-        ok |= gone; new = size(flood(size(ok, -5) | gone, gone), 5) & ok; more = new.sum() - gone.sum(); gone = new
-        if more < 40: break
-    gone &= ~rim
-    # specks left inside the smoke
-    thick = size(size(~gone & ~out, -3), 5); wide = size(gone, 3)
-    hue = np.clip((hue_ - 6) / 80, 0, 1); a = np.where(gone | wide & ~thick & (tone < 25), np.where(top(k) > 0, hue, 0), a)      # light with a colour stays, as light
-    a[rim & (d < 40)] = 0
-    solid = (a > .5) & ~gone; core = flood(solid, solid & size(size(solid, -9), 3) | solid & (tone > 40)); a[size(solid & ~core, 3) & ~core] = 0      # grey scraps without a thing next to them
-    a = a[..., None]
-    return Image.fromarray(np.dstack([np.clip(np.where(a > .02, (x - b * (1 - a)) / np.maximum(a, .02), 0), 0, 255), a * 255]).astype("uint8"), "RGBA")
+    x = np.asarray(im.convert("RGB"), np.float32)
+    if x.shape != back.shape[1:]: return None
+    d = [top(np.abs(x - b)) for b in back]; same = [(e[6:-6, 6:-6] < 4).mean() for e in d]; edge = [(e[6:-6, [6, -7]] < 20).mean() + (e[[6, -7], 6:-6] < 20).mean() for e in d]
+    if len(d) > 3 and (d[3][150:164, 6:-6] < 20).mean() < .5: same[3] = edge[3] = 0      # the film strip of the taunts is told by its holes: light covers the rest
+    n = int(np.argmax(np.add(same, edge)))
+    return None if max(same) < .05 and max(edge) < .5 else (x[4:-4, 4:-4], back[n][4:-4, 4:-4])
+
+
+def cut(im, back, mask=None):
+    """The item alone. The backdrop is known in every point, so it is subtracted, not guessed: x = a * item + (1 - a) * b with the least `a` that a real colour allows. On Valve's backdrop the result is the original again: nothing can be bitten off, and light and sparks become translucent by themselves. `mask` (masks.py) says where the thing is: there it is solid and keeps its own grey. Haze and shadow outside it fade."""
+    known = backdrop(im, back)
+    if known is None: return im.convert("RGB").resize((198, 132), Image.LANCZOS)
+    x, b = (np.asarray(Image.fromarray(v.astype(np.uint8)).resize((198, 129), Image.LANCZOS), np.float32) for v in known); q = x - b; d = top(np.abs(q))
+    a = np.clip(top(np.maximum(q / (255 - b), -q / np.maximum(b, 1))), 0, 1) * ramp(d, 1, 5)
+    if mask is not None:
+        m = np.asarray(mask.resize((198, 129), Image.BICUBIC), np.float32) / 255; m = np.where(soft(d < 3, 2) > .98, 0, m)      # exactly the backdrop all around: no thing here, whatever the mask says
+        k = q / 2 + 128; e = top(np.abs(blur(k, 1) - blur(k, 3))) > 6; e = np.asarray(Image.fromarray(e).convert("L").filter(ImageFilter.MaxFilter(5))) > 0      # a chain or a strap that the mask has missed has edges and stays
+        haze = ramp(-top(q), -2, 4) * (1 - ramp(spread(x), 14, 40)) * (1 - np.clip(soft(m, 3) * 2, 0, 1)) * (1 - np.clip(soft(e, 2.5) * 1.5, 0, 1))
+        a = np.maximum(a * (1 - .85 * haze), np.clip(soft(m, 1) * 2 - 1, 0, 1))
+    a = a[..., None]; f = np.clip(np.where(a > .004, (x - b * (1 - a)) / np.maximum(a, .004), 0), 0, 255)
+    return Image.fromarray(np.dstack([f, a * 255]).round().astype(np.uint8), "RGBA")
+
+
+class Masks:
+    """Where the thing is on a picture, by the checksum of Valve's file: a picture that Valve has drawn anew has no mask here. The first line tells the places, the masks follow: 128x84, 16 levels, packed."""
+    FILE = SHARE + "/skins-masks.bin"
+
+    def __init__(self):
+        try:
+            with open(self.FILE, "rb") as f: self.at = json.loads(f.readline()); self.start = f.tell()
+        except (OSError, ValueError): self.at = {}
+
+    def get(self, crc):
+        if not self.at.get(str(crc), (0, 0))[1]: return None
+        at, n = self.at[str(crc)]
+        with open(self.FILE, "rb") as f: f.seek(self.start + at); v = np.frombuffer(zlib.decompress(f.read(n)), np.uint8)
+        return Image.fromarray((np.stack([v >> 4, v & 15], 1) * 17).astype(np.uint8).reshape(84, 128))
 
 
 def texture(b):
@@ -1812,10 +1809,14 @@ class Pics:
 
     def open(self):
         with self.lock:
-            if self.pak is None: self.pak = Pak(GAME + "/dota/pak01_dir.vpk", at=lambda f, e: f.startswith("panorama/images/econ/")); self.back = np.asarray(Image.open(BACK).convert("RGB"), np.float32).reshape(-1, 170, 256, 3)
+            if self.pak is None: self.pak = Pak(GAME + "/dota/pak01_dir.vpk", at=lambda f, e: f.startswith("panorama/images/econ/")); self.masks = Masks(); self.back = np.asarray(Image.open(BACK).convert("RGB"), np.float32).reshape(-1, 170, 256, 3)
+
+    def draw(self, img):
+        self.open(); p = picture_of(img); im = texture(self.pak.read(p))
+        return im.convert("RGB").resize((198, 132), Image.LANCZOS) if "/loading_screens/" in p else cut(im, self.back, self.masks.get(self.pak.index[p][4]))      # a loading screen is all scene
 
     def make(self, img):
-        self.open(); p = self.file(img); b = io.BytesIO(); cut(texture(self.pak.read(picture_of(img))), self.back).resize((198, 132), Image.LANCZOS).save(b, "PNG", compress_level=9)      # a tile is 132 wide, 165 on the largest panel
+        self.open(); p = self.file(img); b = io.BytesIO(); self.draw(img).save(b, "PNG", compress_level=9)      # a tile is 132 wide, 165 on the largest panel
         os.makedirs(PICS, exist_ok=True)
         with open(f"{p}.{threading.get_ident()}", "wb") as f: f.write(b.getvalue())
         os.replace(f"{p}.{threading.get_ident()}", p); return b.getvalue()
@@ -1823,7 +1824,7 @@ class Pics:
     def all(self, c):
         """Every picture of the catalogue that is new or that a patch has changed. Returns how many were made."""
         want = {x["img"] for g in (*(h["items"] for h in c["heroes"].values()), *(l for w, l in c["world"].items() if w != "terrain")) for x in g.values()} | {s["img"] for h in c["heroes"].values() for s in h["slots"].values()} - {""}
-        self.open(); note = PICS + "/index.json"; now = {i: self.pak.index[picture_of(i)][4] for i in want if picture_of(i) in self.pak}
+        self.open(); note = PICS + "/index.json"; sums = {i: str(self.pak.index[picture_of(i)][4]) for i in want if picture_of(i) in self.pak}; now = {i: s + "m" * (self.masks.at.get(s, (0, 0))[1] > 0) for i, s in sums.items()}      # drawn again when its mask has come
         try:
             with open(note) as f: had = json.load(f)
         except (OSError, ValueError): had = {}

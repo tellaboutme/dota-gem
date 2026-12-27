@@ -13,7 +13,7 @@ sys.path[:0] = [TOP + "/panel", HERE]
 CODE = {"panel": "backdrop data gems hw lowpoly party refit render roles_model serve skins stratz_players theme_css themes view", "shop": "answers d2pt_shop pros stratz", "draft": "bulk draft dumps matrix sync"}
 STORE = {"panel": "d2-overplus", "shop": "d2pt-shop", "draft": "d2pt-grids"}      # the folders of their data in ~/.local/share
 DATA = ["d2pt-shop/constants", "d2pt-shop/icons", "d2pt-shop/itembuilds-valve", "d2pt-shop/answers.json", "d2pt-shop/neutrals.json", "d2pt-grids/matrix.json", "d2pt-grids/tiers.json",
-        "d2-overplus/medals", "d2-overplus/heroes", "d2-overplus/items", "d2-overplus/skins-catalog.json"]
+        "d2-overplus/medals", "d2-overplus/heroes", "d2-overplus/items", "d2-overplus/skins-catalog.json", "d2-overplus/skins-masks.bin"]
 FONTS = ["/usr/share/fonts/TTF/Rubik[wght].ttf", *(f"/usr/share/fonts/noto/NotoSans-{w}.ttf" for w in ("Regular", "Medium", "Bold")), *(f"/usr/share/fonts/noto/NotoSans{x}.ttf" for x in ("Math-Regular", "Symbols-Medium", "Symbols2-Regular", "Arabic-Medium", "Hebrew-Medium", "Devanagari-Medium", "Thai-Medium")), "/usr/share/fonts/inter/InterVariable.ttf"]
 MODS = {"panel/mod/Gem", "shop/mod/D2PT Shop", "draft/mod/D2PT Draft"}
 
@@ -81,6 +81,8 @@ def fonts():
 
 
 def rest():
+    ai = os.path.expanduser("~/data/ai")      # masks of the icons that a patch has brought; without them an icon is whole, only tinted
+    if os.path.exists(ai + "/venv/bin/python"): run([ai + "/venv/bin/python", TOP + "/panel/masks.py"], env={**os.environ, "HF_HUB_CACHE": ai + "/hf"})
     for d in DATA:
         s, t = f"{SHARE}/{d}", f"{OUT}/data/.local/share/{d}"; os.makedirs(os.path.dirname(t), exist_ok=True); shutil.copytree(s, t) if os.path.isdir(s) else shutil.copy2(s, t)
     b = OUT + "/data/.local/share/minify/current/app/_internal/bin/blank-files"; os.makedirs(b); shutil.copy2(APP + "/_internal/bin/blank-files/blank.vpcf_c", b)
