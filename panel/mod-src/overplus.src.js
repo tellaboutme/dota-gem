@@ -371,8 +371,8 @@ function opBind(w) {                     // the next key becomes the hotkey; a s
 function opHud(part, what, i) { try { var f = GameUI.CustomUIConfig()[part]; if (f) return f[what](i); } catch (e) { opLog(part + " failed " + e); } }      // never keep the object: every map has another one
 function opKeys() {                      // thirty times a second: a quick press lasts about 60 ms
   try {
-    if (GB.c && GB.c !== OP.cfg) { OP.cfg = GB.c; OP.key = GB.c.key; opReg(OP.key); opReg(GB.c.ovkey - 1); }
-    var bar = GB.c ? GB.c.ovkey - 1 : -1;
+    if (GB && GB.c && GB.c !== OP.cfg) { OP.cfg = GB.c; OP.key = GB.c.key; opReg(OP.key); opReg(GB.c.ovkey - 1); }
+    var bar = GB && GB.c ? GB.c.ovkey - 1 : -1;
     [OP.key, bar].forEach(function (i) {
       if (!OP_DATA.binds[i]) return; var on = !!GameUI.IsKeyDown(OP_DATA.binds[i][1]), was = OP.down[i]; OP.down[i] = on; if (!on && !was) { OP.stale[i] = false; return; }
       if (opSeen()) { OP.stale[i] = on; return; }      // a key let go while the menu is open still counts as down after it (seen 2026-12-25): then only the end of the next press can be noticed
@@ -418,7 +418,7 @@ function opParty() {                      // who is in my party: Dota's own menu
 }
 var OPGEM = { show: function (who) { if (!OP.open) opOpen(); (function wait(n) { if (OP.open) opAct("sel:" + who); else if (n) $.Schedule(0.05, function () { wait(n - 1); }); })(40); } };      // a card of the pick screen was clicked
 function opAccept() {                    // only when it is switched on in the settings: Valve's own Accept button, 2 seconds after the window, so that Decline can still be pressed
-  if (!GB.c || !GB.c.accept) return; var p = opTop().FindChildTraverse("PopupAcceptDeclineMatchPanel");
+  if (!GB || !GB.c || !GB.c.accept) return; var p = opTop().FindChildTraverse("PopupAcceptDeclineMatchPanel");
   if (!p || p === OP.accDone || p.BHasClass("Accepted")) { OP.accN = 0; return; }
   var b = p.FindChildTraverse("Button0"); if (++OP.accN < 3 || !b || !b.enabled) return;
   OP.accDone = p; OP.accN = 0; $.DispatchEvent("Activated", b, "mouse"); opLog("match accepted");
