@@ -153,7 +153,7 @@ class App:
                 if self.s["ovkey"] == self.s["key"] + 1:                # one key cannot do both: the last choice wins, the bar gives way
                     self.s["ovkey"] = 0
                 if name in ("theme", "accent") and self.s[name] == themes.limit(name) - 1 and not self.dry: self.dress()
-                if name == "lowpoly":                                   # ten seconds of work: not in the way of the click
+                if name == "lowpoly" and not self.dry:                  # not when the page is only drawn in advance for a button under the cursor: the map went off while the setting stayed on (2026-12-27). Ten seconds of work: not in the way of the click
                     threading.Thread(target=self.sk.low, args=(self.s[name],), daemon=True).start()
                 if name == "period":
                     self.days = WINDOWS[self.s["period"]]

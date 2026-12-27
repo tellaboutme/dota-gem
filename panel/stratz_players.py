@@ -1,7 +1,7 @@
 """All players of a match in ONE request to STRATZ (free personal token), in the same shape as OpenDota's answers.
 OpenDota needs two requests per player and allows about 1000-3000 a day, shared with everything else on this computer."""
 import http.client, json, os, threading, time, urllib.request
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 
 TOKEN = os.path.expanduser("~/.config/d2-overplus/stratz.token"); URL = "https://api.stratz.com/graphql"
 PAGE = 100                 # STRATZ gives at most 100 matches at a time
@@ -46,24 +46,24 @@ def row(m: dict) -> dict | None:
 
 def fetch(pids: list[int], since: dict | None = None, days: int = 180, show=None) -> dict:
     """{pid: {"player": OpenDota-like profile, "matches": rows or [] for a hidden profile}}. since: {pid: time} for players whose older games are already here.
-    Three players a request, several requests at once: one slow player does not hold up the rest. show(result so far): the newest games are here, older ones still to come ("more")."""
-    old = int(time.time()) - days * 86400; since = since or {}; out = {}; todo = [(int(p), 0) for p in pids]
-    def part(some):
-        q = "{" + " ".join(f"p{p}s{s}:player(steamAccountId:{p}){{steamAccount{{name isAnonymous seasonRank guild{{guildId}}}} matches(request:{{take:{PAGE},skip:{s},startDateTime:{int(since.get(p, old))}}}){{{MATCH.replace('$ID', str(p))}}}}}" for p, s in some) + "}"
+    One player a request, several at once, and show({pid: result so far}) after each answer: eight players in shared requests all waited for the slowest one, 12.7 s (2026-12-27). "more": older games are still to come."""
+    old = int(time.time()) - days * 86400; since = since or {}; out = {}
+    def part(p, s):
+        q = f"{{p{p}s{s}:player(steamAccountId:{p}){{steamAccount{{name isAnonymous seasonRank guild{{guildId}}}} matches(request:{{take:{PAGE},skip:{s},startDateTime:{int(since.get(p, old))}}}){{{MATCH.replace('$ID', str(p))}}}}}}}"
         try: return ask(q)
         except (OSError, ValueError) as e: return e
-    with ThreadPoolExecutor(4) as pool:
-        while todo:
-            parts, again = [todo[i:i + 3] for i in range(0, len(todo), 3)], []
-            for some, d in zip(parts, pool.map(part, parts)):
-                for p, s in some:
-                    o = out.setdefault(p, {"player": None, "matches": [], "hidden": False}); x = (d.get(f"p{p}s{s}") if isinstance(d, dict) else None) or {}; a = x.get("steamAccount") or {}; ms = x.get("matches") or []
-                    if a: o.update(player={"profile": {"account_id": p, "personaname": a.get("name")}, "rank_tier": a.get("seasonRank")}, hidden=bool(a.get("isAnonymous")), guild=(a.get("guild") or {}).get("guildId") or 0)
-                    o["matches"] += [r for r in map(row, ms) if r]; o["more"] = False
-                    if x.get("matches") is None: o["failed"] = o.get("failed") or repr(d if isinstance(d, Exception) else "no list")[:200]          # their database gave up on this player: that is not a hidden profile
-                    if len(ms) == PAGE and s < 500: again.append((p, s + PAGE)); o["more"] = True
-            todo = again
-            if todo and show: show(out)
+    with ThreadPoolExecutor(8) as pool:
+        run = {pool.submit(part, int(p), 0): (int(p), 0) for p in pids}
+        while run:
+            fresh = {}
+            for f in wait(run, return_when=FIRST_COMPLETED)[0]:
+                p, s = run.pop(f); d = f.result()
+                o = out.setdefault(p, {"player": None, "matches": [], "hidden": False}); x = (d.get(f"p{p}s{s}") if isinstance(d, dict) else None) or {}; a = x.get("steamAccount") or {}; ms = x.get("matches") or []
+                if a: o.update(player={"profile": {"account_id": p, "personaname": a.get("name")}, "rank_tier": a.get("seasonRank")}, hidden=bool(a.get("isAnonymous")), guild=(a.get("guild") or {}).get("guildId") or 0)
+                o["matches"] += [r for r in map(row, ms) if r]; o["more"] = False; fresh[p] = o
+                if x.get("matches") is None: o["failed"] = o.get("failed") or repr(d if isinstance(d, Exception) else "no list")[:200]          # their database gave up on this player: that is not a hidden profile
+                if len(ms) == PAGE and s < 500: run[pool.submit(part, p, s + PAGE)] = p, s + PAGE; o["more"] = True
+            if run and show: show(fresh)
     return out
 
 

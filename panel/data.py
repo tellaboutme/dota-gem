@@ -23,7 +23,7 @@ class Store:
         self.lock, self.net, self.last, self.blocked = threading.Lock(), threading.Lock(), 0.0, 0.0
         self.log = lambda kind, /, **kw: None; self.want, self.tried = set(), {}
         self.ended, self.wake = threading.Lock(), lambda: None; self.blocked = min(time.time() + 3600, self.cached("pause:opendota")[1] or 0.0)      # a restart of the service does not forget that OpenDota has asked us to wait
-        self.jobs, self.queued, self.version, self.failed = None, set(), 0, {}; self.quick, self.tl, self.why, self.art, self.retry = None, threading.local(), {}, None, 0
+        self.jobs, self.queued, self.version, self.failed = None, set(), 0, {}; self.asking = set(); self.quick, self.tl, self.why, self.art, self.retry = None, threading.local(), {}, None, 0
 
     @staticmethod
     def _open(path):
@@ -140,7 +140,7 @@ class Store:
             return self.get("matches", f"v5:{pid}", path)
         t, v = self.cached(f"matches:v5:{pid}")
         if (v is None or not -60 < time.time() - t < TTL["matches"]) and not self.spare(v):
-            self.want.add(int(pid)); self.later("bulk", self._bulk, self.quick)
+            if int(pid) not in self.asking: self.want.add(int(pid)); self.later("bulk", self._bulk, self.quick)
         return v
 
     def _again(self, pids):
@@ -154,18 +154,19 @@ class Store:
         """Everyone the panel is waiting for. Older rows stay: each source misses some games."""
         time.sleep(.05)                                  # the panel names its players one by one
         done = False
-        while self.want:                                 # somebody may have been named while the last ones were loading
-            pids, self.want = sorted(self.want), set(); done = True; t0 = time.time()
-            here = {p: self.cached(f"matches:v5:{p}") for p in pids}
-            since = {p: t - 2 * 86400 for p, (t, v) in here.items() if v and t and "with" in v[-1]}      # only what is new: two days back also catches games the source learned late. A list that OpenDota began has no parties: all of it again
-            def show(got): self._keep([p for p in pids if p in got], got, t0); self.changed()
-            got = stratz_players.fetch(pids, since, show=show); self._keep(pids, got, t0); self._late(pids)
-            bad = [p for p in pids if got[p].get("failed")]
-            for p in bad: self.tried[p] = time.time()      # the next look goes to OpenDota
-            if bad: self._again(bad); self.log("load_failed", what="stratz", err=got[bad[0]]["failed"])
-            else: self.retry = 0
-            self.want -= set(pids)
-            self.log("bulk", players=len(pids), failed=len(bad), ms=round(1000 * (time.time() - t0)))
+        while pids := sorted(self.want - self.asking):
+            self.want -= set(pids); self.asking |= set(pids); self.queued.discard("bulk"); done = True; t0 = time.time()      # whoever is named from now on is asked for at once, beside these
+            try:
+                here = {p: self.cached(f"matches:v5:{p}") for p in pids}
+                since = {p: t - 2 * 86400 for p, (t, v) in here.items() if v and t and "with" in v[-1]}      # only what is new: two days back also catches games the source learned late. A list that OpenDota began has no parties: all of it again
+                def show(got): self._keep(list(got), got, t0); self.changed()
+                got = stratz_players.fetch(pids, since, show=show); self._keep(pids, got, t0); self._late(pids)
+                bad = [p for p in pids if got[p].get("failed")]
+                for p in bad: self.tried[p] = time.time()      # the next look goes to OpenDota
+                if bad: self._again(bad); self.log("load_failed", what="stratz", err=got[bad[0]]["failed"])
+                else: self.retry = 0
+                self.log("bulk", players=len(pids), failed=len(bad), ms=round(1000 * (time.time() - t0)))
+            finally: self.want -= set(pids); self.asking -= set(pids)
         return done
 
     def _keep(self, pids, got, t0):

@@ -376,7 +376,8 @@
 .D2PTHalf .D2PTCounterHero { width: 15px; height: 15px; }
 .D2PTHalf .D2PTSecTitle { font-size: 14px; }
 /* only as tall as what is in it: the game stays visible below */
-.D2PTWide .D2PTWrap { height: fit-children; max-height: 100%; }
+.D2PTWide .D2PTWrap { height: fit-children; max-height: 100%; vertical-align: center; }      /* beside the middle of the shop, however long the page is */
+.D2PTWide #ItemBuildContainer { flow-children: none; }
 .D2PTWide .D2PTBody { height: fit-children; max-height: 650px; }
 .D2PTWide .D2PTTabs { width: fit-children; }
 /* the next item */

@@ -46,17 +46,23 @@ def reason(p, s):
     return f"{games(n, s)} together, last {ago}" if s["lang"] else f"вместе {games(n, s)}, последняя {ago}"
 
 
+def middle(ranks):
+    """The average medal of a team, in the same numbers: 53 = the fifth medal with three stars."""
+    n = [5 * (t // 10) + min(5, t % 10 or 1) - 1 for t in ranks if t]; a = round(sum(n) / len(n)) if n else 0
+    return min(80, a // 5 * 10 + a % 5 + 1) if n else None
+
+
 def now(st, me, live, days, s):
     """The page of the match that is on now, in the shape of match()."""
-    teams = []
+    teams = []; seats = st.seats(me)
     for letter, team in table(st, me, live).items():
         rows = []
         for p in team:
             d = who(st, p["pid"], p["hero"], days, s); own = st.matches(p["pid"]) if p["pid"] else []; full = summary(own if isinstance(own, list) else [], WINDOWS[-1]); sh = shares(full["rows"]) if full["games"] > 4 else []
             rows.append({**d, **p, "why": reason(p, s) if p["why"] and p["p"] < 1 else "", "me": p["pid"] == me, "name": ((st.player(p["pid"]).get("profile") or {}).get("personaname") if p["pid"] else None) or tr(s, "Аноним" if any(live["ids"]) else "Ещё не видно"),
-                         "pos": sh.index(max(sh)) + 1 if sh else 0, "top": [h for h, *_ in full["heroes"][:5]]})
+                         "pos": sh.index(max(sh)) + 1 if sh else 0, "top": [h for h, *_ in full["heroes"][:5]], "form": [won(m) for m in full["rows"][:10]], "met": sum(p["pid"] in ten for _, ten, _ in seats) if p["pid"] and p["pid"] != me else 0})
         wr = [p["wr"] for p in rows if p["wr"] is not None]
-        teams.append({"name": tr(s, "Союзники" if letter == "a" else "Враги"), "players": rows, "wr": round(sum(wr) / len(wr)) if wr else None, "known": len(wr)})
+        teams.append({"name": tr(s, "Союзники" if letter == "a" else "Враги"), "players": rows, "wr": round(sum(wr) / len(wr)) if wr else None, "known": len(wr), "rank": middle([p["rank"] for p in rows])})
     return {"live": True, "id": 0, "state": "", "teams": teams, "seen": any(live["ids"]), "score": st.score(), "guess": s["party"] and any(p["why"] for t in teams for p in t["players"]), "party": [p["name"] for p in teams[0]["players"] if not p["me"] and p["party"] is not None and p["p"] == 1]}
 
 

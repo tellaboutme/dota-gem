@@ -629,6 +629,11 @@ function d2ptBuild(w) {
 function d2ptStyleTick() {              // changed in the settings during a match: the shop and the glow follow, as the bar does
   d2ptStyle(); $.Schedule(3.0, d2ptStyleTick);
 }
+function d2ptFold() {                   // Valve's button that folds the guide stays in the corner of our page, which is as tall as what is in it and stands in the middle of the shop
+  var b = d2ptShop().FindChildTraverse("GuidesButton"), w = d2ptFind("D2PTWrap"), k = b && b.actualuiscale_x || 1; if (!b || !w) return;
+  var y = D2PT.on && w.actuallayoutheight > 0 ? Math.round((w.GetPositionWithinWindow().y - b.GetParent().GetPositionWithinWindow().y) / k) + 12 + "px" : null;
+  if (y !== null && !/^-?\d+px$/.test(y) || y === D2PT.foldAt) return; D2PT.foldAt = b.style.marginTop = y;
+}
 function d2ptApplyMode() {
   d2ptShop().SetHasClass("D2PTWide", D2PT.on);
   var a = d2ptFind("D2PTTabOurs"), b = d2ptFind("D2PTTabGuide");
@@ -1374,6 +1379,7 @@ function d2ptSkillTick() {
 }
 
 function d2ptLiveTick() {
+  try { if (d2ptShop().BHasClass("ShopOpen")) d2ptFold(); } catch (e1) { d2ptLogOnce("fold" + e1, "fold error " + e1); }
   try { if (d2ptShown()) d2ptLiveUpdate(); } catch (e2) { d2ptLogOnce("liveerr" + e2, "live update error " + e2); }
   $.Schedule(0.5, d2ptLiveTick);
 }

@@ -92,6 +92,7 @@ a.s.update(key=0, ovkey=5); a.act("set:ovfps"); assert a.s["ovfps"] == 0; a.act(
 for f in range(len(themes.OPTIONS["font"][1])):      # no name of a setting is cut or runs under its buttons, in either language
     for l in (0, 1):
         for k in (k for *_, ks in render.cards() for k in ks): n = render.tr({"lang": l}, themes.OPTIONS[k][0] if k != "key" else "Клавиша"); assert render.text_mask(n, 15, 500, f)[1] <= render.label_room(k), (n, f, render.text_mask(n, 15, 500, f)[1], render.label_room(k))
+_sk, _low, _dry = getattr(a, "sk", None), [], a.dry; a.sk = type("K", (), {"low": lambda self, on: _low.append(on)})(); a.dry = True; a.act("set:lowpoly"); a.act("set:lowpoly"); time.sleep(.05); assert not _low, "a page drawn in advance switches nothing"; a.dry = False; _save, a.save = a.save, lambda: None; a.act("set:lowpoly"); time.sleep(.05); a.act("set:lowpoly"); time.sleep(.05); assert len(_low) == 2; a.sk, a.dry, a.save = _sk, _dry, _save
 a.act("set:key:0"); a.act("set:ovkey:3"); a.act("set:key:2"); assert a.s["ovkey"] == 0
 assert len({b[0] for b in themes.BINDS}) == len({b[1] for b in themes.BINDS}) == len({b[2] for b in themes.BINDS}) == len(themes.BINDS); a.act("bind:key"); assert a.bind == "key"; a.act("bind:key"); assert not a.bind; a.act("bind:ovkey"); a.act(f"set:ovkey:{len(themes.BINDS)}"); assert a.s["ovkey"] == len(themes.BINDS) and not a.bind; a.act("set:ovkey:0")
 a.act("overlay"); a.act("gear"); assert a.settings is True; a.act("gear"); assert a.settings is False
@@ -201,8 +202,8 @@ def fake(q):
     if "p9s0" in q: raise OSError("down")
     return {f"p{p}s{s}": {"steamAccount": {"name": p}, "matches": [{"id": int(s) + k, "didRadiantWin": True, "startDateTime": now, "durationSeconds": 1, "gameMode": "TURBO", "lobbyType": "RANKED", "players": [{"playerSlot": 0, "heroId": 1, "kills": 0, "deaths": 0, "assists": 0, "numLastHits": 0, "goldPerMinute": 0, "experiencePerMinute": 0}]} for k in range(100 if p == "1" and s == "0" else 5)]} for p, s in re.findall(r"p(\d+)s(\d+):", q)}
 ask, stratz_players.ask, seen = stratz_players.ask, fake, []
-r = stratz_players.fetch([1, 2, 3, 9], show=lambda o: seen.append((len(o[1]["matches"]), o[1]["more"]))); stratz_players.ask = ask
-assert seen == [(100, True)] and len(r[1]["matches"]) == 105 and not r[1]["more"] and r[9]["failed"] and not r[2].get("failed") and len(r[3]["matches"]) == 5, seen
+r = stratz_players.fetch([1, 2, 3, 9], show=lambda o: seen.extend((len(o[p]["matches"]), o[p]["more"]) for p in o if p == 1)); stratz_players.ask = ask
+assert seen[0] == (100, True) and len(r[1]["matches"]) == 105 and not r[1]["more"] and r[9]["failed"] and not r[2].get("failed") and len(r[3]["matches"]) == 5, seen
 # the first page is drawn before anybody asks; opening tells the mod whether the picture it has is still right
 g = serve.App(G(), 1); g.st.tl = threading.local(); g.s = dict(themes.DEFAULT); g.dry = True; threading.Thread(target=g.prepare_loop, daemon=True).start(); t = time.time()
 while not g.pages and time.time() - t < 20: time.sleep(.05)

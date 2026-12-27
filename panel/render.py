@@ -250,21 +250,14 @@ class Canvas:
         if im:
             self.im.alpha_composite(im, (self.q(x), self.q(y) + self.oy))
 
-    def frame(self, x, y, w, h, r, c, fill, t=1, whole=True):
-        """A box with an edge t wide; not whole: the edge is broken into dashes. Counted in real pixels, or an edge would be lost in the rounding."""
+    def frame(self, x, y, w, h, r, c, fill, t=1):
+        """A box with an edge t wide. Counted in real pixels, or an edge would be lost in the rounding."""
         x0, y0, x1, y1, e = self.q(x), self.q(y) + self.oy, self.q(x + w), self.q(y + h) + self.oy, max(1, self.q(t)); c, fill = (z if len(z) == 4 else z + (255,) for z in map(self.col, (c, fill))); r = r * self.cr * self.k
         for i, z in ((0, c), (e, fill)): size = x1 - x0 - 2 * i, y1 - y0 - 2 * i; self.im.paste(Image.new("RGBA", size, z), (x0 + i, y0 + i), mask(*size, round(max(0, r - i))))
-        if whole: return
-        g = max(2, self.q(5)); end = r + self.q(4)
-        for a, b, flat in ((x0 + end, x1 - end, True), (y0 + end, y1 - end, False)):
-            n = max(1, round((b - a) / self.q(13)))
-            for i in range(n):
-                u = round(a + (i + .5) * (b - a) / n - g / 2)
-                for v in ((y0, y1 - e) if flat else (x0, x1 - e)): self.d.rectangle((u, v, u + g - 1, v + e - 1) if flat else (v, u, v + e - 1, u + g - 1), fill=fill)
 
     def party(self, x, y, w, h, g, sure=True):
-        """The tinted card behind the players of one party. A whole edge: Dota says so; a broken one: a guess."""
-        col = self.p[f"p{g % 2}"]; mix = lambda t: themes.mix(self.p["bg"], col, t); self.frame(x, y, w, h, 10, mix(.55 if sure else .8), mix(.16 if sure else .08), 1, sure)
+        """The tinted card behind the players of one party. A bar at the left: Dota says so; a paler one without it: a guess."""
+        col = self.p[f"p{g % 2}"]; mix = lambda t: themes.mix(self.p["bg"], col, t); self.frame(x, y, w, h, 10, mix(.6 if sure else .5), mix(.16 if sure else .08), 1.5)
         if sure: self.box(x, y + 9, 4, h - 18, 2, col)
 
     def note(self, right, y, g, text):
@@ -555,22 +548,27 @@ WHO_W, WHO_H = 116, 52
 
 
 def who(s, d, k=1.0, slim=False):
-    """The card under a player's place on the pick screen, see view.who(). slim: one line, for the screen after the picks, where there is less room."""
-    H_ = 28 if slim else WHO_H; c = canvas(s, WHO_W, H_, k); c.cr = themes.CORNERS[s["corners"]]; x = 8; bg = c.p["bg"] + (238,)
-    if d.get("party") is None: c.box(0, 0, WHO_W, H_, 9, bg)
-    else: c.frame(0, 0, WHO_W, H_, 9, c.p[f"p{d['party'] % 2}"], bg, 2, d["sure"])      # one colour side by side = one party
-    if d["rank"] and not (slim and d["hero"]): c.medal(d["rank"], 5, 2 if slim else 3, 24); x = 33
-    if d["state"]:
-        c.text(*((WHO_W - 10, 14, tr(s, "загрузка" if d["state"] == "loading" else "скрыт"), 13, 500, "mu", "rm") if slim else (WHO_W / 2, 38 if d["rank"] else WHO_H / 2, tr(s, "загрузка" if d["state"] == "loading" else "скрыт"), 13, 500, "mu", "mm"))); return c.im
-    y = 14 if slim else 15; c.text(x, y, "—" if d["wr"] is None else f"{d['wr']}%", 17, 700, c.wr(d["wr"]))
-    if slim and d["hero"]: c.text(WHO_W - 8, y, f"{d['on'][1]}%·{d['on'][0]}" if d["on"][0] else tr(s, "впервые"), 12, 600, c.wr(d["on"][1]) if d["on"][0] else "loss" if s["colors"] else "tx", "rm"); return c.im
-    c.text(WHO_W - 8, y, games(d["games"], s) if d["games"] < 100 and x < 33 and not s["lang"] else d["games"], 11, 500, "mu", "rm")
+    """The card under a player's place on the pick screen, see view.who(). slim: one line, for the screen after the picks, where there is less room.
+    It lies on Dota's own dark bar, so it is dark in every theme; a closed profile takes one line only."""
+    if themes.lum(themes.palette(s)["bg"]) > .18: s = {**s, "theme": 0, "accent": 0}
+    low = slim or d["state"] == "hidden"; h = 28 if low else WHO_H; c = canvas(s, WHO_W, 28 if slim else WHO_H, k); c.cr = themes.CORNERS[s["corners"]]; bg = c.p["bg"] + (226,); x = 8
+    if d.get("party") is None: c.box(0, 0, WHO_W, h, 9, bg)
+    else: col = c.p[f"p{d['party'] % 2}"]; c.frame(0, 0, WHO_W, h, 9, col if d["sure"] else themes.mix(c.p["bg"], col, .7), bg, 2)      # one colour side by side = one party
+    if d["rank"] and not (slim and d["hero"]): c.medal(d["rank"], 6, 2, 24); x = 34
+    if d["state"] == "hidden": c.text((x + WHO_W - 8) / 2, 14, tr(s, "скрыт"), 13, 500, "mu", "mm"); return c.im
+    if d["state"]:                                                          # still loading: the shape of what is coming
+        c.box(x, 9, 38, 11, 5, "s2"); c.box(WHO_W - 30, 10, 22, 9, 4, "s1")
+        for i in range(0 if slim else 3): c.box(6 + i * 35, 29, 34, 18, 4, "s2")
+        return c.im
+    c.text(x, 14, "—" if d["wr"] is None else f"{d['wr']}%", 17, 700, c.wr(d["wr"]))
+    if slim and d["hero"]: c.text(WHO_W - 8, 14, f"{d['on'][1]}%·{d['on'][0]}" if d["on"][0] else tr(s, "впервые"), 12, 600, c.wr(d["on"][1]) if d["on"][0] else "loss" if s["colors"] else "tx", "rm"); return c.im
+    c.text(WHO_W - 8, 14, games(d["games"], s) if d["games"] < 100 and x < 33 and not s["lang"] else d["games"], 12, 500, "mu", "rm")
     if slim: return c.im
     if d["hero"]:
-        n, wr = d["on"]; c.text(8, 38, tr(s, "Герой" if n else "Герой впервые"), 11, 500, "mu" if n else "loss" if s["colors"] else "tx")
+        n, wr = d["on"]; c.text(8, 38, tr(s, "Герой" if n else "Герой впервые"), 12, 500, "mu" if n else "loss" if s["colors"] else "tx")
         if n: c.text(WHO_W - 8, 38, f"{wr}% · {n}", 13, 600, c.wr(wr), "rm")
     else:
-        for i, h in enumerate(d["top"]): c.hero(h, 7 + i * 35, 29, 32, 18, 4)
+        for i, f in enumerate(d["top"]): c.hero(f, 6 + i * 35, 29, 34, 18, 4)
     return c.im
 
 
@@ -653,7 +651,7 @@ def draw(view, s):
         x, m = 26, wx - 64
         if r["hero"]:
             c.hero(r["hero"], x, y + 8, 42, 24, 5); x += 52
-        elif r["hero"] == 0: c.box(x, y + 8, 42, 24, 5, "s2"); x += 52      # not picked yet: the names stay in line
+        elif r["hero"] == 0 and any(q["hero"] for q in view["rows"].values()): c.box(x, y + 8, 42, 24, 5, "s2"); x += 52      # not picked yet: the names stay in line. Before the first pick there is nothing to line up with
         if r["pos"]:
             c.role(r["pos"], x - 3, y + 11, 18); x += 22
         if s["medals"]:
@@ -870,13 +868,13 @@ def live(c, v, s):
     c.text(x, 74, tr(s, "Твоя пати") + ": " + ", ".join(m["party"]) if m["party"] else tr(s, "Винрейт за выбранный период, герои за 180 дней") if m["seen"] else tr(s, "Dota ещё не показала игроков, страница обновится сама"), 14, 500 if m["party"] else 400, "mu", maxw=X1 - x)
     a, b = m["teams"]; mid = (X0 + X1) / 2; c.box(X0, 104, X1 - X0, 78, 14, "s1")
     for tm, at, al in ((a, X0 + 18, "lm"), (b, X1 - 18, "rm")):
-        c.text(at, 126, tm["name"], 16, 600, "tx", al); c.text(at, 148, f"{tr(s, 'открыты')}: {tm['known']}/5", 13, 500, "mu", al)
+        c.text(at, 126, tm["name"], 16, 600, "tx", al); c.text(at, 148, " · ".join(x for x in (rank(tm["rank"], s), f"{tr(s, 'открыты')}: {tm['known']}/5") if x), 13, 500, "mu", al)
     c.text(mid, 118, tr(s, "Средний винрейт"), 12, 400, "mu", "mm")
     for tm, at, al in ((a, mid - 14, "rm"), (b, mid + 14, "lm")): c.text(at, 145, "—" if tm["wr"] is None else f"{tm['wr']}%", 30, 700, c.wr(tm["wr"]) if tm["wr"] is not None else "mu", al)
     c.text(mid, 143, ":", 22, 600, "mu", "mm"); wx, gx, hx, ix = X0 + 306, X0 + 362, X0 + 430, X0 + 494
     for i, tm in enumerate((a, b)):
         ys = match_rows()[5 * i:5 * i + 5]; y0 = ys[0] - 15; spans = {}; c.text(X0, y0, tm["name"], 13, 600, "mu")
-        for h, at in ((tr(s, "винрейт"), wx), (tr(s, "игры"), gx), (tr(s, "на герое"), hx)): c.text(at, y0, h, 13, 400, "mu", "mm")
+        for h, at in ((tr(s, "винрейт"), wx), (tr(s, "игры"), gx), (tr(s, "на герое" if any(p["hero"] for p in tm["players"]) else "последние 10"), hx)): c.text(at, y0, h, 13, 400, "mu", "mm")
         c.text(ix, y0, tr(s, "любимые герои"), 13, 400, "mu")
         for p, y in zip(tm["players"], ys):
             if s["party"] and p["party"] is not None: spans.setdefault(p["party"], [p]).append(y)
@@ -887,18 +885,22 @@ def live(c, v, s):
             if p["hero"]: c.hero(p["hero"], X0, y + 8, 52, 30, 6)
             else: c.box(X0, y + 8, 52, 30, 6, themes.mix(c.p["s2"], c.p["bg"], .45) if p["me"] else "s1")
             if p["pos"]: c.role(p["pos"], X0 + 62, y + 14, 18)
-            if s["medals"]: c.medal(p["rank"], X0 + 238, y + 9, 28)
-            c.text(X0 + 88, my, p["name"], 15, 600 if p["me"] else 500, "tx" if p["pid"] else "mu", maxw=144 if s["medals"] else 176)
+            if s["medals"]: c.medal(p["rank"], X0 + 238 if p["hero"] else X0 + 11, y + 9 if p["hero"] else y + 8, 28 if p["hero"] else 30)      # no hero yet: the medal stands in his place
+            c.text(X0 + 88, my, p["name"], 15, 600 if p["me"] else 500, "tx" if p["pid"] else "mu", maxw=144 if s["medals"] and p["hero"] else 176)
+            if p["state"] == "loading" and p["pid"]:                          # the shape of what is coming
+                for bx, w, h in ((wx - 20, 40, 12), (gx - 13, 26, 12), *((ix + j * 51, 45, 26) for j in range(5))): c.box(bx, my - h / 2, w, h, 5, "s2")
             if p["state"]:
-                if p["pid"]: c.text(wx, my, tr(s, "загрузка" if p["state"] == "loading" else "скрыт"), 13, 400, "mu", "mm")
+                if p["pid"] and p["state"] != "loading": c.text(wx, my, "—", 15, 600, "mu", "mm"); c.text(ix, my, tr(s, "профиль закрыт") + (f" · {tr(s, 'виделись')}: {games(p['met'], s)}" if p["met"] else ""), 13, 400, "mu", maxw=X1 - ix - 4)
                 continue
             c.text(wx, my, "—" if p["wr"] is None else f"{p['wr']}%", 15, 600, c.wr(p["wr"]) if p["wr"] is not None else "mu", "mm"); c.text(gx, my, p["games"], 14, 400, "tx", "mm")
             n, wr = p["on"]
             if p["hero"]: c.text(hx, my, f"{wr}% · {n}" if n else "0", 14, 600 if n else 400, c.wr(wr) if n else "mu", "mm")
+            else:
+                for j, up in enumerate(p["form"][::-1]): c.box(hx - 44 + j * 9, my - 4, 7, 8, 2, "winb" if up else "lossb")
             for j, h in enumerate(p["top"]): c.hero(h, ix + j * 51, y + 10, 45, 26, 5)
         for g, (p, *l) in spans.items():
             if p["why"]: c.note(X1 - 4, l[0] + 1, g, f"{round(100 * p['p'])}% · {p['why']}")
-    if m["guess"]: n, ok = m["score"]; c.text(X0, 768, tr(s, "Пунктир: пати угадана, рядом вероятность") + (f". {tr(s, 'Верно в твоих матчах')}: {ok} {tr(s, 'из')} {n}" if n > 9 else ""), 13, 400, "mu", maxw=X1 - X0 - 40)
+    if m["guess"]: n, ok = m["score"]; c.text(X0, 768, tr(s, "Процент: насколько вероятно, что это пати") + (f". {tr(s, 'Верно в твоих матчах')}: {ok} {tr(s, 'из')} {n}" if n > 9 else ""), 13, 400, "mu", maxw=X1 - X0 - 40)
 
 
 def match(c, v, s):
