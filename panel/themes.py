@@ -29,13 +29,19 @@ OPTIONS = {
     "accept":  ("Автопринятие", ("Выкл", "Вкл")),
     "lowpoly": ("LowPoly Map", ("Выкл", "Вкл")),
     "lang":    ("Язык", ("Русский", "English")),
-    "key":     ("Клавиша", ("]" if sys.platform == "darwin" else "Ins", "Home", "End", "PgUp", "PgDn", "Del")),
     "period":  ("Период", ("7 дней", "30 дней", "180 дней")),
     "sort":    ("Герои", ("По играм", "По винрейту")),
     "medals":  ("Медали в списке", ("Выкл", "Вкл")),
     "party":   ("Пати вместе", ("Выкл", "Вкл")),
     "colors":  ("Цветной винрейт", ("Выкл", "Вкл")),
 }
+# Keys that can be bound: Dota's name for the menu, what we write, the number that GameUI.IsKeyDown takes over a match, whether it types a letter. Settings keep the place in this list: only add to its end.
+# Not here: F11 belongs to the builder, F12 to Steam; Escape, Enter, Tab, Space and the arrows to Dota's own menus.
+BINDS = [("insert", "Ins", 73, 0), ("home", "Home", 75, 0), ("end", "End", 76, 0), ("pageup", "PgUp", 77, 0), ("pagedown", "PgDn", 78, 0), ("delete", "Del", 74, 0), *((f"f{i}", f"F{i}", 92 + i, 0) for i in range(1, 11)),
+         *((c, c.upper(), 11 + i, 1) for i, c in enumerate("abcdefghijklmnopqrstuvwxyz")), *((str(i), str(i), 1 + i, 1) for i in range(10)),
+         *((n, c, k, 1) for n, c, k in (("lbracket", "[", 53), ("rbracket", "]", 54), ("semicolon", ";", 55), ("apostrophe", "'", 56), ("comma", ",", 58), ("period", ".", 59), ("slash", "/", 60), ("backslash", "\\", 61), ("minus", "-", 62), ("equal", "=", 63))),
+         *((f"pad_{i}", f"Num {i}", 37 + i, 1) for i in range(10)), *((f"pad_{n}", f"Num {c}", k, 1) for n, c, k in (("divide", "/", 47), ("multiply", "*", 48), ("minus", "-", 49), ("plus", "+", 50), ("decimal", ".", 52)))]
+MAC_KEY = next(i for i, b in enumerate(BINDS) if b[0] == "rbracket")      # a Mac keyboard has no Insert
 # The cards of the settings page, column by column; an option with Off and On is a switch, NOTES say what it does.
 CARDS = ((("Внешний вид", ("font", "zoom", "corners", "opacity", "newyear")), ("Матч", ("accept", "lowpoly"))), (("Статистика", ("period", "sort", "medals", "party", "colors")), ("Управление", ("lang", "key"))))
 NOTES = {"accept": "Сам нажмёт «Принять». Будь рядом", "lowpoly": "Простая карта, со следующего матча"}
@@ -54,7 +60,6 @@ OVERLAY = {
     "ovlock":  ("Двигать мышью", ("Можно", "Закреплён")),
     "ovanim":  ("Движение", ("Без анимации", "Плавное", "Пружина")),
     "ovrate":  ("Обновлять", ("1 с", "2 с", "4 с")),
-    "ovkey":   ("Спрятать и вернуть", ("Нет", "]" if sys.platform == "darwin" else "Ins", "Home", "End", "PgUp", "PgDn", "Del")),
 }
 _bar = lambda parts, **kw: {**{k: int(k[2:] in parts) for k in PARTS}, "ovsize": 2, "ovfill": 1, "ovround": 1, "ovedge": 1, "ovtone": 0, "ovcaps": 1, "ovlines": 1, **kw}
 PRESETS = {                                                       # ready looks: they never touch where it is shown, keys and motion
@@ -80,7 +85,7 @@ def overlay_groups():
 
 
 def limit(key):
-    return 1 << 24 if key == "bg" else 4 if key == "bgdim" else ZOOM[1] + 1 if key == "zoom" else len(NAMES) if key == "theme" else OWN_AC + 1 if key == "accent" else 1 << 24 if key in ("owntheme", "ownaccent") else 100 if key == "ownrev" else 2 if key in PARTS else len({**OPTIONS, **OVERLAY}[key][1])
+    return len(BINDS) if key == "key" else len(BINDS) + 1 if key == "ovkey" else 1 << 24 if key == "bg" else 4 if key == "bgdim" else ZOOM[1] + 1 if key == "zoom" else len(NAMES) if key == "theme" else OWN_AC + 1 if key == "accent" else 1 << 24 if key in ("owntheme", "ownaccent") else 100 if key == "ownrev" else 2 if key in PARTS else len({**OPTIONS, **OVERLAY}[key][1])
 
 
 def switch(key): return key in OPTIONS and OPTIONS[key][1] == ("Выкл", "Вкл")
@@ -98,6 +103,7 @@ def load():
                 s["zoom"] = 90 + 10 * v
     except (OSError, ValueError, AttributeError):
         pass
+    if sys.platform == "darwin" and not s["key"]: s["key"] = MAC_KEY
     s["zoom"] = max(ZOOM[0], min(ZOOM[1], s["zoom"]))
     return s
 
@@ -205,7 +211,7 @@ def palette(s):
 EN = {
     "Графит": "Graphite", "Чёрная": "Black", "Светлая": "Light", "Полночь": "Midnight", "Своя": "Custom", "Выбрано": "Selected", "Кнопка": "Button", "Лес": "Forest", "Янтарь": "Amber",
     "Оверлей": "Overlay", "Настроить": "Customise", "Готовые виды": "Ready looks", "Что показывать": "What to show", "Пинг": "Ping", "Процессор": "CPU", "Видеокарта": "GPU", "Температура": "Temperature", "Память": "Memory", "Видеопамять": "Video memory", "Часы": "Clock", "Где показывать": "Where to show", "На экране пиков": "On the pick screen", "Нет": "No", "Да": "Yes", "Рамка": "Border", "Тонкая": "Thin", "Яркая": "Bright", "Цвет цифр": "Number colour", "Обычный": "Normal", "По нагрузке": "By load", "Подписи": "Labels", "Разделители": "Dividers", "Двигать мышью": "Drag with mouse", "Можно": "Allowed", "Закреплён": "Locked", "Движение": "Motion", "Без анимации": "None", "Плавное": "Smooth", "Пружина": "Springy", "Обновлять": "Refresh", "1 с": "1 s", "2 с": "2 s", "4 с": "4 s", "Спрятать и вернуть": "Hide and bring back", "Минимум": "Minimal", "Вернуть на место": "Reset position", "Тащи его левой кнопкой, правая вернёт на место.": "Drag it with the left button, the right one puts it back.", "← Назад": "← Back",
-    "Лаванда": "Lavender", "Сакура": "Sakura", "Арктика": "Arctic", "Язык": "Language", "Клавиша": "Hotkey", "Шрифт": "Font", "Новый год": "New Year",
+    "Лаванда": "Lavender", "Сакура": "Sakura", "Арктика": "Arctic", "Язык": "Language", "Клавиша": "Hotkey", "Нажми клавишу…": "Press a key…", "Шрифт": "Font", "Новый год": "New Year",
     "Размер": "Size", "Внешний вид": "Appearance", "Управление": "Controls", "Автопринятие": "Auto accept", "Стекло": "Glass", "Сам нажмёт «Принять». Будь рядом": "Presses Accept itself. Stay close", "Углы": "Corners", "Фон": "Background", "Период": "Period", "FPS, пинг и нагрузка поверх игры": "FPS, ping and load over the game", "Своя картинка в меню Доты": "Your own picture in Dota's menu", "Герои по порядку": "Sort heroes",
     "LowPoly Map": "LowPoly Map", "Простая карта, со следующего матча": "A simple map, from the next match", "Медали в списке": "Medals in list", "Пати вместе": "Show parties", "Цветной винрейт": "Coloured winrate", "В матче": "In match", "Везде": "Everywhere", "Выкл": "Off", "Вкл": "On",
     "Гирлянда": "Lights", "Со снегом": "With snow", "Прямые": "Square", "Средние": "Medium", "Круглые": "Round", "Плотный": "Solid", "Лёгкий": "Light",

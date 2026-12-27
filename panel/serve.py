@@ -107,8 +107,9 @@ class App:
         v = self.v
         return dict(v["card"]["windows"])[v["days"]]["rows"][:20] if v and not v["settings"] and not v["match"] else []
 
+    bind = ""
     def act(self, a):
-        k, _, rest = a.partition(":")
+        k, _, rest = a.partition(":"); self.bind = rest if k == "bind" and rest in ("key", "ovkey") and rest != self.bind else ""      # waiting for a key
         if k in ("open", "sel", "match", "mp", "back", "find", "live"): self.tab = False
         if k == "open":                              # the panel comes back on the page it was closed on; after a start of Dota on the first one
             self.me = my_id() or self.me
@@ -228,7 +229,7 @@ class App:
         return bool(self.v) and (sum(r["hidden"] == themes.tr(self.s, "загрузка") for r in self.v["rows"].values()) + bool(self.v["match"] and self.v["match"]["state"] == "loading"))
 
     def key(self):
-        return repr((self.me, self.sel, self.want, self.game, self.days, self.settings, self.tab, repr(self.live), repr(self.mates), repr(self.up), self.bg.look(), bool(self.hist), sorted(self.s.items()), self.st.version, int(time.time() / 600)))
+        return repr((self.bind, self.me, self.sel, self.want, self.game, self.days, self.settings, self.tab, repr(self.live), repr(self.mates), repr(self.up), self.bg.look(), bool(self.hist), sorted(self.s.items()), self.st.version, int(time.time() / 600)))
 
     def page_of(self):
         """(what is on the page, its picture). Ready pages are kept for ten minutes; a page being drawn right now by the other thread is waited for, not drawn twice."""
@@ -238,7 +239,7 @@ class App:
             self.pages.move_to_end(key); return self.pages[key]
         done = self.doing[key] = threading.Event()
         try:
-            v = view.build(self.st, self.me, self.sel, self.days, self.want, self.settings, self.s, self.game, bool(self.hist), self.players()); v["tab"], v["bg"], v["update"], v["live"] = self.tab, self.bg, self.up, self.away(); out = v, render.png(render.draw(v, self.s))
+            v = view.build(self.st, self.me, self.sel, self.days, self.want, self.settings, self.s, self.game, bool(self.hist), self.players()); v["tab"], v["bg"], v["update"], v["live"], v["bind"] = self.tab, self.bg, self.up, self.away(), self.bind; out = v, render.png(render.draw(v, self.s))
             if not (getattr(self.st, "tl", None) and getattr(self.st.tl, "missed", False)) and self.key() == key:
                 self.pages[key] = out
                 while len(self.pages) > 40: self.pages.popitem(last=False)
@@ -435,9 +436,9 @@ class App:
             return render.png(render.tip(rows[i], view.best_role(rows[i]), won(rows[i]), self.s))
 
     def state(self):
-        """Data version (0..276), then hotkey, New Year mode and language packed into one number below 10000."""
+        """Data version (0..276), then New Year mode and language packed into one number below 10000."""
         s = self.s
-        return (((self.st.version + self.turns) % 277 * 6 + s["key"]) * 3 + s["newyear"]) * 2 + s["lang"]
+        return ((self.st.version + self.turns) % 277 * 3 + s["newyear"]) * 2 + s["lang"]
 
 
 class Handler(BaseHTTPRequestHandler):

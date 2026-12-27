@@ -68,7 +68,7 @@ Download and run [Gem-Setup.exe](https://github.com/tellaboutme/dota-gem/release
 curl -fsSL https://raw.githubusercontent.com/tellaboutme/dota-gem/main/install.sh | bash
 ```
 
-Then start Dota from Steam as usual. The panel opens with <kbd>Insert</kbd> (<kbd>]</kbd> on a Mac) or with the Gem button in the main menu.
+Then start Dota from Steam as usual. The panel opens with <kbd>Insert</kbd> (<kbd>]</kbd> on a Mac) or with the Gem button in the main menu. To change the key, click it in the settings and press a new one.
 
 ## Updates
 

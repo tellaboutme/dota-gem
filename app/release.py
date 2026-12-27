@@ -34,7 +34,6 @@ def package(mac):
     for d in ("mods", "logs", "cache"): os.makedirs(f"{M}/{d}")
     shutil.copytree(APP + "/mods/#base", M + "/mods/#base")
     for m in MODS: shutil.copytree(f"{TOP}/{m}", f"{M}/mods/{os.path.basename(m)}")
-    if mac: change(M + "/mods/Gem/files_uncompiled/panorama/scripts/d2_overplus.js", ('["INS",', '["]",'), ('["insert",', '["rbracket",'))      # a Mac keyboard has no Insert
     shutil.rmtree(M + "/config/rescomproot/content/dota_addons/minify/panorama", ignore_errors=True)
     json.dump({"#base": False, **{os.path.basename(m): True for m in MODS}}, open(M + "/config/mods.json", "w"))
     game = L + "/steamapps/common/dota 2 beta/game"; made = game + "/dota_dutch"; os.makedirs(made)

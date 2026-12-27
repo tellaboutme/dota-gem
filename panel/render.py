@@ -336,9 +336,22 @@ def option_rows():
     for _, x, y, h, keys in cards():
         r = (h - 12) // len(keys)
         for a, k in enumerate(keys):
-            n = len(themes.OPTIONS[k][1]); w = {2: 98, 3: 85, 4: 58, 5: 49, 6: 45}[n]
-            if not themes.switch(k): out.append((k, y + 6 + a * r + (r - 34) // 2, [(x + CW - 8 - (n - i) * w, w) for i in range(n)]))
+            if k == "key" or themes.switch(k): continue
+            n = len(themes.OPTIONS[k][1]); w = {2: 98, 3: 85, 4: 58, 5: 49}[n]
+            out.append((k, y + 6 + a * r + (r - 34) // 2, [(x + CW - 8 - (n - i) * w, w) for i in range(n)]))
     return out
+
+
+def binds():
+    """The caps of the two keys, and the cross that takes the bar's key away."""
+    _, x, y, h, keys = cards()[-1]; r = (h - 12) // len(keys); y0 = overlay_rows()[-1][1] + 36
+    return {"key": (x + CW - 8 - 150, y + 6 + keys.index("key") * r + (r - 32) // 2, 150, 32), "ovkey": (X1 - 150, y0 - 1, 150, 32), "clear": (X1 - 188, y0 - 1, 32, 32)}
+
+
+def cap(c, s, key, wait):
+    """The key that is bound, or the wait for a new one."""
+    x, y, w, h = binds()[key]; i = s[key] - (key == "ovkey"); c.box(x, y, w, h, 12, "ac" if wait else "on" if i >= 0 else "s1")
+    c.text(x + w / 2, y + h / 2, tr(s, "Нажми клавишу…" if wait else "Нет") if wait or i < 0 else themes.BINDS[i][1], 13, 600, "bg" if wait else "onfg" if i >= 0 else "tx", "mm", maxw=w - 12)
 
 
 def hits():
@@ -347,9 +360,9 @@ def hits():
     top = [("close", X1 - 36, 24, 36, 36, 18, 0), ("gear", X1 - 84, 24, 36, 36, 18, 0)]
     main = [(f"days:{d}", *t, 14, 0) for d, t in zip((7, 30, 180), tiles())] + [(f"tip:{i}", x - 3, 248, w + 6, 48, 4, 0) for i, (x, w) in enumerate(bars())]
     sets = [(f"set:theme:{i}", *t, 10, 0) for i, t in enumerate(theme_tiles())]
-    sets += [(f"set:{k}:{i}", *((x + 6, y + 1, 32, 32, 999, 0) if k == "accent" else (x, y, w, 34, 14, 3))) for k, y, segs in option_rows() for i, (x, w) in enumerate(segs)] + [(f"set:{k}", *r, 14, 0) for k, *r in switches()] + [("overlay", *OV_BUTTON, 16, 0), ("menubg", *BG_BUTTON, 16, 0), ("update", *NEW_BUTTON, 18, 0)]
+    sets += [(f"set:{k}:{i}", *((x + 6, y + 1, 32, 32, 999, 0) if k == "accent" else (x, y, w, 34, 14, 3))) for k, y, segs in option_rows() for i, (x, w) in enumerate(segs)] + [(f"set:{k}", *r, 14, 0) for k, *r in switches()] + [("bind:key", *binds()["key"], 12, 0), ("overlay", *OV_BUTTON, 16, 0), ("menubg", *BG_BUTTON, 16, 0), ("update", *NEW_BUTTON, 18, 0)]
     over = [(f"preset:{i}", *t, 18, 0) for i, t in enumerate(preset_tiles())] + [(f"set:{k}", *t, 16, 0) for k, t in part_tiles()] + [("home", *home_tile(), 16, 0)]
-    over += [(f"set:{k}:{i}", x, y, w, 30, 12, 3) for k, y, segs in overlay_rows() for i, (x, w) in enumerate(segs)]
+    over += [(f"set:{k}:{i}", x, y, w, 30, 12, 3) for k, y, segs in overlay_rows() for i, (x, w) in enumerate(segs)] + [("bind:ovkey", *binds()["ovkey"], 12, 0), ("set:ovkey:0", *binds()["clear"], 16, 0)]
     match = [("back", X0, 24, 36, 36, 18, 0)] + [(f"mp:{i}", X0 - 10, y + 1, X1 - X0 + 20, MROW - 2, 10, 0) for i, y in enumerate(match_rows())]
     main.append(("back", SEARCH[0] - 48, 24, 36, 36, 18, 0)); main.append(("live", *NOW_BUTTON, 15, 0)); match.append(("live", *NOW_BUTTON, 15, 0))
     return {"match": left + top + match, "main": left + top + main, "settings": left + top + sets, "overlay": left + top + over, "menubg": left + top + back_hits()}
@@ -651,7 +664,7 @@ def draw(view, s):
         y, col = 36 + i * 6, "onfg" if view["settings"] else "tx"
         c.line(((X1 - 75, y), (X1 - 57, y)), col, 2); c.box(X1 - 66 + dx - 3, y - 3, 6, 6, 99, col)
     if (view.get("update") or {}).get("state") == "new" and not view["settings"]: c.box(X1 - 58, 24, 10, 10, 99, "ac")      # a new version waits in the settings
-    backdrop(c, view["bg"], s) if view["settings"] == "menubg" else overlay(c, s) if view["settings"] == "overlay" else settings(c, s, view.get("update") or {}) if view["settings"] else (live if view["match"].get("live") else match)(c, view, s) if view.get("match") else card(c, view, s)
+    backdrop(c, view["bg"], s) if view["settings"] == "menubg" else overlay(c, s, view.get("bind")) if view["settings"] == "overlay" else settings(c, s, view.get("update") or {}, view.get("bind")) if view["settings"] else (live if view["match"].get("live") else match)(c, view, s) if view.get("match") else card(c, view, s)
     return c.im
 
 
@@ -680,7 +693,7 @@ def update(c, u, s):
     c.text(x + w / 2, y + h / 2, t, 13, 600, "onfg" if on else "tx", "mm", maxw=w - 20)
 
 
-def settings(c, s, u):
+def settings(c, s, u, wait=""):
     c.text(X0, 44, tr(s, "Настройки"), 28, 700, maxw=NEW_BUTTON[0] - X0 - 12); update(c, u, s); c.text(X0, 86, tr(s, "Тема"), 13, 600, "mu")
     for i, ((x, y, w, h), name) in enumerate(zip(theme_tiles(), themes.NAMES)):
         t = themes.palette({**s, "theme": i, "accent": 0})
@@ -696,7 +709,8 @@ def settings(c, s, u):
         for n, k in enumerate(keys):
             m = y + 6 + n * r + r / 2; note = themes.NOTES.get(k)
             if n: c.line(((x + 14, m - r / 2), (x + CW - 14, m - r / 2)), "s2", 1)
-            c.text(x + 14, m - (9 if note else 0), tr(s, themes.OPTIONS[k][0]), 15, 500, maxw=CW - 90)
+            c.text(x + 14, m - (9 if note else 0), tr(s, themes.OPTIONS[k][0] if k != "key" else "Клавиша"), 15, 500, maxw=CW - 90)
+            if k == "key": cap(c, s, k, wait == k)
             if note: c.text(x + 14, m + 11, tr(s, note), 12, 400, "mu", maxw=CW - 84)
             if themes.switch(k):
                 on = s[k]; X = x + CW - 14 - 42; c.box(X, m - 12, 42, 24, 99, "win" if on else "s2"); c.box(X + (21 if on else 3), m - 9, 18, 18, 99, "bg" if on else "mu")
@@ -716,7 +730,7 @@ def settings(c, s, u):
         for i, ((x, w), t) in enumerate(zip(segs, themes.OPTIONS[key][1])):
             on = (themes.ZOOMS[i] if key == "zoom" else i) == s[key]
             if on: c.box(x + 3, y + 4, w - 6, 26, 13, "on")
-            c.text(x + w / 2, y + 17, t if key in ("lang", "key", "zoom", "font") else tr(s, t), 13, 600 if on else 500, "onfg" if on else "tx", "mm", maxw=w - 4)
+            c.text(x + w / 2, y + 17, t if key in ("lang", "zoom", "font") else tr(s, t), 13, 600 if on else 500, "onfg" if on else "tx", "mm", maxw=w - 4)
     for (x, y, w, h), t, note in ((OV_BUTTON, "Оверлей", "FPS, пинг и нагрузка поверх игры"), (BG_BUTTON, "Фон меню", "Своя картинка в меню Доты")):
         c.box(x, y, w, h, 16, "s1"); c.text(x + 14, y + 16, tr(s, t), 15, 600); c.text(x + 14, y + 35, tr(s, note), 12, 400, "mu", maxw=w - 60)
         X = x + w - 20; c.line(((X - 5, y + h / 2 - 5), (X, y + h / 2), (X - 5, y + h / 2 + 5)), "mu", 2)
@@ -762,7 +776,7 @@ def backdrop(c, b, s):
     y = recent_tiles()[0]; c.text(X0, y[1] + y[3] + 28, tr(s, "Видео: первые 60 секунд по кругу, без звука. Лишнее по краям обрезается под 16:9."), 13, 400, "mu", maxw=X1 - X0)
 
 
-def overlay(c, s):
+def overlay(c, s, wait=""):
     c.text(X0, 44, tr(s, "Оверлей"), 28, 700); c.text(X0, 72, tr(s, "Тащи его левой кнопкой, правая вернёт на место."), 14, 400, "mu")
     chip = lambda x, y, w, h, t, on: (c.box(x, y, w, h, h / 2, "on" if on else "s1"), c.text(x + w / 2, y + h / 2, tr(s, t), 14, 600 if on else 500, "onfg" if on else "tx", "mm", maxw=w - 16))
     c.text(X0, 100, tr(s, "Готовые виды"), 13, 600, "mu")
@@ -775,7 +789,9 @@ def overlay(c, s):
         for i, ((x, w), t) in enumerate(zip(segs, themes.OVERLAY[key][1])):
             on = i == s[key]
             if on: c.box(x + 3, y + 3, w - 6, 24, 12, "on")
-            c.text(x + w / 2, y + 15, t if key == "ovsize" or key == "ovkey" and i else tr(s, t), 13, 600 if on else 500, "onfg" if on else "tx", "mm", maxw=w - 10)
+            c.text(x + w / 2, y + 15, t if key == "ovsize" else tr(s, t), 13, 600 if on else 500, "onfg" if on else "tx", "mm", maxw=w - 10)
+    x, y, w, h = binds()["clear"]; c.text(X0, y + 16, tr(s, "Спрятать и вернуть"), 15, 500); cap(c, s, "ovkey", wait == "ovkey")
+    if s["ovkey"]: X, Y = x + w / 2, y + h / 2; c.line(((X - 5, Y - 5), (X + 5, Y + 5)), "mu", 2); c.line(((X - 5, Y + 5), (X + 5, Y - 5)), "mu", 2)
 
 
 def card(c, v, s):

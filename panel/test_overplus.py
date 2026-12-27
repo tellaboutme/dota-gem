@@ -90,6 +90,7 @@ assert got == {k: a.s[k] for k in themes.MOD_KEYS}
 a.move(900, 20, "g"); assert (a.bar("gx"), a.bar("gy"), a.bar("mx")) == (900, 20, 9999) and a.bar("rev") != rev; a.act("home"); assert a.bar("gx") == 9999 and a.bar("rev") == rev
 a.s.update(key=0, ovkey=5); a.act("set:ovfps"); assert a.s["ovfps"] == 0; a.act("preset:1"); assert a.s["ovfill"] == 3 and a.s["ovkey"] == 5
 a.act("set:key:0"); a.act("set:ovkey:3"); a.act("set:key:2"); assert a.s["ovkey"] == 0
+assert len({b[0] for b in themes.BINDS}) == len({b[1] for b in themes.BINDS}) == len({b[2] for b in themes.BINDS}) == len(themes.BINDS); a.act("bind:key"); assert a.bind == "key"; a.act("bind:key"); assert not a.bind; a.act("bind:ovkey"); a.act(f"set:ovkey:{len(themes.BINDS)}"); assert a.s["ovkey"] == len(themes.BINDS) and not a.bind; a.act("set:ovkey:0")
 a.act("overlay"); a.act("gear"); assert a.settings is True; a.act("gear"); assert a.settings is False
 for i, q in enumerate(({}, {"f": "57", "p": "130"}, {"f": "144", "k": "150"})):      # the bar draws with anything missing, in every look
     a.s.update(themes.PRESETS["Минимум"] if i == 1 else themes.PRESETS["Обычный"], ovcpu=1, ovtemp=1, ovram=1, theme=i * 4); assert a.overlay(q)[:4] == b"\x89PNG"

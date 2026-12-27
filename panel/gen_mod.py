@@ -68,12 +68,12 @@ def build():
     sc = os.path.join(OUT, "files_uncompiled", "panorama", "scripts"); os.makedirs(sc)
     data = {"w": render.W, "h": render.H, "x0": render.X0, "x1": render.X1, "tw": render.TIP_W, "th": render.TIP_H, "zoom": themes.ZOOM, "corners": themes.CORNERS, "garland": render.GAR_H, "band": render.BAND,
             "pal": [["#%02x%02x%02x" % p[k] for k in theme_css.PAL] for p in (themes.palette({"theme": i, "accent": 0}) for i in range(themes.OWN))], "acc": [["#%02x%02x%02x" % themes.palette({"theme": i, "accent": j})["ac"] for j in range(themes.OWN_AC)] for i in range(themes.OWN)], "seeds": themes.SEEDS, "own": [themes.OWN, themes.OWN_AC],
-            "home": [970, 868], "rows": [k for k, _ in render.list_rows()], "ov": themes.overlay_groups(),
+            "home": [970, 868], "rows": [k for k, _ in render.list_rows()], "ov": themes.overlay_groups(), "binds": [[b[0], *b[2:]] for b in themes.BINDS],
              "bars": [r1(x + w / 2) for x, w in render.bars()], "hits": {k: [[h[0], *map(r1, h[1:])] for h in v] for k, v in render.hits().items()}}
     src = open(os.path.join(HERE, "mod-src", "overplus.src.js")).read().replace("/*DATA*/", "var OP_DATA = " + json.dumps(data, separators=(",", ":")) + ";\n" + theme_css.JS)
     bar = open(os.path.join(HERE, "mod-src", "bar.src.js")).read().replace("GB_BASE", '"http://127.0.0.1:27140/"')
     open(os.path.join(sc, "d2_overplus.js"), "w").write(src + "\nvar OP_BAR_HUD = false;\n" + bar + "\n" + gen_skins.script())
-    open(os.path.join(sc, "d2_gem_bar.js"), "w").write('"use strict";\n(function () {\nvar OP_BAR_HUD = true, OP_DATA = ' + json.dumps({k: data[k] for k in ("ov",)}, separators=(",", ":")) + ";\n" + theme_css.JS + bar + "\n})();\n")          # closed: the shop module runs in the same layout
+    open(os.path.join(sc, "d2_gem_bar.js"), "w").write('"use strict";\n(function () {\nvar OP_BAR_HUD = true, OP_DATA = ' + json.dumps({k: data[k] for k in ("ov", "binds")}, separators=(",", ":")) + ";\n" + theme_css.JS + bar + "\n})();\n")          # closed: the shop module runs in the same layout
     json.dump({"visual": False}, open(os.path.join(OUT, "manifest.json"), "w"))
     json.dump({"panorama/layout/hud/dota_hud_shop.xml": [{"action": "add_script", "src": "s2r://panorama/scripts/d2_gem_bar.vjs"}], "panorama/layout/dashboard.xml": [
         {"action": "add_script", "src": "s2r://panorama/scripts/d2_overplus.vjs"},

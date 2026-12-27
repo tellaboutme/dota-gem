@@ -2,7 +2,7 @@
 // Gem: player statistics in the Dota main menu. All pictures come from the local service (serve.py).
 // It never reads match data and hides itself while a game is running.
 /*DATA*/
-var OP = { accN: 0, pages: ["main", "settings", "overlay", "match", "menubg"], base: "http://127.0.0.1:27140/", open: false, screen: "main", state: -1, img: null, n: 0, tipFor: -1, bars: [], nums: [], inGame: false, late: 0, home: "main", hov: "", backs: [], lives: [], plates: [], down: [], stale: [], typing: ["OPSearch", "SKFind", "SKHeroFind"] };
+var OP = { accN: 0, reg: {}, bind: "", pages: ["main", "settings", "overlay", "match", "menubg"], base: "http://127.0.0.1:27140/", open: false, screen: "main", state: -1, img: null, n: 0, tipFor: -1, bars: [], nums: [], inGame: false, late: 0, home: "main", hov: "", backs: [], lives: [], plates: [], down: [], stale: [], typing: ["OPSearch", "SKFind", "SKHeroFind"] };
 function opId(id) { return $.GetContextPanel().FindChildTraverse(id); }
 function opSeen() { return $.GetContextPanel().BReadyForDisplay(); }      // false while the menu is hidden behind a match
 function opInGame() { var s = Game.GetState(); return s > 0 && s < 11 || $.GetContextPanel().BHasClass("IsInGame"); }      // the class comes only when the map is on the screen, the state already with the picks
@@ -142,8 +142,7 @@ function opSync(redraw) {              // size, snow, and "new data has arrived"
     opId("OPError").SetHasClass("On", v < 0); if (v < 0) { OP.lost = true; return; }
     var lang = v % 2; v = Math.floor(v / 2);
     var ny = v % 3; v = Math.floor(v / 3);
-    var ver = Math.floor(v / 6);
-    OP.key = v % 6; opLang(lang);
+    var ver = v; opLang(lang);
     opNumber("zoom.png", function (z) { if (!OP.open || OP.sizing || z < 0) return; OP.band = ny > 0; opSize(z / 100); opNewYear(ny, z / 100); });
     var fresh = OP.state >= 0 && ver !== OP.state;
     OP.state = ver;
@@ -177,10 +176,11 @@ function opLang(l) {
   OP.hint = OP.hint || opId("OPSearch").FindChildTraverse("PlaceholderText"); if (OP.hint) OP.hint.text = l ? "Player or match ID" : "ID игрока или матча";      // Dota's own hint inside the field stands exactly where the typed text will
 }
 function opLog(m) { opNumber("log.png?m=" + encodeURIComponent("MENU " + m), function () {}); }
-function opPress(i, how) {               // key i of OPKEYS. One press can arrive twice, from the keyboard and through the menu it has just opened: count it once
+function opPress(i, how) {               // key i of OP_DATA.binds. One press can arrive twice, from the keyboard and through the menu it has just opened: count it once
   if (OP.typing.some(function (id) { var f = opId(id); return f && f.BHasKeyFocus(); })) return;      // Delete, Home and End are editing keys while a field is typed in
-  if (how === "menu") { var f = opHolder(); if (f && f.paneltype === "TextEntry" && f.text) return; }      // Dota's own fields: the chat, the search for a friend
+  if (how === "menu") { var f = opHolder(); if (f && f.paneltype === "TextEntry" && (f.text || OP_DATA.binds[i][2])) return; }      // Dota's own fields: the chat, the search for a friend
   var t = Date.now(); if (t - (OP.keyT || 0) < 250) return; OP.keyT = t;
+  if (OP.bind && OP.open) { var w = OP.bind; if (w === "key") OP.key = i; opLog("bound " + w + " " + OP_DATA.binds[i][0]); return opAct("set:" + w + ":" + (i + (w === "ovkey" ? 1 : 0))); }
   if (OP.key === i) { opLog("key via " + how); opOpen(); } else if (!OP.open || OP.screen === "overlay") gbToggle(i);
   opHud("opBar", "key", i);
 }
@@ -205,6 +205,7 @@ function opTick(run) {                   // run = which opening this loop belong
 }
 
 function opAct(key) {
+  if (!key.indexOf("bind:")) opBind(key.slice(5)); else OP.bind = "";
   if (SK.ret && (key === "close" || key === "gear") && (OP.screen === "settings" || (OP.screen === "overlay" || OP.screen === "menubg") && key === "close")) return skShow(true);      // the settings were opened from the skins: one step back, not out
   if (key === "stats") { if (SK.ret) { SK.ret = false; opLeave(); } return; }
   if (key === "close") return opClose(); if (key.indexOf("set:") && key !== "overlay" && key !== "menubg" && key.indexOf("bg") && key !== "gear" && key.indexOf("preset:") && key !== "home") SK.ret = false;
@@ -221,14 +222,15 @@ function opAct(key) {
 // ---- an own theme or accent: the mixer of the gems (skins.src.js), beside it a small page in the colours the pick would make, below it ready ideas
 function opMixer(kind) {                 // "t" the theme, "a" the accent, nothing: away with it
   var old = opId("OPMix"), p = OP.pal; if (old) { old.RemoveClass("On"); old.DeleteAsync(0.16); OP.mixing = null; opMiss(); } if (!kind || !p) return;
-  var en = OP.lang === 1, back = skP("Button", opId("OPPanel"), "OPMix"), b = skP("Panel", back, "OPMixBox"), row, side, ideas, m, want, busy, l = [];
+  var en = OP.lang === 1, back = skP("Button", opId("OPPanel"), "OPMix"), b = skP("Panel", back, "OPMixBox"), row, side, ideas, m, want, busy, last, l = [];
   back.SetPanelEvent("onactivate", function () { opMixer(); }); b.hittest = true; b.style.uiScale = (100 * (OP.k || 1)).toFixed(1) + "%"; b.SetPanelEvent("onactivate", opMiss);
   l.push(skL(b, kind === "t" ? en ? "Your theme" : "Своя тема" : en ? "Your accent" : "Свой акцент", "OPMixHead")); l.push(skL(b, kind === "t" ? en ? "Pick one colour, the rest is matched to it. Pale makes a light theme" : "Выбери один цвет, остальные подберутся сами. Бледный даст светлую тему" : en ? "Its shade is adjusted so that it can be read on the theme" : "Оттенок сам подстроится, чтобы читаться на теме", "OPMixSay"));
   row = skP("Panel", b, "", "OPMixRow"); side = skP("Panel", row, "OPMixTry"); side.hittest = false;
   function draw(hex) {                   // the service draws the page; while it does, only the last wish is remembered
     want = hex; if (busy) return; busy = true;
     opLoad("try.png?" + kind + "=" + hex.slice(1) + "&k=" + Math.round(100 * (OP.k || 1) * ($.GetContextPanel().actualuiscale_x || 1)), side, function (im) {
-      busy = false; if (!side.IsValid()) return; im.AddClass("Ready"); side.Children().forEach(function (o) { if (o !== im) o.DeleteAsync(0.05); }); if (want !== hex) draw(want);
+      busy = false; if (!side.IsValid()) return; if (!(im.contentwidth > 0)) im.DeleteAsync(0); else { im.AddClass("Now"); im.AddClass("Ready"); if (last && last.IsValid()) last.DeleteAsync(0.2); last = im; }      // no fading here: it took longer than the old picture stayed, and a dragged point made it blink
+      if (want !== hex) draw(want);
     });
   }
   m = skMixer(skP("Panel", row, "", "OPMixIn"), "OPMix", en ? ["Apply", "Cancel"] : ["Готово", "Отмена"], function (hex) { opMixer(); opShow("own:" + kind + ":" + hex.slice(1)); }, function () { opMixer(); }, draw);
@@ -358,23 +360,30 @@ function opGemStart() {
 
 // ---- hotkeys. In the menu Dota carries out no key binds, but its root panel hears the keys. Over a match the menu is hidden and hears nothing, and a command made by a script exists on custom maps only
 // (it worked in Demo Hero, never in a real match: seen 2026-12-25). So there the keyboard itself is asked. The parts in the HUD are called through the object that all scripts share.
-var OPKEYS = ["INS", "HOME", "END", "PGUP", "PGDN", "DEL"], OPCODES = [73, 75, 76, 77, 78, 74];
+function opReg(i) {                      // the menu hears a key only after this, and it cannot be taken back: so only what is bound, and all of them while a new one is being chosen
+  var b = OP_DATA.binds[i]; if (!b || OP.reg[i]) return; OP.reg[i] = true;
+  try { $.RegisterKeyBind($.GetContextPanel(), "key_" + b[0], function () { opPress(i, "menu"); }); } catch (e) { opLog("keybind " + b[0] + " failed " + e); }
+}
+function opBind(w) {                     // the next key becomes the hotkey; a second click or 8 seconds call it off
+  OP.bind = OP.bind === w ? "" : w; var run = OP.bindRun = (OP.bindRun || 0) + 1; if (!OP.bind) return;
+  OP_DATA.binds.forEach(function (b, i) { opReg(i); }); $.Schedule(8.0, function () { if (OP.open && OP.bind && OP.bindRun === run) opAct("bind:" + OP.bind); });
+}
 function opHud(part, what, i) { try { var f = GameUI.CustomUIConfig()[part]; if (f) return f[what](i); } catch (e) { opLog(part + " failed " + e); } }      // never keep the object: every map has another one
 function opKeys() {                      // thirty times a second: a quick press lasts about 60 ms
   try {
-    var bar = GB && GB.c ? GB.c.ovkey - 1 : -1;
+    if (GB.c && GB.c !== OP.cfg) { OP.cfg = GB.c; OP.key = GB.c.key; opReg(OP.key); opReg(GB.c.ovkey - 1); }
+    var bar = GB.c ? GB.c.ovkey - 1 : -1;
     [OP.key, bar].forEach(function (i) {
-      if (!OPKEYS[i]) return; var on = !!GameUI.IsKeyDown(OPCODES[i]), was = OP.down[i]; OP.down[i] = on; if (!on && !was) { OP.stale[i] = false; return; }
+      if (!OP_DATA.binds[i]) return; var on = !!GameUI.IsKeyDown(OP_DATA.binds[i][1]), was = OP.down[i]; OP.down[i] = on; if (!on && !was) { OP.stale[i] = false; return; }
       if (opSeen()) { OP.stale[i] = on; return; }      // a key let go while the menu is open still counts as down after it (seen 2026-12-25): then only the end of the next press can be noticed
       var end = was && !on && OP.stale[i] && Date.now() - (OP.keyT || 0) > 1000; if (!on) OP.stale[i] = false;
-      if ((on && !was || end) && opInGame() && !opHud("opBar", "typing")) opPress(i, "keyboard");
+      if ((on && !was || end) && opInGame() && !opHud("opBar", "typing", i)) opPress(i, "keyboard");
     });
   } catch (e) { if (OP.keyErr !== String(e)) opLog("keys " + (OP.keyErr = String(e))); }
   $.Schedule(0.03, opKeys);
 }
 (function () {
-  ["insert", "home", "end", "pageup", "pagedown", "delete"].forEach(function (k, i) { try { $.RegisterKeyBind($.GetContextPanel(), "key_" + k, function () { opPress(i, "menu"); }); } catch (e) { opLog("keybind " + k + " failed " + e); } });
-  (function first(n) { opNumber("state.png", function (v) { if (v < 0) return n ? $.Schedule(5.0, function () { first(n - 1); }) : 0; opLog("loaded state=" + v); opLang(v % 2); OP.key = Math.floor(v / 6) % 6;
+  (function first(n) { opNumber("state.png", function (v) { if (v < 0) return n ? $.Schedule(5.0, function () { first(n - 1); }) : 0; opLog("loaded state=" + v); opLang(v % 2);
     OP.year = Math.floor(v / 2) % 3; OP.band = OP.year > 0; opNumber("zoom.png", function (z) { if (z > 0 && !OP.open) opSize(z / 100); }); $.Schedule(1.0, opWarm); $.Schedule(2.0, function () { opReady(0); }); }); })(12);
   opGemStart(); opFocus(); opKeys();
 })();

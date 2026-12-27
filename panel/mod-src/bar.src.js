@@ -123,8 +123,8 @@ function gbTick() {
 function gbToggle(i) { if (GB.c && GB.c.ovkey === i + 1) { GB.off = !GB.off; gbTick1(); return true; } return false; }
 // What the menu's script needs from the match HUD when a hotkey is pressed (see opKeys): the bar's own key, whether the player is typing, and Dota's menu over the map, which only the HUD can bring up.
 // Published at every tick, because Dota makes the shared object anew for every map.
-function gbTyping() {                    // Delete, Home and End belong to the text while there is some
-  var r = gbRoot(); return [[r, "ChatInput"], [r.FindChildTraverse("PreGame"), "ChatInput"], [r, "SearchTextEntry"], [r, "EditBuildTitle"]].some(function (x) { var f = x[0] && x[0].FindChildTraverse(x[1]); return !!f && (f.BHasKeyFocus() || f.BHasDescendantKeyFocus()) && f.text !== ""; });
+function gbTyping(i) {                    // Delete, Home and End belong to the text while there is some
+  var r = gbRoot(); return [[r, "ChatInput"], [r.FindChildTraverse("PreGame"), "ChatInput"], [r, "SearchTextEntry"], [r, "EditBuildTitle"]].some(function (x) { var f = x[0] && x[0].FindChildTraverse(x[1]); return !!f && (f.BHasKeyFocus() || f.BHasDescendantKeyFocus()) && (f.text !== "" || !!(OP_DATA.binds[i] || [])[2]); });
 }
 var GBKEY = { key: gbToggle, cfg: gbCfg, typing: gbTyping, menu: function () { var r = gbRoot(), b = r.BReadyForDisplay() && r.FindChildTraverse("DashboardButton"); if (b) $.DispatchEvent("Activated", b, "mouse"); } };
 $.Schedule(OP_BAR_HUD ? 1.0 : 2.0, gbTick);
