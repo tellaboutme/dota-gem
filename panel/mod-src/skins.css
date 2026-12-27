@@ -138,6 +138,7 @@
 .SKUnder { visibility: collapse; }
 #OPPics.SKUnder { visibility: visible; opacity: 0.01; }      /* set when the section has covered it, taken away before the section fades: no transition of its own, or the game shows through */
 .Grid #SKSayRow { width: 316px; margin-left: 24px; margin-top: 698px; }
+.Grid #SKStylesRow { width: 316px; margin-left: 24px; margin-top: 650px; }
 
 #SKFlat.Under.On { opacity: 0; }
 #SKMedia { width: 780px; height: 440px; margin-left: 330px; margin-top: 112px; border-radius: 14px; overflow: clip; visibility: collapse; }

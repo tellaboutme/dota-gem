@@ -233,6 +233,7 @@ class App:
             now = time.time(); e = self.end = {**(self.end if now - self.end.get("t", 0) < 120 else {}), **{k: v for k, v in kw.items() if v}, "t": now}
             if not all(e.get(k) for k in ("mid", "live", "rows")): return
             self.end = {}
+        if not all(e["live"]["ids"]): return event("score", known=sum(map(bool, e["live"]["ids"])))      # bots have no account: a game with them is not in anybody's statistics. In a real match all ten are known by its end
         live = e["live"]; mates = {self.me, *(live.get("mates") or [])}; size = sum(p in mates for p in live["ids"] if p); names = lambda a: self.st.player(a) if a else {}
         keys = "hero_id", "kills", "deaths", "assists", "last_hits", "gold_per_min", "xp_per_min"
         ps = [{**{k: v or (None if k.endswith("min") else 0) for k, v in zip(keys, r)}, "account_id": a, "player_slot": i if i < 5 else 123 + i, "personaname": (names(a).get("profile") or {}).get("personaname"), "rank_tier": names(a).get("rank_tier"),

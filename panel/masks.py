@@ -12,7 +12,7 @@ def todo():
     for g in (*(h["items"] for h in c["heroes"].values()), *(l for w, l in c["world"].items() if w != "terrain"), *({s: v for s, v in h["slots"].items()} for h in c["heroes"].values())):
         for x in g.values():
             p = skins.picture_of(x["img"]) if x["img"] else ""
-            if p in P.pak and "/loading_screens/" not in p: want[str(P.pak.index[p][4])] = p
+            if p in P.pak and not skins.SCENE.search(p): want[str(P.pak.index[p][4])] = p
     return P, want
 
 

@@ -26,6 +26,7 @@ GEMMED = ("courier", "teleport", "blink")      # world things that take a gem
 SEEN = ("courier", "ward", *WORLD[4:13], "teleport", "blink")      # world things that the menu shows from the files of the game itself: live()
 VOICE = {"announcer": "sounds/vo/announcer", "megakill": "sounds/vo/announcer_killing_spree", "music": "sounds/music/valve_dota_001"}
 LOGO = "panorama/images/loadingscreens/default/dota_logo"; NOTHING = "panorama/images/control_icons/blank_background_png.vtex"
+SCENE = re.compile("loading_?screen")      # a picture that is all scene, nothing to cut out
 STYLES = ("panorama/styles/loading_screen_background_image.vcss_c", "panorama/styles/loading_screen_default.vcss_c"); SCREEN = "panorama/images/loadingscreens/hs_flying_arrow_loadingscreen/loadingscreen_tga.vtex"      # the picture Valve's loading screen is made with
 BLANK = "blank.vpcf_c"
 CODE = zlib.crc32(b"".join(open(f, "rb").read() for f in (__file__, gems.__file__, gems.refit.__file__, os.path.join(os.path.dirname(os.path.abspath(__file__)), "fast.c")) if os.path.exists(f)))      # finished pieces are made again when the code that makes them changes
@@ -1813,7 +1814,7 @@ class Pics:
 
     def draw(self, img):
         self.open(); p = picture_of(img); im = texture(self.pak.read(p))
-        return im.convert("RGB").resize((198, 132), Image.LANCZOS) if "/loading_screens/" in p else cut(im, self.back, self.masks.get(self.pak.index[p][4]))      # a loading screen is all scene
+        return im.convert("RGB").resize((198, 132), Image.LANCZOS) if SCENE.search(p) else cut(im, self.back, self.masks.get(self.pak.index[p][4]))      # a loading screen is all scene
 
     def make(self, img):
         self.open(); p = self.file(img); b = io.BytesIO(); self.draw(img).save(b, "PNG", compress_level=9)      # a tile is 132 wide, 165 on the largest panel
