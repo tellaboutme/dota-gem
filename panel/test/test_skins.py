@@ -2,7 +2,7 @@
 import atexit, shutil, json, os, sys, tempfile, time, zlib
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import skins
-T = tempfile.mkdtemp(); atexit.register(shutil.rmtree, T, True); A, B = "npc_dota_hero_a", "npc_dota_hero_b"; use = lambda *h: {x: "1" for x in h}
+T = tempfile.mkdtemp(); atexit.register(shutil.rmtree, T, True); atexit.register(shutil.rmtree, T + "_addons", True); A, B = "npc_dota_hero_a", "npc_dota_hero_b"; use = lambda *h: {x: "1" for x in h}
 am = lambda *l: {f"asset_modifier{n}": dict(zip(("type", "asset", "modifier"), m)) for n, m in enumerate(l)}
 G = {"prefabs": {"wearable": {}, "caped": {"item_slot": "back"}}, "items": {
     "1": {"prefab": "default_item", "used_by_heroes": use(A), "model_player": "m/a_sword.vmdl", "visuals": am(("particle_create", "", "p/a.vpcf"))},
@@ -125,6 +125,8 @@ for one in B:
     x = one.astype("uint8").copy(); x[60:110, 80:170] = (200, 30, 40); x[80:90, 100:120] = one[80:90, 100:120]
     r = skins.cut(Image.fromarray(x), B); assert r.mode == "RGBA" and r.getpixel((20, 20))[3] == 0 and r.getpixel((90, 70)) == (200, 30, 40, 255) and r.getpixel((110, 85))[3] == 255
 assert skins.cut(Image.new("RGB", (256, 170), (10, 90, 40)), B).mode == "RGB"
+# smoke painted on the backdrop goes, a dark thing with an edge stays (the weapons of Pudge, 2026-12-27)
+y_, x_ = np.mgrid[:170, :256]; q_ = B[0].astype(float) - 45 * np.exp(-((x_ - 128) ** 2 + (y_ - 60) ** 2) / 500)[..., None]; q_[90:130, 100:160] = 20; r = np.asarray(skins.cut(Image.fromarray(q_.clip(0, 255).astype("uint8")), B))[..., 3]; assert r[40:80, 100:156].max() < 40 and r[95:125, 105:155].min() == 255
 # a package bigger than the service may hold is copied file by file
 import tracemalloc
 big = {f"maps/dota/{i}.v": bytes([i]) * 2_000_000 for i in range(8)}; skins.pack(big, T + "/big.vpk"); del big; P = skins.Pak(T + "/big.vpk"); tracemalloc.start()
@@ -286,7 +288,22 @@ if real and real.get("gem"):
     less = gems.bare(b, inside); assert not gems.carried(less) and gems.bare(b, ["another"]) is b and gems.spots(less) == gems.spots(b), "only the list of effects is gone"
     assert skins.ways({"m": {"0": "a.vmdl", "1": "a.vmdl"}, "swap": [["x.vmdl", "y.vmdl", "1"], ["p.vpcf", "q.vpcf", ""]]}) == [(None, "a.vmdl"), ("1", "y.vmdl")] and skins.ways({"m": {"0": "a.vmdl", "1": "b.vmdl"}}) == [("0", "a.vmdl"), ("1", "b.vmdl")] and skins.ways({"m": ["a.vmdl"]}) == [(None, "a.vmdl")] and not skins.ways({"m": None})
     thing_ = {"fx": ["a.vpcf"], "swap": [["o.vpcf", "s1.vpcf", "1"]], "in": [["i.vpcf", None], ["j.vpcf", "1"], ["a.vpcf", None]]}; assert skins.brought(thing_, 0) == ["a.vpcf", "i.vpcf"] and skins.brought(thing_, "1") == ["a.vpcf", "s1.vpcf", "i.vpcf", "j.vpcf"] == skins.brought(thing_, "")
-    k.shelf.cleanup(); print("light of things ok")
+    k.shelf.cleanup()
+    # light that is not in the picture of a thing: a strong pale rim, a blue reflection, a whirlwind with a shader of its own; gold stays gold (Razor, 2026-12-27)
+    said = lambda b: {str(p["m_name"]): p.get("m_value", p.get("m_pValue")) for k_ in ("m_vectorParams", "m_textureParams") for p in gems.Tree(gems.data(b)).tree[k_]}; paint_ = lambda n: gems.glow(w.read(n + "_c"), [80, 160, 0], lambda c, *_: c, lambda c: "materials/gem/x.vtex", lambda c: gems.cold(w.read(c + "_c"))); razor = "materials/models/items/razor/"
+    crest = said(paint_(razor + "razor_helmet_blade/razor_helmet_blade_arc1.vmat")); assert crest["g_vRimLightColor"][:3] == [.5, 1.0, 0.0] and crest["g_vBloomColor"][0] < crest["g_vBloomColor"][1] and crest["g_tCubeMap"] == "materials/gem/x.vtex"
+    assert said(paint_(razor + "razor_arcana/razor_arcana_base.vmat"))["g_tColor"] == "materials/gem/x.vtex" and not gems.cold(w.read(next(n for n in w.index if "/gold_day_cube_psd" in n)))
+    all_ = skins.Skins().c()
+    # the page of a hero: the arcana's throne stands under him, with the skin of the style; what the page showed before stays inside
+    mono = skins.Skins(path="/nonexistent/s.json", cat=all_, out=f"{T}/pak65_dir.vpk"); mono.fixed, mono.gates, mono.alone, mono.said, mono.game = True, {}, True, set(), lambda: w
+    for h_, slot_, i_, k_, inner in (("skeleton_king", "head", 13456, 0, 0), ("pudge", "hero_base", 7756, 1, 1)):
+        h_ = "npc_dota_hero_" + h_; page_ = all_["heroes"][h_]["page"][0] + "_c"; mono.st = {"on": True, "applied": {}, "world": {}, "mine": {}, "gems": {}, "heroes": {h_: {"active": 0, "looks": [{slot_: [i_, k_]}], "own": {}}}}
+        put_ = skins.plan(all_, mono.st)[0]; got_ = mono.fetch(put_); assert page_ in (seen_ := mono.shown(all_, h_, w)); mono.finish(all_, put_, got_, w, seen_ | set(put_)); mono.shelf.cleanup()
+        e_ = gems.Tree(gems.data(got_[page_])).tree; assert str(e_["m_Renderers"][0]["m_ModelList"][0]["m_model"]) + "_c" in (got_ if k_ else w) and len(e_.get("m_Children") or ()) == inner and "C_OP_Decay" not in str(e_["m_Operators"])
+    # and he sits on it: an animation of another screen is not the one of the page
+    names_ = lambda b: [(gems.names(q), str(q["m_sName"])) for q in gems.Tree(next(b[s_:s_ + z] for _, k_, s_, z in gems.refit.blocks(b) if k_ == "ASEQ")).tree["m_localS1SeqDescArray"]]
+    king = gems.order(w.read("models/items/wraith_king/arcana/wraith_king_arcana.vmdl_c"), w.read("models/heroes/wraith_king/wraith_king.vmdl_c")); assert not [n for a_, n in names_(king)[:200] if "ACT_DOTA_LOADOUT" in a_ and "post_game" in n and "PostGameIdle" not in a_]
+    print("light of things ok")
     # a second piece in a model: its material is in every list of paints (Dota crashes without), its hit boxes know their bones; the audit's own rules say so
     import audit
     two_ = gems.join(w.read("models/heroes/axe/axe_belt.vmdl_c"), w.read("models/items/axe/ti9_jungle_axe/axe_ti9__undie.vmdl_c")); assert not audit.inside(two_) and [len(q["m_materials"]) for q in gems.Tree(gems.data(two_)).tree["m_materialGroups"]] == [2, 2]

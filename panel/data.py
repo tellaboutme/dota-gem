@@ -115,7 +115,7 @@ class Store:
             if kind == "matches" and new: was = self.db.execute("select v from c where k=?", (key,)).fetchone(); new = join(new, was and json.loads(was[0]))      # an empty list = the player has closed his history: nothing older stays
             self.db.execute("replace into c values(?,?,?)", (key, time.time(), json.dumps(new)))
         if kind == "match":
-            self._learn(new)
+            self._spread([new]); self._learn(new)
         return new
 
     def _learn(self, m):
@@ -159,7 +159,7 @@ class Store:
             here = {p: self.cached(f"matches:v5:{p}") for p in pids}
             since = {p: t - 2 * 86400 for p, (t, v) in here.items() if v and t and "with" in v[-1]}      # only what is new: two days back also catches games the source learned late. A list that OpenDota began has no parties: all of it again
             def show(got): self._keep([p for p in pids if p in got], got, t0); self.changed()
-            got = stratz_players.fetch(pids, since, show=show); self._keep(pids, got, t0)
+            got = stratz_players.fetch(pids, since, show=show); self._keep(pids, got, t0); self._late(pids)
             bad = [p for p in pids if got[p].get("failed")]
             for p in bad: self.tried[p] = time.time()      # the next look goes to OpenDota
             if bad: self._again(bad); self.log("load_failed", what="stratz", err=got[bad[0]]["failed"])
@@ -206,12 +206,31 @@ class Store:
             self.want.update(p["account_id"] for p in m["players"] if p.get("account_id")); self._bulk(); self.changed()
         finally: self.ended.release()
 
+    @staticmethod
+    def _row(p, m):
+        """The row of player p from the match m, as in the list of their games."""
+        told = m.get("from") == "stratz"; size = sum(q.get("party_id") == p["party_id"] for q in m["players"]) if told and p.get("party_id") is not None else 1      # OpenDota may give nobody a party, or all ten the same one
+        return {**{k: p.get(k, m.get(k)) for k in FIELDS}, **({"party_size": size, "party": p.get("party_id"), "party_at": p.get("party_at")} if told else {}), "match_id": m["match_id"], "player_slot": p["player_slot"], "radiant_win": m["radiant_win"], "pos": p.get("pos")}
+
+    def _spread(self, matches, pids=None):
+        """The rows of finished matches go into the lists of their players too: STRATZ can learn of a match hours later than OpenDota (seen 2026-12-27: an hour and a half). A closed or not yet loaded list stays as it is."""
+        with self.lock, self.db:
+            for m in matches:
+                for p in m.get("players") or [] if m and m.get("start_time") and m.get("radiant_win") is not None else ():
+                    a = p.get("account_id"); got = a and (pids is None or a in pids) and self.db.execute("select t, v from c where k=?", (f"matches:v5:{a}",)).fetchone(); l = got and json.loads(got[1])
+                    if not isinstance(l, list) or not l or any(r["match_id"] == m["match_id"] for r in l): continue
+                    self.db.execute("replace into c values(?,?,?)", (f"matches:v5:{a}", got[0], json.dumps(join([self._row(p, m)], l))))
+
+    def _late(self, pids):
+        """The matches that were loaded last, for lists that have just come from a source that may not know them yet."""
+        with self.lock: l = self.db.execute("select v from c where k like 'match:%' order by t desc limit 5").fetchall()
+        self._spread([json.loads(v) for v, in l], set(pids))
+
     def _mine(self, me, m):
         """My own row of a finished match goes into my list at once: the list at the source learns of the match later than the match itself is there."""
         p = next((p for p in m["players"] if p.get("account_id") == me), None); key = f"matches:v5:{me}"
         if not p: return
-        told = m.get("from") == "stratz"; size = sum(q.get("party_id") == p["party_id"] for q in m["players"]) if told and p.get("party_id") is not None else 1      # OpenDota may give nobody a party, or all ten the same one
-        row = {**{k: p.get(k, m.get(k)) for k in FIELDS}, **({"party_size": size, "party": p.get("party_id"), "party_at": p.get("party_at")} if told else {}), "match_id": m["match_id"], "player_slot": p["player_slot"], "radiant_win": m["radiant_win"], "pos": p.get("pos")}
+        told = m.get("from") == "stratz"; row = self._row(p, m)
         with self.lock, self.db:
             old = self.db.execute("select t, v from c where k=?", (key,)).fetchone(); rows = [r for r in (json.loads(old[1]) if old else []) if r["match_id"] != m["match_id"]]
             self.db.execute("replace into c values(?,?,?)", (key, old[0] if old else 0, json.dumps(sorted([row, *rows], key=lambda r: -r["start_time"]))))
@@ -233,6 +252,7 @@ class Store:
         if m:
             if self.art: self.art(m)
             with self.lock, self.db: self.db.execute("replace into c values(?,?,?)", (f"match:{mid}", time.time(), json.dumps(m)))
+            self._spread([m])
         elif both and time.time() >= self.blocked:
             m = self._fetch("match", f"match:{mid}", f"/matches/{int(mid)}", None)
         return m if m and m.get("players") else None

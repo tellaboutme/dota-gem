@@ -95,6 +95,7 @@ for i, q in enumerate(({}, {"f": "57", "p": "130"}, {"f": "144", "k": "150"})): 
     a.s.update(themes.PRESETS["Минимум"] if i == 1 else themes.PRESETS["Обычный"], ovcpu=1, ovtemp=1, ovram=1, theme=i * 4); assert a.overlay(q)[:4] == b"\x89PNG"
 a.cpu.read = a.gpu.read = lambda: None; w = lambda f: render.bar({**themes.DEFAULT, "ovcpu": 0}, {"fps": f}).width; assert w(111) == w(144) != w(99) and a.overlay({"f": "9"})
 a.s["period"] = 1; a.act("overlay"); a.act("open:overlay"); assert a.settings == "overlay"; a.act("days:180"); a.act("open:main"); assert a.days == 180 and a.settings is False; a.act("open:start"); assert a.days == 30      # comes back where it was closed
+_k = a.s["ovfps"]; a.panel("set:ovfps", None, 901); a.panel("set:ovfps", None, 901); assert a.s["ovfps"] != _k, "the same picture asked for twice is one click"; a.panel("set:ovfps", None, 902); assert a.s["ovfps"] == _k
 a.act("set:zoom:4"); assert a.s["zoom"] == 125; a.act("zoom:300"); assert a.s["zoom"] == 125; a.act("zoom:88"); assert a.s["zoom"] == 88
 open(themes.FILE, "w").write('{"scale": 3, "ovshape": 2}'); z = themes.load(); assert z["zoom"] == 120 and "scale" not in z and "ovshape" not in z
 for l in (0, 1):                                              # the overlay page draws in both languages
@@ -166,6 +167,13 @@ with tempfile.TemporaryDirectory() as tmp:
     st._mine(1, {**full, "players": [{**game(50), "account_id": p, "player_slot": p - 1 + 123 * (p > 5), "party_id": 3 if p < 3 else None} for p in range(1, 11)]}); assert [len(x[1]) for x in st.seats(1)] == [10, 10] and st.seats(1)[0][2][:3] == [3, 3, None], "a finished match is remembered at once"
     st._peers(1, "peers:1", []); st._mine(1, {**full, "from": None, "match_id": 51, "start_time": now + 5, "players": [{**game(51), "account_id": p, "player_slot": p - 1 + 123 * (p > 5), "party_id": 0, "party_size": 10} for p in range(1, 11)]})
     assert len(st.seats(1)) == 2 and st.cached("matches:v5:1")[1][0]["match_id"] == 51 and "party" not in st.cached("matches:v5:1")[1][0], "their list learns of the last match later; OpenDota's word about parties is not taken"
+    import json
+    # the match goes into the lists of the others in it at once; a closed list, one that is not loaded and an unfinished match change nothing
+    st._keep([61, 62], {61: {"matches": [game(5)]}, 62: {"matches": []}}, now); last = {**full, "match_id": 70, "start_time": now + 9, "players": [{**game(70), "account_id": p, "party_id": None} for p in (61, 62, 63)]}
+    ids = lambda p: [m["match_id"] for m in st.cached(f"matches:v5:{p}")[1] or []]; st._spread([last, last, {**last, "match_id": 71, "radiant_win": None}, None]); assert (ids(61), ids(62), st.cached("matches:v5:63")[1]) == ([70, 5], [], None), ids(61)
+    # and once more when their list comes from a source that does not know it yet
+    with st.lock, st.db: st.db.execute("replace into c values('match:70', ?, ?)", (now + 99, json.dumps(last)))
+    st._keep([61], {61: {"matches": [game(5)]}}, now); st._late([61]); assert ids(61)[0] == 70
     # OpenDota steps in for STRATZ: what is known about parties stays; an empty list is a closed history
     import io, json; real = data.urllib.request.urlopen; st._keep([60], {60: {"matches": [game(5, party=9)]}}, now)
     for said, want in (([game(5), game(6)], [None, 9]), ([], [])): st.last = 0; data.urllib.request.urlopen = lambda *a, **k: io.StringIO(json.dumps(said)); type(st)._fetch(st, "matches", "matches:v5:60", "/x", None); assert [m.get("party") for m in st.cached("matches:v5:60")[1]] == want

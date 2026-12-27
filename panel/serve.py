@@ -71,7 +71,7 @@ class App:
         self.pages, self.doing, self.hint, self.q, self.drawn, self.order = collections.OrderedDict(), {}, None, 0, 0, threading.Condition()
         self.bg = backdrop.Backdrop(HOME, self.stir, event)
         self.mates, self.turns = None, 0                                   # mates: my party, None = Dota has not said; turns: how often the match that is on or the party has changed
-        self.given, self.told, store.wake = None, False, HINT.set          # given: the picture the mod has now; told: the game itself has named the match that ended
+        self.given, self.done, self.told, store.wake = None, None, False, HINT.set          # given: the picture the mod has now; told: the game itself has named the match that ended
 
     def go(self, sel="me", want=None, game=None, keep=False):
         """Another page. keep: the present one can be returned to."""
@@ -194,6 +194,8 @@ class App:
             if zoom and self.v:
                 return render.png(render.draw(self.v, {**self.s, "zoom": max(themes.ZOOM[0], min(themes.ZOOM[1], zoom))}))
             if a == "open:start": self.drawn = 0      # Dota has been started anew and counts its pages from 1 again
+            if q and (q, a) == self.done and not a.startswith("open"): a = ""      # Dota asks for the picture of the last click once more when the panel is shown again: a switch would turn by itself (seen 2026-12-27)
+            elif q: self.done = q, a
             t = time.time(); self.act(a); hit = self.key() in self.pages
             with self.order: self.q = q or self.q; self.order.notify_all()
             if hit and a.startswith("open"): self.fresh = True; HINT.set()
@@ -280,9 +282,9 @@ class App:
         return self.game != "live" and self.players() is not None
 
     def page(self):
-        """Where the panel is, for the mod: page (0 player, 1 settings, 2 overlay, 3 match, 4 background) + 5 * (can go back + 2 * (still loading + 2 * (period + 3 * place in the list)))) + 10000 * (a match is on and this is not its page)."""
+        """Where the panel is, for the mod: page (0 player, 1 settings, 2 overlay, 3 match, 4 background) + 5 * (can go back + 2 * (still loading + 2 * (period + 3 * place in the list)))) + 960 * (there are no numbers: a closed history or still loading) + 10000 * (a match is on and this is not its page)."""
         n = {True: 1, "overlay": 2, "menubg": 4}.get(self.settings, 3 if self.game else 0); rows = [k for k, _ in render.list_rows()]; sel = self.v["sel"] if self.v else ""
-        return n + 5 * (bool(self.hist) + 2 * (bool(self.loading()) + 2 * (WINDOWS.index(self.days) + 3 * (rows.index(sel) if sel in rows else 15)))) + 10000 * self.away()
+        return n + 5 * (bool(self.hist) + 2 * (bool(self.loading()) + 2 * (WINDOWS.index(self.days) + 3 * (rows.index(sel) if sel in rows else 15)))) + 960 * bool(not n and self.v and self.v["card"]["hidden"]) + 10000 * self.away()
 
     def pool(self, pos, i):
         """Number stream for the draft helper: count, then per hero (id*51 + games up to 50), (winrate*61 + bonus step 0..60)."""

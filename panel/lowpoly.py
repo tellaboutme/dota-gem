@@ -8,12 +8,14 @@ def stamp(base): return hashlib.sha256(b"1" + b"".join(k.encode() + base.read(k)
 
 
 def make(out):
-    """Writes the files that differ from Dota's own map to the package `out`. A map that fails its checks is not written: an error instead."""
+    """Writes the files that differ from Dota's own map to the package `out`. A map that fails its checks is not written: an error instead. The service and the installer may do it at the same time: each writes its own file, then puts it in place."""
+    import skins
+    new = f"{out}.{os.getpid()}"
     if READY:
-        import skins
         with open(READY + "/lowpoly.of") as f: want = f.read()
         if stamp(skins.Pak(skins.GAME + "/dota/maps/dota.vpk")) != want: raise RuntimeError("Valve has changed the map: a new LowPoly map is needed")
-        shutil.copyfile(READY + "/lowpoly.vpk", out + ".tmp"); os.replace(out + ".tmp", out); return
+        shutil.copyfile(READY + "/lowpoly.vpk", new); return skins.settle(out, new)
     if not os.path.exists(PYTHON): raise RuntimeError("the LowPoly project is not on this computer")
-    r = subprocess.run([PYTHON, HOME + "/tools/make.py", out], capture_output=True, text=True, timeout=600, env={**os.environ, "OMP_NUM_THREADS": "1"})
+    r = subprocess.run([PYTHON, HOME + "/tools/make.py", new], capture_output=True, text=True, timeout=600, env={**os.environ, "OMP_NUM_THREADS": "1"})
     if r.returncode: raise RuntimeError("LowPoly map: " + (r.stdout + r.stderr).strip()[-250:])
+    skins.settle(out, new)

@@ -1,7 +1,7 @@
 """The skins part of the service alone, with an empty state in a temporary folder: test/skins_svc.py <port>"""
 import http.server, os, signal, sys, tempfile, time, urllib.parse
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import skins
-signal.signal(signal.SIGTERM, lambda *a: sys.exit()); T = tempfile.TemporaryDirectory(); sk = skins.Skins(T.name + "/s.json", out=T.name + "/pak65_dir.vpk"); sk.c(); go = sk.go; sk.go = lambda w: (go(w), time.sleep(.3 if w else 0))[0]      # slow enough to be seen
+signal.signal(signal.SIGTERM, lambda *a: sys.exit()); T = tempfile.TemporaryDirectory(); sk = skins.Skins(T.name + "/s.json", out=T.name + "/dota/pak65_dir.vpk"); sk.c(); go = sk.go; sk.go = lambda w: (go(w), time.sleep(.3 if w else 0))[0]      # slow enough to be seen
 
 
 class Q(http.server.BaseHTTPRequestHandler):

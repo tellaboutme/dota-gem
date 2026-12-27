@@ -84,9 +84,16 @@ function skDress(slot, id, style) {        // one slot of the standing hero; fal
   if (!id && !d[2] || was && was[7] & 8 && !(now && now[7] & 8)) { skStage(skBase()); return true; }      // there is no "no arcana" to put on, and a thing that changes his body leaves it behind: the hero is built again
   var v = SK.view, gap = 400 - (Date.now() - (SK.at[slot] || 0));      // an item replaced while its model is still loading takes the new one away with it: the last choice waits for its turn
   if (gap > 0) { if (!SK.turn[slot]) { SK.turn[slot] = true; $.Schedule(gap / 1000 + 0.02, function () { if (SK.view !== v) return; SK.turn[slot] = false; skDress(slot, SK.want[slot][0], SK.want[slot][1]); }); } return true; }
-  var ok = false; try { ok = q.ReplaceEconItemSlot(d[1], id || d[2], style || 0); } catch (e) { if (!SK.told) { SK.told = true; opLog("skins: " + e); } } if (ok) { SK.shown[slot] = key; SK.at[slot] = Date.now(); } return ok;
+  var ok = false; try { ok = q.ReplaceEconItemSlot(d[1], id || d[2], style || 0); } catch (e) { if (!SK.told) { SK.told = true; opLog("skins: " + e); } } if (ok) { SK.shown[slot] = key; SK.at[slot] = Date.now(); if (skForm(slot, id)) skAgain(v); } return ok;
 }
-function skDressAll(bare) { SK.hero[5].forEach(function (d, i) { var w = bare ? null : SK.tryon && SK.tryon[0] === i ? SK.tryon.slice(1) : SK.worn[i]; skDress(i, w ? w[0] : 0, w ? w[1] : 0); }); }
+function skForm(slot, id) { var x = SK.hero.by[id]; return !!x && (!!(x[7] & 8) || /^(hero_base|persona_selector)$/.test(SK.hero[5][slot][0])); }      // an arcana or a persona
+function skAgain(v) {                      // Dota makes all his things anew for another body, in their first style (Pudge's beard, seen 2026-12-27): those in another one are put on once more
+  $.Schedule(0.45, function () { if (SK.view !== v || !v.IsValid() || !SK.ready) return; for (var i in SK.shown) if (SK.want[i] && SK.want[i][1] && !skForm(i, SK.want[i][0])) { SK.shown[i] = ""; skDress(+i, SK.want[i][0], SK.want[i][1]); } });
+}
+function skDressAll(bare) {
+  var on = SK.hero[5].map(function (d, i) { var w = bare ? null : SK.tryon && SK.tryon[0] === i ? SK.tryon.slice(1) : SK.worn[i]; return [i, w ? w[0] : 0, w ? w[1] : 0]; });
+  [true, false].forEach(function (body) { on.forEach(function (w) { if (skForm(w[0], w[1]) === body) skDress(w[0], w[1], w[2]); }); });      // the body first, his things after it
+}
 function skFlat() { return SK.solo > 0 || SK.world && !!SK_FLAT[SK_DATA.world[SK.slot][0]]; }
 function skShowSlot() {                    // the scene for the row that is open: a creature or the hero
   var w = !SK.sets && skAlone(SK.slot) && SK.worn[SK.slot], id = w ? w[0] : 0; SK.solo = id; if (SK.staged !== (id || skBase())) skStage(id || skBase());

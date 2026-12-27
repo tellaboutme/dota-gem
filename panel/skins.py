@@ -10,7 +10,7 @@ SHARE = os.path.expanduser("~/.local/share/d2-overplus"); CATALOG, STATE = SHARE
 APP = os.path.expanduser("~/.local/share/minify/current/app")
 WIN = os.name == "nt"; TONGUE = os.environ.get("GEM_LANG", "dutch")      # Dota reads game/dota_<language> before its own files
 PAK = "pak65_dir.vpk"                            # Minify owns pak66 and the lower number wins when both hold a file
-FORMAT = 35                                       # of the catalogue: raise it when its shape changes
+FORMAT = 36                                       # of the catalogue: raise it when its shape changes
 RAR = ("common", "uncommon", "rare", "mythical", "legendary", "ancient", "immortal", "arcana", "seasonal")
 SLOTS = ("weapon", "offhand_weapon", "head", "body_head", "shoulder", "arms", "gloves", "armor", "back", "neck", "belt", "legs", "tail", "mount", "misc", "costume",
          "disguise", "hero_base", "persona_selector", "summon", "shapeshift", "size1", "size2", "size3", "size4", "ability1", "ability2", "ability3", "ability4", "ability_ultimate", "taunt")
@@ -39,6 +39,8 @@ ASKED = {}      # {check sum and size of a file: the files it asks for}. Kept on
 
 HUED = {}       # {check sum and size of a picture: has it colours that a gem may change}: most have none, and half of the time went into looking at them again
 LIGHT = {}      # {a picture, its mask, how: gems.light()}, the last ones
+THRONE = "particles/econ/items/wraith_king/arcana/wk_arcana_versus_throne.vpcf_c"      # an effect of Valve's that is a model, for gems.stand()
+COLD = {}       # {check sum and size of a picture of a reflection: gems.cold()}
 LISTS = {}      # {a large package: (its time and size, folders() of it)}
 
 
@@ -341,6 +343,16 @@ def own_ways(ms):
     return {k: v for k, v in (("act", list(dict.fromkeys(act))), ("snd", snd), ("cp", cp), ("grp", grp), ("mix", mix)) if v}
 
 
+def stands(x, have):
+    """{style or "": [model under the hero on his page, its skin]}: the throne of Wraith King's arcana, the pedestals of others."""
+    return {m.get("style", ""): [m["asset"], int(m.get("skin", "0"))] for m in modifiers(x) if m.get("type") == "portrait_background_model" and have(m.get("asset", "") + "_c")}
+
+
+def pages(d):
+    """The effects that the page of a hero starts, from his entry in the game's list."""
+    return [k for k, v in d.items() if v == "loadout" and k.startswith("particles/")] + [q for v in d.values() if isinstance(v, dict) for q in pages(v)]
+
+
 def shows(x):
     """{style: {part of the thing: variant}}: a style of a few things only takes a part off, like the bracers of Earthshaker's arms."""
     st = (x.get("visuals") or {}).get("styles") if isinstance(x.get("visuals"), dict) else None
@@ -364,7 +376,7 @@ def build(g, ru, en, heroes, have, units={}):
         s = (x.get("item_slot") or g.get("prefabs", {}).get(prefab(x), {}).get("item_slot") or "weapon").lower()      # an item without a slot takes it from its prefab
         if s == "costume" and prefab(x) == "wearable" and not x.get("model_player"): return "disguise"                  # Diretide: other colours for the whole hero
         return ("" if s in TINY_OLD else TINY.get(s, s)) if "npc_dota_hero_tiny" in (x.get("used_by_heroes") or ()) else s
-    out = {h: {"id": n["id"], "en": n["en"], "ru": n["ru"], "attr": n["attr"], "alias": n.get("alias", ""), "model": n.get("model", ""), "slots": {}, "parts": {}, "items": {}, "sets": []} for h, n in heroes.items()}
+    out = {h: {"id": n["id"], "en": n["en"], "ru": n["ru"], "attr": n["attr"], "alias": n.get("alias", ""), "model": n.get("model", ""), "page": n.get("page", []), "slots": {}, "parts": {}, "items": {}, "sets": []} for h, n in heroes.items()}
     dropped = collections.Counter(); files = {}; glow = {}
     def shown(h, s, img):
         """The picture of a slot's default item. Without one of its own: the ability it belongs to, or the hero's portrait."""
@@ -399,7 +411,7 @@ def build(g, ru, en, heroes, have, units={}):
         if not ls: dropped["model"] += 1; continue
         usual = {e for h in hs for e in (glow.get(h, ()) if own else files.get(str(out[h]["slots"][slot(x)]["id"]), NONE)["fx"])}; fx = styled(glows, 0, "", usual); fxs = {str(k): l for k, _, _ in ls if (l := styled(glows, k, "", usual)) != fx}
         fxe = {f"{k}{how}": l for k, _, _ in ls for how in ("a", "ap", "n", "p", "z") if (l := styled(glows, k, how, usual)) != fxs.get(str(k), fx)}; plus = [m["asset"] for m in ms if m.get("type") == "additional_wearable" and have(m.get("asset", "") + "_c")]
-        files[i] = {"m": {str(k): m for k, _, m in ls if m}, "fx": fx, "swap": swap, **{k: v for k, v in (("fit", fit), ("skin", skin), ("body", body), ("fxs", fxs), ("fxe", fxe), ("plus", plus), ("low", sorted({m["asset"] for m in ms if m.get("minimum_priority") and str(m.get("asset", "")).endswith(".vpcf")})), ("night", x.get("model_player1") if have(str(x.get("model_player1")) + "_c") else ""), ("show", shows(x))) if v}, **own_ways(ms)}
+        files[i] = {"m": {str(k): m for k, _, m in ls if m}, "fx": fx, "swap": swap, **{k: v for k, v in (("stand", stands(x, have)), ("fit", fit), ("skin", skin), ("body", body), ("fxs", fxs), ("fxe", fxe), ("plus", plus), ("low", sorted({m["asset"] for m in ms if m.get("minimum_priority") and str(m.get("asset", "")).endswith(".vpcf")})), ("night", x.get("model_player1") if have(str(x.get("model_player1")) + "_c") else ""), ("show", shows(x))) if v}, **own_ways(ms)}
         if slot(x).startswith("taunt"): files[i] = {"m": {}, "fx": [], "swap": [], "taunt": joke}
         for h in hs:
             if own: out[h]["slots"].setdefault(slot(x), {"id": 0, "img": shown(h, slot(x), ""), "name": heroes[h].get("slots", {}).get(slot(x), ["", ""])})
@@ -578,7 +590,7 @@ def refresh():
         d = npc.get(h) or (next(iter(kv(raw(f"scripts/npc/heroes/{h}.txt")).values())).get(h) if f"scripts/npc/heroes/{h}.txt" in pak else None)
         if not isinstance(d, dict) or not str(d.get("HeroID", "")).isdigit(): continue
         part = {v["SlotName"].lower(): [names[l].get(v.get("SlotText", "").lstrip("#").lower(), "") for l in ("ru", "en")] for v in (d.get("ItemSlots") or {}).values() if isinstance(v, dict) and v.get("SlotName")}      # "Left head", "Wings": the game's own words
-        ids[h] = {"id": int(d["HeroID"]), "slots": part, "model": d.get("Model", ""), "sizes": [d[k] for k in ("Model", "Model1", "Model2", "Model3") if d.get(k)], "spells": [[n, d[f"Ability{n}"], names["en"].get(f"dota_tooltip_ability_{d[f'Ability{n}']}".lower(), "")] for n in range(1, 25) if isinstance(d.get(f"Ability{n}"), str)], "attr": ("STRENGTH", "AGILITY", "INTELLECT", "ALL").index(re.sub(r".*_", "", d.get("AttributePrimary", "ALL"))) if re.sub(r".*_", "", d.get("AttributePrimary", "ALL")) in ("STRENGTH", "AGILITY", "INTELLECT", "ALL") else 3,
+        ids[h] = {"id": int(d["HeroID"]), "slots": part, "model": d.get("Model", ""), "page": [e for e in pages(d) if e + "_c" in pak], "sizes": [d[k] for k in ("Model", "Model1", "Model2", "Model3") if d.get(k)], "spells": [[n, d[f"Ability{n}"], names["en"].get(f"dota_tooltip_ability_{d[f'Ability{n}']}".lower(), "")] for n in range(1, 25) if isinstance(d.get(f"Ability{n}"), str)], "attr": ("STRENGTH", "AGILITY", "INTELLECT", "ALL").index(re.sub(r".*_", "", d.get("AttributePrimary", "ALL"))) if re.sub(r".*_", "", d.get("AttributePrimary", "ALL")) in ("STRENGTH", "AGILITY", "INTELLECT", "ALL") else 3,
                   "alias": ";".join(filter(None, (names[l].get(h + "__name_alias") for l in names))).lower(), **{l: re.sub(r"#\|.*?\|#", "", names[l].get(h + ":n", names[l].get(h, h[14:]))) for l in names}}
     npcs = next(iter(kv(raw("scripts/npc/npc_units.txt")).values())); units = collections.defaultdict(set)
     for n, d in npcs.items():
@@ -1382,7 +1394,12 @@ class Skins:
                 return l and gems.lit(raw(c), *l, rgb(colour))
             at = f"materials/gem/{colour[1:]}/lit_"; raw = lambda n: whole.read(n + "_c")
             dye = lambda c, m, *how: once((c, colour, m), f"{at}{gems.number(c + m):016x}.vtex", lambda: shone(c, m, how, colour))
-            return once((name, colour, "lit"), f"{at}{gems.number(name):016x}.vmat", lambda: b if (b := gems.glow(raw(name), rgb(colour), dye, lambda n: grey(n, colour))) != raw(name) else None)
+            return once((name, colour, "lit"), f"{at}{gems.number(name):016x}.vmat", lambda: b if (b := gems.glow(raw(name), rgb(colour), dye, lambda n: grey(n, colour), cold)) != raw(name) else None)
+        def cold(name):                    # a reflection that is light, not metal; the same for every gem
+            if (key := whole.index.get(name + "_c", (0, 0, name))[2:]) not in COLD:
+                try: COLD[key] = gems.cold(whole.read(name + "_c"))
+                except (*mistakes, StopIteration): COLD[key] = False
+            return COLD[key]
         def shiny(models, colour): edit(sorted(models), lambda b: gems.clad(b, new) if (new := {n: v for _, n in gems.needs(b) if n.endswith(".vmat") and "/gem/" not in n and (v := lit(n, colour)) != n}) else b)
         def prism(b, colour, child): return gems.prism(b, rgb(colour), grey, child, lambda n: solid(n, colour))
         def rgb(colour): return [int(colour[n:n + 2], 16) for n in (1, 3, 5)]
@@ -1486,6 +1503,18 @@ class Skins:
                 except (StopIteration, KeyError): pass      # it has no animations
         for h, l in dances.items():
             if (l or h in jokes) and (only is None or c["heroes"][h]["model"] + "_c" in files): edit(sorted(bodies_of(h)), lambda b: gems.dance(b, dict.fromkeys(l), jokes.get(h)))
+        # Dota puts an arcana's throne or pedestal only under a thing that is really equipped: here it comes with the effect that the page of the hero starts, which no match plays. Juggernaut, Spectre and Marci have no such effect
+        for h, o in self.st["heroes"].items():
+            if not (page := next((e + "_c" for e in (c["heroes"].get(h) or {}).get("page", ())), None)) or only is not None and page not in only: continue
+            l = [(F.get(str(i)) or {}).get("stand", {}) for i, _ in worn(c, h, o)[0].values()]; l = [s.get(str(k)) or s.get("") for s, (_, k) in zip(l, worn(c, h, o)[0].values())]; model, skin = next(filter(None, l), (None, 0))
+            if not model: continue
+            try:
+                b = whole.read(model + "_c"); own = now(page); t = gems.Tree(gems.data(own)).tree; name = f"particles/gem/page/{gems.number(page):016x}.vpcf"; own = own if t.get("m_Renderers") or t.get("m_Children") else None
+                if skin and (new := gems.reskinned(b, skin)) != b: b, model = new, f"models/gem/stand/{gems.number(f'{model} {skin}'):016x}.vmdl"; files[model + "_c"] = b
+                made = gems.stand(whole.read(THRONE), model, b, name, own)
+            except (*mistakes, StopIteration) as e: self.note = f"{page}: {e}"; continue
+            if own: files[name + "_c"] = own
+            files[page] = made
         if only is not None: return
         by = collections.defaultdict(dict); at = c.get("sounds", {})
         for a, b in songs.items():
@@ -1511,6 +1540,7 @@ class Skins:
             return {p for _, b, _ in f(i).get("swap", ()) for p in ([b + "_c"] if not b.endswith(".vpcf") else closure(whole, [b])) if p in whole}
         d, o = c["heroes"][h], self.of(h); on = worn(c, h, o)[0]; fit = fits(F, on); usual = [b["id"] for b in d["slots"].values()]; things = [*((i, 0) for i in usual), *o["looks"][o["active"]].values(), *on.values()]
         fx = [*c.get("glow", {}).get(h, []), *(e for i in usual for e in f(i).get("fx", ()))]; out = {x + "_c" for i, k in things for _, m in bodies(f(i), str(k), whole) for x in (m, fit.get(m, m)) if x + "_c" in whole}
+        out |= {e + "_c" for e in d.get("page", ())[:1]}      # see finish(): his throne
         return out | closure(whole, [*fx, *(e for i, k in things for e in glows_of(f(i), k)), *(e for i, k in things for e, s in f(i).get("in", ()) if not s or s == str(k)), *(b for i, k in things for a, b, e in f(i).get("swap", ()) if a in fx and e in ("", str(k)))])
 
     def live(self, h, m, a, g=False, k="courier"):
@@ -1689,26 +1719,63 @@ class Skins:
 
 
 # ---- pictures of the items without Valve's grey backdrop, so that a tile has the colour of the theme
-CUT = 2                                                            # raise it when cut() or texture() changes: all pictures are made again
+CUT = 3                                                            # raise it when cut() or texture() changes: all pictures are made again
 PICS = SHARE + "/skins-pics"; BACK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "skins-back.png")
 
 
+def flood(near, out):
+    """`out` grown over all points of `near` that touch it."""
+    while True:
+        o = out.copy(); o[1:] |= out[:-1]; o[:-1] |= out[1:]; o[:, 1:] |= o[:, :-1]; o[:, :-1] |= o[:, 1:]; o &= near
+        if (o == out).all(): return out
+        out = o
+
+
+def size(m, k):
+    """The area `m` wider (k > 0) or narrower (k < 0): in a square of k points."""
+    if k < 0: return ~size(~m, -k)
+    for _ in range(k // 2):
+        o = m.copy(); o[1:] |= m[:-1]; o[:-1] |= m[1:]; m = o.copy(); m[:, 1:] |= o[:, :-1]; m[:, :-1] |= o[:, 1:]
+    return m
+
+
+def top(a): return np.maximum(np.maximum(a[..., 0], a[..., 1]), a[..., 2])      # ten times as fast as a.max(2)
+def spread(a): return top(a) + top(-a)
+
+
+def blur(a, r): return np.dstack([np.asarray(Image.fromarray(a[..., i].astype(np.uint8)).filter(ImageFilter.BoxBlur(r)), np.float32) for i in range(a.shape[2])])
+
+
 def cut(im, back):
-    """The item alone. Valve uses three backdrops (`back`, one after another); the one that fits is taken away where it can be reached from the edge, so grey parts of the item stay. A picture with a scene of its own is left whole."""
+    """The item alone. Valve uses three backdrops (`back`, one after another); the one that fits is taken away where it can be reached from the edge, so grey parts of the item stay. So are the light, the smoke and the shadows painted on it: they change slowly, the edge of a thing does not. Light with a colour stays as light. A picture with a scene of its own is left whole."""
     if im.size != (256, 170) and abs(im.width / im.height - 1.506) < .02: im = im.resize((256, 170), Image.LANCZOS)
     x = np.asarray(im.convert("RGB"), np.float32); best = .5
     if x.shape != back.shape[1:]: return im.convert("RGB")
     for one in back:
-        e = np.abs(x - one).max(2); m = e < 20; fits = m[6:-6, [6, -7]].mean() + m[[6, -7], 6:-6].mean()
+        e = top(np.abs(x - one)); m = e < 20; fits = m[6:-6, [6, -7]].mean() + m[[6, -7], 6:-6].mean()
         if fits >= best: best, b, d, near = fits, one, e, m
     if best == .5: return im.convert("RGB")
-    rim = np.zeros_like(near); rim[:5] = rim[-5:] = True; rim[:, :5] = rim[:, -5:] = True; near |= rim; out = rim
-    while True:
-        o = out.copy(); o[1:] |= out[:-1]; o[:-1] |= out[1:]; o[:, 1:] |= o[:, :-1]; o[:, :-1] |= o[:, 1:]; o &= near
-        if (o == out).all(): break
-        out = o
-    thick = np.asarray(Image.fromarray(~out).convert("L").filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(5))) > 0; out |= ~thick & (d < 45)      # specks left by the compression
-    a = np.where(out, np.clip((d - 3) / 20, 0, 1), 1); a[rim & (d < 40)] = 0; a = a[..., None]
+    rim = np.zeros_like(near); rim[:5] = rim[-5:] = True; rim[:, :5] = rim[:, -5:] = True; near |= rim; out = flood(near, rim)
+    thick = size(size(~out, -3), 5); out |= ~thick & (d < 45)
+    a = np.where(out, np.clip((d - 3) / 20, 0, 1), 1)
+    # light, smoke and shadows painted on the backdrop
+    q = x - b; k = blur(np.clip(q / 2 + 128, 0, 255), 1); k = (k - 128) * 2; s = np.zeros_like(d)
+    g = top(np.abs(k[2:] - k[:-2])) / 2; s[1:-1] = g; g = top(np.abs(k[:, 2:] - k[:, :-2])) / 2; s[:, 1:-1] = np.maximum(s[:, 1:-1], g)
+    tone, hue_ = spread(x), spread(k); grey = hue_ < 10; mid = k.sum(2) / 3; low = mid < 0; dark = grey & low; lum = x.mean(2)
+    dummy = (grey & ~low & (tone < 9) & (mid > 25) & (lum > 85) & (lum < 200) & (s < 5)).mean() > .06      # Valve's grey body under the thing: it looks like light
+    ok = (d < 12) & (s < 4) | rim; gone = size(flood(size(ok, -7) | rim, rim), 7) & ok      # not through a narrow gap: that is an edge with a leak, behind it lies dark metal
+    for r in (8, 6, 5, 4, 4, 4, 4, 4, 4, 4, 4, 4):
+        w = (gone & ~rim)[..., None]; n = blur(w * 255., r) / 255; f = np.where(n > .08, (blur((k / 2 + 128) * w, r) / np.maximum(n, .08) - 128) * 2, 0); e = top(np.abs(k - f))
+        ok = np.where(dark, (e < 13) & (s < 9) & (top(-f) < 95), (e < 9) & (s < np.where(grey, 2, 7)) & (top(f) < np.where(grey, 60, 150)) & (~grey | (not dummy))) & (n[..., 0] > .08)
+        ok |= gone; new = size(flood(size(ok, -5) | gone, gone), 5) & ok; more = new.sum() - gone.sum(); gone = new
+        if more < 40: break
+    gone &= ~rim
+    # specks left inside the smoke
+    thick = size(size(~gone & ~out, -3), 5); wide = size(gone, 3)
+    hue = np.clip((hue_ - 6) / 80, 0, 1); a = np.where(gone | wide & ~thick & (tone < 25), np.where(top(k) > 0, hue, 0), a)      # light with a colour stays, as light
+    a[rim & (d < 40)] = 0
+    solid = (a > .5) & ~gone; core = flood(solid, solid & size(size(solid, -9), 3) | solid & (tone > 40)); a[size(solid & ~core, 3) & ~core] = 0      # grey scraps without a thing next to them
+    a = a[..., None]
     return Image.fromarray(np.dstack([np.clip(np.where(a > .02, (x - b * (1 - a)) / np.maximum(a, .02), 0), 0, 255), a * 255]).astype("uint8"), "RGBA")
 
 

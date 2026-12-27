@@ -13,4 +13,5 @@ serve.event = event
 if os.environ.get("LIVE"): st.start_worker()          # really asks STRATZ (OpenDota is held off)
 else: st._fetch = lambda kind, key, path, old: old
 st.blocked = time.time() + 9e9
-serve.Handler.app = serve.App(st, data.my_id()); serve.Handler.app.sk.home = lambda m: 0; serve.Handler.app.dress = lambda: None; threading.Thread(target=serve.Handler.app.prepare_loop, daemon=True).start(); ThreadingHTTPServer.request_queue_size = 128; ThreadingHTTPServer(("127.0.0.1", int(sys.argv[1])), serve.Handler).serve_forever()
+serve.Handler.app = serve.App(st, data.my_id()); _s = serve.Handler.app.sk; _s.path, _s.out = T + "/skins.json", T + "/dota/pak65_dir.vpk"; _s.st.update({"maps": [], "lowpoly": False})      # never the player's own sets and packages: a test rebuilt the map of a running Dota on 2026-12-27
+serve.Handler.app.sk.home = lambda m: 0; serve.Handler.app.dress = lambda: None; threading.Thread(target=serve.Handler.app.prepare_loop, daemon=True).start(); ThreadingHTTPServer.request_queue_size = 128; ThreadingHTTPServer(("127.0.0.1", int(sys.argv[1])), serve.Handler).serve_forever()

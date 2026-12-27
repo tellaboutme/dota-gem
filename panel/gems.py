@@ -269,6 +269,28 @@ def stuff(b, dye, rgb):
     return rebuild(b, {"DATA": d, "RERL": asks([(number(new[n]), new[n]) if n in new else (h, n) for h, n in needs(b)])}) if new or told else b
 
 
+def stand(throne, model, b, name=None, own=None):
+    """An effect for the page of a hero that shows the model `model` (its file: b) under him, and the effect `name` (its file: own) that the page had there. throne: the effect in which Valve shows the throne of Wraith King's arcana."""
+    d = data(throne); t = Tree(d).tree; here = {"m_nType": "PT_TYPE_CONTROL_POINT", "m_nControlPoint": 20}
+    try: moving = any("ACT_DOTA_LOADOUT" in names(q) for q in moves(b)[0].tree["m_animArray"])
+    except (ValueError, KeyError, TypeError, StopIteration): moving = False      # a plain stone
+    look = t["m_Renderers"][0]; old = look["m_ModelList"][0]["m_model"]; look["m_ModelList"][0]["m_model"] = marked(model, old)
+    if not moving: look.pop("m_bAnimated"); look.pop("m_ActivityName"); look.pop("m_bForceLoopingAnimation")
+    t["m_PreEmissionOperators"] = []; t["m_Initializers"] = [{**q, "m_TransformInput": dict(here)} if q["_class"] == "C_INIT_CreateWithinSphereTransform" else q for q in t["m_Initializers"]]
+    t["m_Operators"] = [{"_class": "C_OP_RemapTransformOrientationToRotations", "m_TransformInput": dict(here)}, {"_class": "C_OP_SetToCP", "m_nControlPointNumber": 20}]      # it stays, where Valve's goes after three seconds
+    seen = twin(next((c for c in Tree(data(own)).tree.get("m_controlPointConfigurations") or () if str(c.get("m_name")) == "loadout"), {})) if own else {}
+    t["m_controlPointConfigurations"] = [{"m_name": n, "m_drivers": [*(seen.get("m_drivers") or [{"m_iControlPoint": 0, "m_iAttachType": "PATTACH_ABSORIGIN_FOLLOW", "m_entityName": "self"}]), {"m_iControlPoint": 20, "m_iAttachType": "PATTACH_ABSORIGIN", "m_entityName": "self"}]} for n in ("preview", "loadout")]
+    if own: t["m_Children"] = [{"m_ChildRef": marked(name, old)}]
+    return rebuild(throne, {"DATA": write(t, d[4:20]), "RERL": asks([(number(n), n) for n in (model, *([name] if own else ()))])})
+
+
+def reskinned(b, n):
+    """The model `b` whose usual look is its look number n."""
+    g = Tree(data(b)).tree.get("m_materialGroups") or []
+    if not 0 < n < len(g): return b
+    return clad(b, {str(a): str(z) for a, z in zip(g[0]["m_materials"], g[n]["m_materials"]) if str(a) != str(z)})
+
+
 def clad(b, names):
     """The model `b` in other materials: {name: new name}."""
     t = Tree(data(b)).tree
@@ -371,22 +393,34 @@ def lit(b, some, w, rgb):
     new[some] = joined(np.rint((ALL[old] * (1 - w) + (.6 * top + .4 * (ALL @ [.3, .59, .11]))[old][:, None] * np.array(rgb) / max(rgb) * w) * [31, 63, 31]).astype(int)); return dyed(b, size, a, new.reshape(-1, 2))
 
 
-def glow(b, rgb, dye, wash):
-    """The compiled material `b` of a worn thing whose light has the colour of a gem. dye(picture, mask, whether light runs over it, colour of its rim or None, whether it asks for the colour of a gem), wash(picture): the name of the painted picture, or the same one. A material keeps its numbers in one of two ways of writing."""
-    d = data(b); hue = [v / max(rgb) for v in rgb]; kv = d[1:4] == b"3VK" or d[0] == 1; files_ = {h: n for h, n in needs(b)}
+def cold(b):
+    """Is the compiled picture `b` of a reflection blue, green or violet?"""
+    if not (e := ends(b, False)): return False
+    c = ALL[e[2].ravel()].mean(0); h, s, _ = colorsys.rgb_to_hsv(*c); return s > .3 and .2 < h < .92
+
+
+def glow(b, rgb, dye, wash, cold=lambda name: False):
+    """The compiled material `b` of a worn thing whose light has the colour of a gem. dye(picture, mask, whether light runs over it, colour of its rim or None, whether it asks for the colour of a gem), wash(picture): the name of the painted picture, or the same one. cold(picture): see cold(). A material keeps its numbers in one of two ways of writing."""
+    d = data(b); hue = [v / max(rgb) for v in rgb]; kv = d[1:4] == b"3VK" or d[0] == 1
+    if (str(Tree(d).tree.get("m_shaderName")) if kv else d[4 + (at := struct.unpack_from("<I", d, 4)[0]):d.index(0, 4 + at)].decode()) != "hero.vfx": return stuff(b, wash, rgb)      # crystal, glass, the whirlwind under Razor: all of it is light
+    files_ = {h: n for h, n in needs(b)}
     if kv:
-        t = full(d); part = lambda k, v: {str(x["m_name"]): (x, x[v]) for x in t.get(k) or ()}; ints, vectors, pictures_ = part("m_intParams", "m_nValue"), part("m_vectorParams", "m_value"), part("m_textureParams", "m_pValue"); moving = [str(x["m_name"]) for x in t.get("m_dynamicParams") or ()]; gem = "$GemColor" in map(str, t.get("m_renderAttributesUsed") or ())
+        t = full(d); part = lambda k, v: {str(x["m_name"]): (x, x[v]) for x in t.get(k) or ()}; ints, vectors, pictures_ = part("m_intParams", "m_nValue"), part("m_vectorParams", "m_value"), part("m_textureParams", "m_pValue"); moving = [str(x["m_name"]) for x in t.get("m_dynamicParams") or ()]; gem = "$GemColor" in map(str, t.get("m_renderAttributesUsed") or ()); floats = {k: v for k, (_, v) in part("m_floatParams", "m_flValue").items()}
     else:
         d = bytearray(d); num = lambda o: struct.unpack_from("<I", d, o)[0]; word = lambda o: d[o + num(o):d.index(0, o + num(o))].decode(); l = lambda i, step: [8 + 8 * i + num(8 + 8 * i) + step * n for n in range(num(12 + 8 * i))]
-        ints = {word(o): (o, struct.unpack_from("<i", d, o + 4)[0]) for o in l(0, 8)}; vectors = {word(o): (o, list(struct.unpack_from("<4f", d, o + 4))) for o in l(2, 20)}; pictures_ = {word(o): (o, files_.get(struct.unpack_from("<Q", d, o + 8)[0], "")) for o in l(3, 16)}; moving = [word(o) for o in l(4, 12)]; gem = "$GemColor" in [word(o) for o in l(11, 4)]
-    new, change = {}, {}; get = lambda n: str(pictures_[n][1]) if n in pictures_ else ""; tone = lambda n: vectors.get(n, (0, [1.0] * 4))[1]
-    runs = ints.get("F_DETAIL", (0, 0))[1] in (1, 2); rim = tone("g_vRimLightColor")[:3]; rim = rim if max(rim) - min(rim) > .3 * max(rim) else None
+        ints = {word(o): (o, struct.unpack_from("<i", d, o + 4)[0]) for o in l(0, 8)}; vectors = {word(o): (o, list(struct.unpack_from("<4f", d, o + 4))) for o in l(2, 20)}; pictures_ = {word(o): (o, files_.get(struct.unpack_from("<Q", d, o + 8)[0], "")) for o in l(3, 16)}; moving = [word(o) for o in l(4, 12)]; gem = "$GemColor" in [word(o) for o in l(11, 4)]; floats = {word(o): struct.unpack_from("<f", d, o + 4)[0] for o in l(1, 8)}
+    new, change = {}, {}; scale = lambda n: floats.get(n, 0); get = lambda n: str(pictures_[n][1]) if n in pictures_ else ""; tone = lambda n: vectors.get(n, (0, [1.0] * 4))[1]
+    runs = ints.get("F_DETAIL", (0, 0))[1] in (1, 2); rim = tone("g_vRimLightColor")[:3]; rim = rim if max(rim) - min(rim) > (.1 if scale("g_flRimLightScale") >= 5 else .3) * max(rim) else None
     if (c := get("g_tColor")) and (m := get("g_tMasks1")) and (n := dye(c, m, runs, rim, gem)) != c: new["g_tColor"] = n
     if runs and (c := get("g_tDetail")):                 # a picture that runs over the thing as light
         if (n := wash(c)) != c: new["g_tDetail"] = n
         change["g_vDetail1ColorTint"] = [1.0] * 3 if n != c else hue
     if rim: change["g_vRimLightColor"] = hue
     if gem and "g_vSpecularColor" in moving: change["g_vSpecularColor"] = hue
+    # a blue, green or violet reflection is light too (Razor's crest, seen 2026-12-27); a warm one is gold, bronze or copper and stays
+    if (c := get("g_tCubeMap")) and scale("g_flCubeMapScalar") >= 1 and cold(c) and (n := wash(c)) != c: new["g_tCubeMap"] = n; change.setdefault("g_vSpecularColor", [1.0] * 3)
+    if new or change:
+        if max(q := tone("g_vBloomColor")[:3]) - min(q) > .15 * max(q): change["g_vBloomColor"] = hue
     change = {n: [v * max(tone(n)[:3]) for v in c] + list(tone(n)[3:]) for n, c in change.items() if n in vectors}
     if not new and not change: return b
     swap = {get(n): v for n, v in new.items()}; still = [n for n in moving if n not in change]
@@ -456,6 +490,9 @@ def dance(b, mods, taunt=None):
     return rebuild(b, {"ANIM": write(k.tree, k.b[4:20], raw)}) if done else b
 
 
+SCREEN = re.compile(r"(?i)postgame|versus_screen|front_?page|setpreview|treasurepreview|debut|last_match_screen|mvp_screen|heroselect|takeover")      # an animation for one screen only: Wraith King's arcana stood on the hero page as after a match, instead of sitting on his throne (seen 2026-12-27)
+
+
 def order(b, like):
     """The model `b` with its animations under the numbers that the same animations have in the model `like`. In a match the server names an animation by its number in the usual hero: under that number an arcana or a persona keeps another one (a hit where a spell should be)."""
     acts = lambda q: [n for n in names(q) if n.startswith("ACT_")]; bare = lambda n: str(n).lstrip("@")
@@ -468,7 +505,7 @@ def order(b, like):
         for q in old:
             a, extra = acts(q), set(names(q)); best, l = None, [] if a else called[str(q[name])]
             for j, words, own in does[a[0]] if a else ():
-                s = len(extra & words) - .5 * len(words - extra), own == bare(q[name])
+                s = len(extra & words) - .5 * len(words - extra) - 9 * any(map(SCREEN.search, words - extra)), own == bare(q[name])
                 if best is None or s > best: best, l = s, [j]
                 elif s == best: l.append(j)
             j = min(l, key=lambda j: used.get(j, 0)) if l else None

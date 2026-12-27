@@ -2,7 +2,7 @@
 // Gem: player statistics in the Dota main menu. All pictures come from the local service (serve.py).
 // It never reads match data and hides itself while a game is running.
 /*DATA*/
-var OP = { pages: ["main", "settings", "overlay", "match", "menubg"], base: "http://127.0.0.1:27140/", open: false, screen: "main", state: -1, img: null, n: 0, tipFor: -1, bars: [], inGame: false, late: 0, home: "main", hov: "", backs: [], lives: [], plates: [], down: [], stale: [], typing: ["OPSearch", "SKFind", "SKHeroFind"] };
+var OP = { pages: ["main", "settings", "overlay", "match", "menubg"], base: "http://127.0.0.1:27140/", open: false, screen: "main", state: -1, img: null, n: 0, tipFor: -1, bars: [], nums: [], inGame: false, late: 0, home: "main", hov: "", backs: [], lives: [], plates: [], down: [], stale: [], typing: ["OPSearch", "SKFind", "SKHeroFind"] };
 function opId(id) { return $.GetContextPanel().FindChildTraverse(id); }
 function opSeen() { return $.GetContextPanel().BReadyForDisplay(); }      // false while the menu is hidden behind a match
 function opInGame() { var s = Game.GetState(); return s > 0 && s < 11 || $.GetContextPanel().BHasClass("IsInGame"); }      // the class comes only when the map is on the screen, the state already with the picks
@@ -34,8 +34,8 @@ function opShow(action, done) {              // send an action, swap the picture
   });
 }
 function opAfter(mine, q) {               // the picture of page q is on the screen: what is on it?
-  gbCfg(); if (OP.screen === "menubg") opBack(); opNumber("page.png?q=" + q, function (v) { if (mine === OP.late && v >= 0) opPage(v); });
-  opLook(); opNumber("style.png", function (v) { opGemLook(v); opSync(false); });      // asked only now: before the answer the service still had the previous theme
+  gbCfg(); if (OP.screen === "menubg") opBack(); opNumber("page.png?q=" + q, function (v) { if (mine !== OP.late) return; if (v >= 0) opPage(v); opSync(false); });      // in this order: opSync has to know whether the page is still loading
+  opLook(); opNumber("style.png", opGemLook);      // asked only now: before the answer the service still had the previous theme
   [0, 1].forEach(function (k) { opNumber("form.png?q=" + q + "&k=" + k, function got(v) { if (mine !== OP.late) return; if (v >= 0) opForm(k, v); else opNumber("form.png?q=" + q + "&k=" + k, got); }); });
 }
 function opHome() { if (opInGame() && !OP.liveSeen) return "open:live"; return "open:" + (OP.once ? OP.screen : "start"); }
@@ -75,7 +75,7 @@ function opSwap(im, now) {              // the new picture fades in over the old
 function opPage(v) {                   // which page the service has drawn (a number typed into the search may be a player or a match)
   OP.away = v >= 10000; v %= 10000; var s = OP.pages[v % 5]; v = Math.floor(v / 5);
   OP.back = v % 2 === 1; v = Math.floor(v / 2); OP.wait = v % 2 === 1; v = Math.floor(v / 2);
-  OP.days = [7, 30, 180][v % 3]; OP.sel = OP_DATA.rows[Math.floor(v / 3)] || "";
+  OP.days = [7, 30, 180][v % 3]; v = Math.floor(v / 3); OP.sel = OP_DATA.rows[v % 16] || ""; OP.nums.forEach(function (b) { b.visible = v < 16; });      // no numbers on the page: nothing to press or to light up there
   OP.backs.forEach(function (b) { b.visible = OP.back; }); OP.lives.forEach(function (b) { b.visible = OP.away; }); opId("OPBusy").SetHasClass("On", OP.wait); if (OP.wait) opSoon(90);
   if (s !== OP.screen) opScreen(s); if (OP.finding && !OP.wait) { OP.finding = false; if (s === "match") opId("OPSearch").text = ""; }
 }
@@ -147,7 +147,7 @@ function opSync(redraw) {              // size, snow, and "new data has arrived"
     opNumber("zoom.png", function (z) { if (!OP.open || OP.sizing || z < 0) return; OP.band = ny > 0; opSize(z / 100); opNewYear(ny, z / 100); });
     var fresh = OP.state >= 0 && ver !== OP.state;
     OP.state = ver;
-    if (redraw && (fresh || OP.lost)) opShow("");      // new data, or the service is back after an error
+    if ((redraw || OP.wait) && (fresh || OP.lost)) opShow("");      // new data, or the service is back after an error. A page that is loading is never "already drawn": its data may have come between the picture and this answer
     OP.lost = false;
   });
 }
@@ -276,7 +276,7 @@ function opBuildHits(name, list) {
     var b = $.CreatePanel("Button", root, ""); b.AddClass("OPHit"); if (h[0].indexOf("tip:")) { var f = $.CreatePanel("Panel", b, ""); f.AddClass("OPPlate"); f.hittest = false; OP.plates.push([f, h[5], h[6], h[4]]); }
     b.style.position = 100 * h[1] / OP_DATA.w + "% " + 100 * h[2] / OP_DATA.h + "% 0px";
     b.style.width = 100 * h[3] / OP_DATA.w + "%"; b.style.height = 100 * h[4] / OP_DATA.h + "%";
-    b.SetPanelEvent("onactivate", function () { opAct(h[0]); }); if (h[0] === "back") { b.visible = false; OP.backs.push(b); } if (h[0] === "live") { b.visible = false; OP.lives.push(b); }
+    b.SetPanelEvent("onactivate", function () { opAct(h[0]); }); if (h[0] === "back") { b.visible = false; OP.backs.push(b); } if (h[0] === "live") { b.visible = false; OP.lives.push(b); } if (/^(days|tip):/.test(h[0])) OP.nums.push(b);
     b.SetPanelEvent("onmouseover", function () { opPre(h[0]); }); b.SetPanelEvent("onmouseout", function () { opPre(""); });
     if (h[0].indexOf("tip:") === 0) {
       var i = +h[0].slice(4), l = $.CreatePanel("Panel", b, ""); l.AddClass("OPLit"); l.hittest = false; OP.bars[i] = l; OP.plates.push([l, h[5], 0, 16]);
