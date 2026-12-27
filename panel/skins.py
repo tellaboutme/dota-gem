@@ -713,8 +713,11 @@ def glow_of(x, k, how=""): return x.get("fxe", {}).get(f"{k}{how}", x.get("fxs",
 def glows_of(x, k): return [*glow_of(x, k), *(e for w, l in x.get("fxe", {}).items() if str(k) in ("", w.rstrip("anpz")) for e in l)]      # wherever and whenever they are seen
 def regal(d, look): return "a" if any(d["items"].get(str(i), {}).get("rar") == 7 for i, _ in look.values()) else ""      # an arcana is on: some things have other effects then
 def shared(usual, glow):
-    """How the effects of a thing are shown by a model that starts the `usual` ones: ({usual: what takes its place}, [those that have to be added]). A usual one that the thing has too stays."""
-    free = [e for e in glow if e not in usual]; return {e: free.pop(0) if free else BLANK for e in dict.fromkeys(usual) if e not in glow}, free
+    """How the effects of a thing are shown by a model that starts the `usual` ones: ({usual: what takes its place}, [those that have to be added]). A usual one that the thing has too stays. None is written into the file of a usual one: a running Dota may go on with what it has read under that name."""
+    return {e: BLANK for e in dict.fromkeys(usual) if e not in glow}, [e for e in glow if e not in usual]
+def paged(c, h, o):
+    """Dota's own page of the hero shows more than a match does, see home()."""
+    look = worn(c, h, o)[0]; how = regal(c["heroes"][h], look); return h in COPIES or any(x and glow_of(x, k, how + "p") != glow_of(x, k, how) for s, (i, k) in look.items() if not s.startswith("ability") for x in [thing(c, c["heroes"][h], i)])
 def brought(x, k):      # and all others that come with it; k "": in any style
     k = str(k); of = lambda e: not k or not e or e == k; return list(dict.fromkeys([*(e if isinstance(e, str) else e[0] for e in glows_of(x, k)), *(b for _, b, e in x.get("swap", ()) if b.endswith(".vpcf") and of(e)), *(e for e, s in x.get("in", ()) if of(s))]))
 
@@ -763,8 +766,8 @@ def worn(c, h, o):
     return {**{s: v for s, v in out.items() if s.endswith(PART)}, **{s: v for s, v in out.items() if not s.endswith(PART)}, **{s: [0, 0] for s in free}}, at
 
 
-def plan(c, st):
-    """{file in the game to replace: file to put there} for the active looks. Names come only from the catalogue, never from a request."""
+def plan(c, st, page=""):
+    """{file in the game to replace: file to put there} for the active looks. page: "p" for home(). Names come only from the catalogue, never from a request."""
     out, notes = {}, []
     def put(target, source):
         if target != source: out.setdefault(target + "_c", source + "_c" if source != BLANK else BLANK)
@@ -784,7 +787,7 @@ def plan(c, st):
             if slot in AURA: std = {"m": [], "fx": c.get("glow", {}).get(h, [])}
             for m in std["m"][1:2] if model and x.get("night") else (): put(m, dressed(x, k, fit, True))      # the second model of a usual thing
             for m in std["m"] + (list(own["m"].values()) if own else []) if model or slot not in OWN else (): put(m, f"{m}@hide" if not model else f"{model}#{arcana}" if slot == "weapon" and arcana in SEAT and model.partition("@")[0] not in fit.values() else model)
-            glow = glow_of(x, k, regal(d, look))                  # a slot without a model in the game: Skins.graft()
+            glow = glow_of(x, k, regal(d, look) + page * (not slot.startswith("ability")))      # a slot without a model in the game: Skins.graft()
             for w in [std["fx"]] + ([own["fx"]] if own else []):
                 for fx, new in shared(w, glow)[0].items(): put(fx, new)
             for a, b, e in x["swap"]:
@@ -923,7 +926,7 @@ BALL = ("models/heroes/wisp/wisp.vmdl",)                             # Io: his t
 
 class Skins:
     """What the player has chosen. Every change is written at once; the package is made only by apply()."""
-    said = set(); _note = None; loops = {}      # what the log has already; see unloop()
+    said = set(); _note = None; page = ""; loops = {}      # what the log has already; see unloop()
     @property
     def note(self): return self._note
     @note.setter
@@ -1218,7 +1221,7 @@ class Skins:
         return [one(h) for h in dict.fromkeys([*st["heroes"], *sorted(with_gems)]) if h not in GEMMED and (h in with_gems or (o := st["heroes"].get(h)) and o["looks"][o["active"]])] + [{"on": True, "applied": {}, "world": st["world"], "mine": st["mine"], "heroes": {}, "gems": {k: g for k, g in st["gems"].items() if k in GEMMED}}]
 
     def kept_at(self, c, st):
-        key = hashlib.sha1(json.dumps([c.get("sig") or zlib.crc32(json.dumps(c).encode()), CODE, GAME, st], sort_keys=True).encode()).hexdigest()[:20]; return f"{self.shop}/{next(iter(st['heroes'] or [h for h in st['gems'] if h not in GEMMED]), 'world')}-{key}.vpk"
+        key = hashlib.sha1(json.dumps([c.get("sig") or zlib.crc32(json.dumps(c).encode()), CODE, GAME, st, *filter(None, [self.page])], sort_keys=True).encode()).hexdigest()[:20]; return f"{self.shop}/{next(iter(st['heroes'] or [h for h in st['gems'] if h not in GEMMED]), 'world')}-{key}.vpk"
 
     def made_part(self, c, st):
         """(package with the finished files of one of parts(), {hero: what his body carries}). Made once and kept, so "Apply" makes only what has changed."""
@@ -1226,7 +1229,7 @@ class Skins:
         with self.making:
             if not os.path.exists(out):
                 began = time.time(); gc.disable()      # its walks over a million values take a tenth of the time; nothing here points in circles
-                one = copy.copy(self); one.st, one.cat, one.fixed, one.shelf, one.gates, one.alone = st, c, True, None, {}, h != "world"; files, swaps, want = {}, plan(c, st)[0], one.wanted(); all_ = [v for v in VOICE if f"world/{v}" in want]
+                one = copy.copy(self); one.st, one.cat, one.fixed, one.shelf, one.gates, one.alone = st, c, True, None, {}, h != "world"; files, swaps, want = {}, plan(c, st, self.page)[0], one.wanted(); all_ = [v for v in VOICE if f"world/{v}" in want]
                 try:
                     base = tuple({f"{d}/" for v in all_ for d in (VOICE[v], c["files"][str(want[f"world/{v}"][0])]["voice"])}); list_ = Pak(GAME + "/dota/pak01_dir.vpk", lazy=True).index if all_ else None; names = [p for e in list_.places for p in list_.under(base, e)] if all_ else ()
                     for v in all_: swaps.update(voices(names, VOICE[v], c["files"][str(want[f"world/{v}"][0])]["voice"]))
@@ -1342,6 +1345,7 @@ class Skins:
     def finish(self, c, swaps, files, whole, only=None):
         """What Dota does not do by itself, because it does not know that another thing is shown: the rest of its effects, its animations and sounds, and the gems. Copies of the game's files are changed.
         only: the files that the menu shows, for live(); abilities and sounds, which it does not show, are left out."""
+        menu = only is not None or self.page      # nobody dies there, and there are no copies of Monkey King: a thing carries its effects itself
         F, dances, songs, jokes = c["files"], collections.defaultdict(list), {}, {}; mistakes = MISTAKES; effects = brought if only is None else lambda f, k: [e for e in brought(f, k) if e + "_c" in only]
         def now(t): f = files.get(t); return f if isinstance(f, bytes) else f[0].read(f[1]) if f else whole.read(t)
         def edit(targets, what):
@@ -1428,9 +1432,9 @@ class Skins:
             l = []
             for e in effects:
                 e, colour = e if isinstance(e, tuple) else (e, "")
-                try: b = whole.read(e + "_c"); gems.config(b); l.append((copy(e, colour, True) if colour != "" else e, b)); when[l[-1][0]] = when.get(e, "")
+                try: b = now(e + "_c"); gems.config(b); l.append((copy(e, colour, True) if colour != "" else e, b)); when[l[-1][0]] = when.get(e, "")
                 except mistakes as x: self.note = f"{e}: {x}"
-            if place and only is None: hung[place][0].update(dict.fromkeys(targets)); hung[place][1].extend(l)
+            if place and not menu: hung[place][0].update(dict.fromkeys(targets)); hung[place][1].extend(l)
             elif l: edit(targets, lambda b: gems.carry(b, [(n, gems.config(e)) for n, e in l]))
         def bodies_of(h):                 # what the hero himself is read from: the usual model and the one put there, the arcana that the player has equipped
             m, own = c["heroes"][h]["model"], [F.get(str(self.of(h).get("own", {}).get(s)), {}) for s in AURA]; return {m + "_c", *(raw(s) for t, s in swaps.items() if t == m + "_c"), *(b + "_c" for x in own for a, b, _ in x.get("swap", ()) if a == m and b + "_c" in whole), *dark_of(whole, m)}
@@ -1445,18 +1449,18 @@ class Skins:
                     time_of = {f"particles/gem/on/{gems.number(f'{h} {slot} {n}'):016x}.vpcf": when.get(n) for n, _ in l}; gates = {f"particles/gem/on/{gems.number(f'{h} {slot} {n}'):016x}.vpcf": (gems.gate(switch, e, n, tag, have), gems.config(e)) for n, e in l}
                 except mistakes as x: self.note = f"{h} {slot}: {x}"; edit(targets, lambda b: gems.carry(b, [(n, gems.config(e)) for n, e in l])); continue      # as before: seen until the hero dies
                 files.update(marked); files.update({n + "_c": b for n, (b, _) in gates.items()}); on = [(n, k) for n, (_, k) in gates.items()]; dark = dark_of(whole, c["heroes"][h]["model"]); day, night = ([x for x in on if time_of[x[0]] != no] for no in "nd"); self.gates[h] += day; edit(sorted(bodies_of(h) - {*dark}), lambda b: gems.carry(b, day)); edit(dark, lambda b: gems.carry(b, night))
-        for (h, slot), (t, fx) in self.graft(c, files, whole).items() if only is None else (): h in COPIES or bring([t], fx, None if t in (m := c["heroes"][h]["model"] + "_c", *dark_of(whole, m[:-2])) else (h, slot))
+        for (h, slot), (t, fx) in self.graft(c, files, whole).items() if only is None else (): h in COPIES and not menu or bring([t], fx, None if t in (m := c["heroes"][h]["model"] + "_c", *dark_of(whole, m[:-2])) else (h, slot))
         for h, o in self.st["heroes"].items():
             d = c["heroes"].get(h)
             for slot, (i, k) in worn(c, h, o)[0].items():
                 part = slot.endswith(PART); x, base = thing(c, d, i), d["slots"].get(slot) or part and {"id": 0}; own = F.get(str(o.get("own", {}).get(slot)))
                 if not x or not base: continue
-                body = slot in OWN or part and not x["m"]; how = regal(d, worn(c, h, o)[0]); glow = glow_of(x, k, how + "p" * (only is not None and not slot.startswith("ability"))); usual = c.get("glow", {}).get(h, []) if slot in AURA else [] if part else (F.get(str(base["id"])) or {}).get("fx", [])
+                body = slot in OWN or part and not x["m"]; how = regal(d, worn(c, h, o)[0]); glow = glow_of(x, k, how + "p" * bool(menu and not slot.startswith("ability"))); usual = c.get("glow", {}).get(h, []) if slot in AURA else [] if part else (F.get(str(base["id"])) or {}).get("fx", [])
                 for ms, fx in ([[d["model"]], usual],) if body else ((F.get(str(base["id"]), {}).get("m", ()), usual), (own["m"].values() if own else (), own["fx"] if own else [])):
                     ts = [m + "_c" for m in ms if body and only is None or m + "_c" in files]
                     if x.get("in") and not body: edit(ts, lambda b: gems.bare(b, glow))      # what it brings inside is shown with the rest of its effects, not twice
-                    if ts and only is None and (dark := glow_of(x, k, "n")) != glow: when.update({e: "n" for e in dark if e not in glow}); when.update({e: "d" for e in glow if e not in dark}); glow = [*glow, *(e for e in dark if e not in glow)]
-                    if ts and (rest := shared(fx, glow)[1]) and (h not in COPIES or only is not None): bring(ts, rest, None if body else (h, slot))
+                    if ts and not menu and (dark := glow_of(x, k, "n")) != glow: when.update({e: "n" for e in dark if e not in glow}); when.update({e: "d" for e in glow if e not in dark}); glow = [*glow, *(e for e in dark if e not in glow)]
+                    if ts and (rest := shared(fx, glow)[1]) and (h not in COPIES or menu): bring(ts, rest, None if body else (h, slot))
                 if x.get("taunt"): jokes[h] = x["taunt"]
                 dances[h] += x.get("act", ()); songs.update({a: b for a, b, e in x.get("snd", ()) if e in ("", str(k))})
         def ink(done, colour, but=()):
@@ -1480,7 +1484,7 @@ class Skins:
             base = c["heroes"][h]["slots"].get(slot, {}).get("id") if not slot.endswith(PART) else 0; mine = F.get(str(self.of(h).get("own", {}).get(slot)), {}).get("m") or {}; body = bodies(f, style, whole); fit = fits(F, look); body += [("", fit[m]) for _, m in body if fit.get(m, m) != m and fit[m] + "_c" in whole]
             under = {m + "_c" for m in (*F.get(str(base), {}).get("m", ()), *(mine.values() if isinstance(mine, dict) else mine))} if slot not in OWN else set()
             all_ = {m + "_c" for p in body for m in p if m and (m == p[1] or m + "_c" in files)} | {m for m in under if m in files or str(base) == i}      # every file that shows this thing. Its own model too: the menu shows that one
-            if g.get("rare") and (h not in COPIES or only is not None):         # as Valve does it: the effect grows on the model itself
+            if g.get("rare") and (h not in COPIES or menu):         # as Valve does it: the effect grows on the model itself
                 one = [(g["rare"], g.get("colour"))]; edit(sorted(all_), gems.boxes); bring(sorted(all_ - under), one)
                 if all_ & under: bring(sorted(all_ & under), one, (h, slot))
             if g.get("colour"):
@@ -1500,7 +1504,7 @@ class Skins:
         parts = fact(c, "parts", lambda: {m + "_c" for f in F.values() if isinstance(f.get("m"), list) for m in f["m"]})      # worn things move with the hero
         for t, s in swaps.items():               # another body or creature: its animations under the numbers of the usual one
             if t.endswith(".vmdl_c") and t not in parts and t in whole and raw(s) != t:      # the usual body in another paint has them already
-                try: usual = whole.read(t); edit([t], lambda b: gems.order(b, usual))
+                try: usual = whole.read(t); edit([t], lambda b: gems.order(gems.aim(b, "dire_" in t) if "tower" in t.rpartition("/")[2] else b, usual))
                 except (StopIteration, KeyError): pass      # it has no animations
         for h, l in dances.items():
             if (l or h in jokes) and (only is None or c["heroes"][h]["model"] + "_c" in files): edit(sorted(bodies_of(h)), lambda b: gems.dance(b, dict.fromkeys(l), jokes.get(h)))
@@ -1557,16 +1561,25 @@ class Skins:
         with self.homing:      # not self.trial: hundreds of MB, and a preview does not wait for them
             for _ in range(5):                           # "Apply" was pressed meanwhile: once more with the new look
                 with self.lock: was = now()
-                if m and self.homes == (m, was): return m
-                own = Pak(self.out) if was[1] else None; files = {p: (own, p) for p in own.index} if own else {}; far = self.over(); far -= set(files)
+                if self.homes[1] == was and (m == self.homes[0] != 0 or not m and time.time() - self.homed < 30): return self.homes[0]      # the second: the menu gave up waiting for this very package and asks again
+                own = Pak(self.out) if was[1] else None; files = {p: (own, p) for p in own.index} if own else {}; files.update(self.paged(files)); far = self.over(); far -= set(files)
                 if not far: return 0
                 pak = Pak(GAME + "/dota/pak01_dir.vpk", far); files = {p: b for p, b in {**{p: (pak, p) for p in pak.index}, **files}.items() if p.startswith(("models/", "materials/", "particles/"))}
                 os.makedirs(at, exist_ok=True); n = self.next_scene(); self.homes = n, None; self.staged(files, n)
                 with self.lock:
                     if now() == was: break
             else: raise OSError("applied meanwhile")      # the menu asks again
-            self.homes = n, was
+            self.homes, self.homed = (n, was), time.time()
         self.sweep(at, m); return n
+
+    def paged(self, files):
+        """What Dota's own page of a hero shows otherwise than a match does, for home(): the effects that are only for that page, and those of Monkey King."""
+        c, one, out = self.c(), copy.copy(self), {}; one.page = "p"; was, now = self.st["applied"] or {}, self.wanted(); mine = lambda d, h: {n: v for n, v in d.items() if n.startswith(h + "/") or n == h}
+        for st in self.parts() if files else ():
+            h = next(iter(st["heroes"]), None)
+            if not h or h not in c["heroes"] or not paged(c, h, st["heroes"][h]) or mine(was, h) != mine(now, h): continue      # chosen, but not applied yet: the page shows what a match does
+            pak, _ = one.made_part(c, st); out.update({p: (pak, p) for p in pak.index if p in files or p.startswith(("models/gem/", "particles/", "materials/"))})
+        return out
 
     def over(self, more=None):
         """The files that a package of this program has changed since Dota started. more: those of a new one; the menu may still show the older ones."""

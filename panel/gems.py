@@ -493,6 +493,28 @@ def dance(b, mods, taunt=None):
 SCREEN = re.compile(r"(?i)postgame|versus_screen|front_?page|setpreview|treasurepreview|debut|last_match_screen|mvp_screen|heroselect|takeover")      # an animation for one screen only: Wraith King's arcana stood on the hero page as after a match, instead of sitting on his throne (seen 2026-12-27)
 
 
+AIMED = {"ACT_DOTA_CUSTOM_TOWER_IDLE": "ACT_DOTA_IDLE", "ACT_DOTA_CUSTOM_TOWER_ATTACK": "ACT_DOTA_ATTACK", "ACT_DOTA_CUSTOM_TOWER_DIE": "ACT_DOTA_CUSTOM_TOWER_DIE"}
+
+
+def aim(b, back):
+    """The tower `b` of a skin that stands and strikes under the names of a usual one. Its own animations are mixed out of five sides by the setting "aim", which a usual tower does not have, so one side stays: straight ahead, or `back`, the one behind it: the map turns the towers of both teams towards the base of Dire.
+    No other animation keeps a name: Dota takes the mixed ones first when it finds them, and the tower turns its back to the lane (seen 2026-12-27). The birds of Crownfall have no attack of their own, only a rest of the usual tower's, which turns them round: they stand."""
+    parts = {k: b[s:s + z] for _, k, s, z in refit.blocks(b)}
+    if "ASEQ" not in parts: return b
+    t = Tree(parts["ASEQ"]).tree; seqs = t["m_localS1SeqDescArray"]; table = [str(n) for n in t["m_localSequenceNameArray"]]; new = {}
+    for q in seqs:
+        f = q.get("m_fetch") or {}; side = [abs(k) for k in f.get("m_poseKeyArray0") or []]
+        for n in names(q):
+            if n in AIMED and len(side) > 1 and AIMED[n] not in new.values(): new[table[f["m_localReferenceArray"][side.index(max(side) if back else min(side))]].lstrip("@")] = AIMED[n]
+    if not new: return b
+    def call(l, name):
+        for q in l:
+            a = new.get(str(q[name]).lstrip("@"))
+            q["m_activityArray"] = [{"m_name": a, "m_nActivity": 0, "m_nFlags": 0, "m_nWeight": 1}] if a else []
+    call(seqs, "m_sName"); k, raw = moves(b); call(k.tree["m_animArray"], "m_name")
+    return rebuild(b, {"ASEQ": write(t, parts["ASEQ"][4:20]), "ANIM": write(k.tree, k.b[4:20], raw)})
+
+
 def order(b, like):
     """The model `b` with its animations under the numbers that the same animations have in the model `like`. In a match the server names an animation by its number in the usual hero: under that number an arcana or a persona keeps another one (a hit where a spell should be)."""
     acts = lambda q: [n for n in names(q) if n.startswith("ACT_")]; bare = lambda n: str(n).lstrip("@")
@@ -521,6 +543,7 @@ def order(b, like):
             if j is None: j = calm if acts(old[i]) else next(rest, calm)           # the usual hero can do something that this one cannot
             q = dict(new[j])
             if acts(old[i]): q["m_activityArray"] = [dict(x) for x in old[i]["m_activityArray"]]      # and called as there: the ult of SF's arcana asks for the word "arcana", which a usual hero never says, and he stood still (seen 2026-12-25)
+            if p[i] is None and "m_nLocalWeightlist" in q and "ACT_DOTA_CONSTANT_LAYER" in names(q): q["m_nLocalWeightlist"] = quiet()      # Dota lays it over everything else: a whole pose there hides the attack of a tower
             if j in seen or spare: q[name] = f"{q[name]}_gem{i}"
             else: seen[j] = i
             out.append(q)
@@ -529,6 +552,10 @@ def order(b, like):
     blocks = lambda b: {k: b[s:s + z] for _, k, s, z in refit.blocks(b)}; mine, usual = blocks(b), blocks(like)
     if "ASEQ" not in mine or "ASEQ" not in usual: return b      # a thing that stands still
     s, u = Tree(mine["ASEQ"]).tree, Tree(usual["ASEQ"]).tree
+    def quiet():
+        """The number of a mask under which an animation moves no bone."""
+        bones, known = [str(n) for n in Tree(mine["DATA"]).tree["m_modelSkeleton"]["m_boneName"]], s["m_localBoneNameArray"]; known += [n for n in bones if n not in {*map(str, known)}]
+        l = [i for i, n in enumerate(known) if str(n) in bones]; s["m_localBoneMaskArray"].append({"m_sName": "gem_quiet", "m_nLocalBoneArray": l, "m_flBoneWeightArray": [0.0] * len(l), "m_flDefaultMorphCtrlWeight": 0.0, "m_morphCtrlWeightArray": []}); return len(s["m_localBoneMaskArray"]) - 1
     s["m_localS1SeqDescArray"], _ = lay(u["m_localS1SeqDescArray"], s["m_localS1SeqDescArray"], "m_sName")
     # the table of names: the same places as in the usual hero, the numbers inside the animations follow it
     table = list(s["m_localSequenceNameArray"]); index = {str(n): i for i, n in enumerate(table)}; first = {str(q["m_sName"]): i for i, q in enumerate(u["m_localS1SeqDescArray"])}; new, at = [], {}
@@ -742,8 +769,9 @@ def spots(b):
 
 
 def drivers(b):
-    """The points of the effect `b`, as config() chooses them."""
-    n = config(b); return next((c for c in Tree(data(b)).tree.get("m_controlPointConfigurations") or () if str(c.get("m_name")) == n), {"m_name": n, "m_drivers": [{"m_iControlPoint": 0, "m_iAttachType": "PATTACH_ABSORIGIN_FOLLOW", "m_entityName": "self"}]})
+    """The points of the effect `b`, as config() chooses them. None at all, or an empty list (the bow of Windranger's 35875): it sits on what carries it."""
+    n = config(b); c = next((c for c in Tree(data(b)).tree.get("m_controlPointConfigurations") or () if str(c.get("m_name")) == n), {"m_name": n})
+    return c if c.get("m_drivers") else {**c, "m_drivers": [{"m_iControlPoint": 0, "m_iAttachType": "PATTACH_ABSORIGIN_FOLLOW", "m_entityName": "self"}]}
 
 
 def mark(b, tag, names):
