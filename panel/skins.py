@@ -1952,9 +1952,8 @@ def pieces(k):
 
 
 if __name__ == "__main__":
-    if "pieces" in sys.argv: pieces(Skins()); sys.exit()      # install.sh
     c = catalog() if "update" in sys.argv else refresh(); print({"heroes": len(c["heroes"]), "items": sum(len(h["items"]) for h in c["heroes"].values()), "sets": sum(len(h["sets"]) for h in c["heroes"].values()), **{w: len(v) for w, v in c["world"].items()}, "dropped": c["dropped"], "pictures": PICTURES.all(c)})
-    if "update" in sys.argv:             # after a Dota update (minify-repatch.sh): the same looks from the new files
+    if {"update", "again"} & {*sys.argv}:      # after a Dota update (minify-repatch.sh) or with new code (install.sh): the same looks, made anew
         k = Skins(cat=c)
         if k.st["applied"]: pieces(k)
         if k.st["applied"]: want = k.st["applied"]; k.wanted = lambda: want; print("files", k.apply())

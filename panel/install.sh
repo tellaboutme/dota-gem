@@ -8,7 +8,7 @@ P="$(dirname "$(dirname "$(readlink -f "$0")")")"; APP="$HOME/.local/share/minif
 python3 "$P/panel/gen_mod.py"; python3 "$P/shop/gen_tables.py"
 python3 "$P/draft/gen_draft.py" >/dev/null
 find "$P/panel/mod" "$P/shop/mod" "$P/draft/mod" -name "*.js" -print0 | xargs -0 node "$P/panel/test/undeclared.js"      # one such name stops a whole mod in the game
-(cd "$P/panel"; python3 skins.py pieces) || echo "skins: the looks will be made by Apply"
+(cd "$P/panel"; python3 skins.py again) || echo "skins: the looks will be made by Apply"
 rm -rf "$APP/mods/D2 Overplus"                          # the name before 2026-12-24
 for m in "panel/mod/Gem" "shop/mod/D2PT Shop"; do n="$(basename "$m")"; rm -rf "$APP/mods/$n"; cp -r "$P/$m" "$APP/mods/$n"; done
 python3 - "$APP/config/mods.json" <<'PY'
