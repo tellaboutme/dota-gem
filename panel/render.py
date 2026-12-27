@@ -888,13 +888,13 @@ def live(c, v, s):
             if s["medals"]: c.medal(p["rank"], X0 + 238 if p["hero"] else X0 + 11, y + 9 if p["hero"] else y + 8, 28 if p["hero"] else 30)      # no hero yet: the medal stands in his place
             c.text(X0 + 88, my, p["name"], 15, 600 if p["me"] else 500, "tx" if p["pid"] else "mu", maxw=144 if s["medals"] and p["hero"] else 176)
             if p["state"] == "loading" and p["pid"]:                          # the shape of what is coming
-                for bx, w, h in ((wx - 20, 40, 12), (gx - 13, 26, 12), *((ix + j * 51, 45, 26) for j in range(5))): c.box(bx, my - h / 2, w, h, 5, "s2")
+                for bx, w, h in ((wx - 20, 40, 12), (gx - 13, 26, 12), (hx - 26, 52, 12), *((ix + j * 51, 45, 26) for j in range(5))): c.box(bx, my - h / 2, w, h, 5, "s2")
             if p["state"]:
-                if p["pid"] and p["state"] != "loading": c.text(wx, my, "—", 15, 600, "mu", "mm"); c.text(ix, my, tr(s, "профиль закрыт") + (f" · {tr(s, 'виделись')}: {games(p['met'], s)}" if p["met"] else ""), 13, 400, "mu", maxw=X1 - ix - 4)
+                if p["pid"] and p["state"] != "loading": [c.text(at, my, "—", 15, 600, "mu", "mm") for at in (wx, gx, hx)]; c.text(ix, my, tr(s, "профиль закрыт") + (f" · {tr(s, 'виделись')}: {games(p['met'], s)}" if p["met"] else ""), 13, 400, "mu", maxw=X1 - ix - 4)
                 continue
             c.text(wx, my, "—" if p["wr"] is None else f"{p['wr']}%", 15, 600, c.wr(p["wr"]) if p["wr"] is not None else "mu", "mm"); c.text(gx, my, p["games"], 14, 400, "tx", "mm")
             n, wr = p["on"]
-            if p["hero"]: c.text(hx, my, f"{wr}% · {n}" if n else "0", 14, 600 if n else 400, c.wr(wr) if n else "mu", "mm")
+            if p["hero"]: c.text(hx, my, f"{wr}% · {n}" if n else "—", 14, 600, c.wr(wr) if n else "mu", "mm")
             else:
                 for j, up in enumerate(p["form"][::-1]): c.box(hx - 44 + j * 9, my - 4, 7, 8, 2, "winb" if up else "lossb")
             for j, h in enumerate(p["top"]): c.hero(h, ix + j * 51, y + 10, 45, 26, 5)
