@@ -89,6 +89,9 @@ for i, g in enumerate(themes.overlay_groups()):
 assert got == {k: a.s[k] for k in themes.MOD_KEYS}
 a.move(900, 20, "g"); assert (a.bar("gx"), a.bar("gy"), a.bar("mx")) == (900, 20, 9999) and a.bar("rev") != rev; a.act("home"); assert a.bar("gx") == 9999 and a.bar("rev") == rev
 a.s.update(key=0, ovkey=5); a.act("set:ovfps"); assert a.s["ovfps"] == 0; a.act("preset:1"); assert a.s["ovfill"] == 3 and a.s["ovkey"] == 5
+for f in range(len(themes.OPTIONS["font"][1])):      # no name of a setting is cut or runs under its buttons, in either language
+    for l in (0, 1):
+        for k in (k for *_, ks in render.cards() for k in ks): n = render.tr({"lang": l}, themes.OPTIONS[k][0] if k != "key" else "Клавиша"); assert render.text_mask(n, 15, 500, f)[1] <= render.label_room(k), (n, f, render.text_mask(n, 15, 500, f)[1], render.label_room(k))
 a.act("set:key:0"); a.act("set:ovkey:3"); a.act("set:key:2"); assert a.s["ovkey"] == 0
 assert len({b[0] for b in themes.BINDS}) == len({b[1] for b in themes.BINDS}) == len({b[2] for b in themes.BINDS}) == len(themes.BINDS); a.act("bind:key"); assert a.bind == "key"; a.act("bind:key"); assert not a.bind; a.act("bind:ovkey"); a.act(f"set:ovkey:{len(themes.BINDS)}"); assert a.s["ovkey"] == len(themes.BINDS) and not a.bind; a.act("set:ovkey:0")
 a.act("overlay"); a.act("gear"); assert a.settings is True; a.act("gear"); assert a.settings is False

@@ -342,6 +342,12 @@ def option_rows():
     return out
 
 
+def label_room(k):
+    """How wide the name of a setting may be before it runs under its buttons."""
+    x = next(c[1] for c in cards() if k in c[4]) + 14
+    return (binds()["key"][0] if k == "key" else x + CW - 90 if themes.switch(k) else next(r[2][0][0] for r in option_rows() if r[0] == k)) - x - 4
+
+
 def binds():
     """The caps of the two keys, and the cross that takes the bar's key away."""
     _, x, y, h, keys = cards()[-1]; r = (h - 12) // len(keys); y0 = overlay_rows()[-1][1] + 36
@@ -709,7 +715,7 @@ def settings(c, s, u, wait=""):
         for n, k in enumerate(keys):
             m = y + 6 + n * r + r / 2; note = themes.NOTES.get(k)
             if n: c.line(((x + 14, m - r / 2), (x + CW - 14, m - r / 2)), "s2", 1)
-            c.text(x + 14, m - (9 if note else 0), tr(s, themes.OPTIONS[k][0] if k != "key" else "Клавиша"), 15, 500, maxw=CW - 90)
+            c.text(x + 14, m - (9 if note else 0), tr(s, themes.OPTIONS[k][0] if k != "key" else "Клавиша"), 15, 500, maxw=label_room(k))
             if k == "key": cap(c, s, k, wait == k)
             if note: c.text(x + 14, m + 11, tr(s, note), 12, 400, "mu", maxw=CW - 84)
             if themes.switch(k):
