@@ -71,7 +71,7 @@ class App:
         self.pages, self.doing, self.hint, self.q, self.drawn, self.order = collections.OrderedDict(), {}, None, 0, 0, threading.Condition()
         self.bg = backdrop.Backdrop(HOME, self.stir, event)
         self.mates, self.turns = None, 0                                   # mates: my party, None = Dota has not said; turns: how often the match that is on or the party has changed
-        self.given, self.done, self.told, store.wake = None, None, False, HINT.set          # given: the picture the mod has now; told: the game itself has named the match that ended
+        self.end = {}; self.given, self.done, self.told, store.wake = None, None, False, HINT.set          # given: the picture the mod has now; told: the game itself has named the match that ended
 
     def go(self, sel="me", want=None, game=None, keep=False):
         """Another page. keep: the present one can be returned to."""
@@ -217,8 +217,27 @@ class App:
             if self.game == "live": self.go()
         if mid is None and self.told: self.told = False; return 0
         self.told = mid is not None
+        if mid: self.over(mid=mid, live=live)
         if mid != 0: threading.Thread(target=self.ended, args=(mid or 0, found), daemon=True).start()
         return 0
+
+    def score(self, win, dur, text):
+        """The scoreboard at the end of a match, from the mod: ten times hero.kills.deaths.assists.last hits.gold.experience a minute, Radiant first."""
+        rows = [[int(x) for x in p.split(".")] for p in text.split(",")]
+        if win in (2, 3) and 0 < dur < 36000 and len(rows) == 10 and all(len(r) == 7 for r in rows): self.over(live=self.players(), win=win, dur=dur, rows=rows)
+        return 0
+
+    def over(self, **kw):
+        """Two messages make a finished match: its number comes from draft.py, the score from the mod, in any order. Both here: the game is in everybody's list, minutes before any site knows it."""
+        with self.lock:
+            now = time.time(); e = self.end = {**(self.end if now - self.end.get("t", 0) < 120 else {}), **{k: v for k, v in kw.items() if v}, "t": now}
+            if not all(e.get(k) for k in ("mid", "live", "rows")): return
+            self.end = {}
+        live = e["live"]; mates = {self.me, *(live.get("mates") or [])}; size = sum(p in mates for p in live["ids"] if p); names = lambda a: self.st.player(a) if a else {}
+        keys = "hero_id", "kills", "deaths", "assists", "last_hits", "gold_per_min", "xp_per_min"
+        ps = [{**{k: v or (None if k.endswith("min") else 0) for k, v in zip(keys, r)}, "account_id": a, "player_slot": i if i < 5 else 123 + i, "personaname": (names(a).get("profile") or {}).get("personaname"), "rank_tier": names(a).get("rank_tier"),
+               "party_size": size if a and a in mates and live.get("mates") is not None else None} for i, (a, r) in enumerate(zip(live["ids"], e["rows"]))]
+        self.st.game_over({"from": "game", "match_id": e["mid"], "radiant_win": e["win"] == 2, "start_time": int(e["t"]) - e["dur"], "duration": e["dur"], "players": ps}); event("score", known=sum(map(bool, live["ids"])))
 
     def ended(self, mid, found):
         """Loads the finished match; its real parties then tell how good the guesses were (OpenDota does not know them reliably). Only the numbers are kept."""
@@ -523,6 +542,8 @@ class Handler(BaseHTTPRequestHandler):
                 body = number_png(self.app.pool(int(q.get("pos", 1)), int(q.get("i", 0))))
             elif u.path == "/warm.png":                      # a match has just ended: get its data ready
                 body = number_png(self.app.warm(int(q["m"]) if q.get("m", "").isdigit() else None))
+            elif u.path == "/score.png":
+                body = number_png(self.app.score(int(q.get("w", 0)), int(q.get("t", 0)), q.get("d", "")))
             elif u.path == "/log.png":
                 event("mod", m=q.get("m", "")[:900]); body = number_png(0)
             else:

@@ -12,7 +12,7 @@ TTL = {"matches": 1800, "peers": 6 * 3600, "player": 86400, "match": 10 ** 9, "s
 
 def join(new, old):
     """Two lists of one player's games. The rows that are here already win: they may know more (STRATZ tells who was in which party)."""
-    rows = {m["match_id"]: m for part in (new, old) for m in (part if isinstance(part, list) else ())}
+    rows = {m["match_id"]: m for m in sorted((m for part in (new, old) for m in (part if isinstance(part, list) else ())), key=lambda m: not m.get("game"))}      # what only the game's screen has told gives way to any source
     return sorted((m for m in rows.values() if m["start_time"] > time.time() - 181 * 86400), key=lambda m: -m["start_time"])
 
 
@@ -175,7 +175,7 @@ class Store:
                 g = got[p]
                 if g.get("failed") and not g["matches"]: continue
                 old = self.db.execute("select v from c where k=?", (f"matches:v5:{p}",)).fetchone()
-                rows = {m["match_id"]: m for m in (json.loads(old[0]) if old else []) or [] if isinstance(m, dict) and m["start_time"] > t0 - 181 * 86400}
+                rows = {m["match_id"]: m for m in (json.loads(old[0]) if old else []) or [] if isinstance(m, dict) and m["start_time"] > t0 - (2 if m.get("game") else 181) * 86400}      # no source has it after two days: that was no public match
                 rows.update({m["match_id"]: m for m in g["matches"]})
                 t = 0 if g.get("more") or g.get("failed") else time.time()      # 0: a part of the list, the next question asks for all of it again
                 self.db.execute("replace into c values(?,?,?)", (f"matches:v5:{p}", t, json.dumps(sorted(rows.values(), key=lambda m: -m["start_time"]))))
@@ -188,12 +188,12 @@ class Store:
         mid comes from the game's own GSI (draft.py passes it on). One small question by number then replaces the slow list of my games."""
         if not self.ended.acquire(blocking=False): return      # this match is being waited for already
         try:
-            newest = lambda: max((m["match_id"] for m in self.cached(f"matches:v5:{me}")[1] or []), default=0)
+            newest = lambda: max((m["match_id"] for m in self.cached(f"matches:v5:{me}")[1] or [] if not m.get("game")), default=0)
             was, t0, n, m = newest(), time.time(), 0, None
             if mid and mid <= was: return
             while not m and time.time() - t0 < (1200 if mid else 300):
                 if mid:
-                    m = self.match_now(mid, n % 6 == 5)
+                    m = self.match_now(mid, n % 3 == 0)      # OpenDota from the first question on: asked at the sixth only, it knew every match by then (27 s, 2026-12)
                 else:
                     self.want.add(int(me)); self._bulk()
                     if newest() == was and n % 3 == 2: self._merge_recent(me)      # now and then the other source
@@ -207,11 +207,16 @@ class Store:
             self.want.update(p["account_id"] for p in m["players"] if p.get("account_id")); self._bulk(); self.changed()
         finally: self.ended.release()
 
+    def game_over(self, m):
+        """The score of a match as the game itself showed it at the end: in the lists of its players at once, until a source gives the same match with everything in it."""
+        with self.lock, self.db: self.db.execute("replace into c values(?,?,?)", (f"game:{m['match_id']}", time.time(), json.dumps(m)))
+        self._spread([m]); self.changed()
+
     @staticmethod
     def _row(p, m):
         """The row of player p from the match m, as in the list of their games."""
         told = m.get("from") == "stratz"; size = sum(q.get("party_id") == p["party_id"] for q in m["players"]) if told and p.get("party_id") is not None else 1      # OpenDota may give nobody a party, or all ten the same one
-        return {**{k: p.get(k, m.get(k)) for k in FIELDS}, **({"party_size": size, "party": p.get("party_id"), "party_at": p.get("party_at")} if told else {}), "match_id": m["match_id"], "player_slot": p["player_slot"], "radiant_win": m["radiant_win"], "pos": p.get("pos")}
+        return {**({"game": 1} if m.get("from") == "game" else {}), **{k: p.get(k, m.get(k)) for k in FIELDS}, **({"party_size": size, "party": p.get("party_id"), "party_at": p.get("party_at")} if told else {}), "match_id": m["match_id"], "player_slot": p["player_slot"], "radiant_win": m["radiant_win"], "pos": p.get("pos")}
 
     def _spread(self, matches, pids=None):
         """The rows of finished matches go into the lists of their players too: STRATZ can learn of a match hours later than OpenDota (seen 2026-12-27: an hour and a half). A closed or not yet loaded list stays as it is."""
@@ -219,12 +224,12 @@ class Store:
             for m in matches:
                 for p in m.get("players") or [] if m and m.get("start_time") and m.get("radiant_win") is not None else ():
                     a = p.get("account_id"); got = a and (pids is None or a in pids) and self.db.execute("select t, v from c where k=?", (f"matches:v5:{a}",)).fetchone(); l = got and json.loads(got[1])
-                    if not isinstance(l, list) or not l or any(r["match_id"] == m["match_id"] for r in l): continue
+                    if not isinstance(l, list) or not l or any(r["match_id"] == m["match_id"] and (not r.get("game") or m.get("from") == "game") for r in l): continue
                     self.db.execute("replace into c values(?,?,?)", (f"matches:v5:{a}", got[0], json.dumps(join([self._row(p, m)], l))))
 
     def _late(self, pids):
         """The matches that were loaded last, for lists that have just come from a source that may not know them yet."""
-        with self.lock: l = self.db.execute("select v from c where k like 'match:%' order by t desc limit 5").fetchall()
+        with self.lock: l = self.db.execute("select v from (select v, t from c where k like 'match:%' order by t desc limit 5) union all select v from c where k like 'game:%' and t > ?", (time.time() - 2 * 86400,)).fetchall()
         self._spread([json.loads(v) for v, in l], set(pids))
 
     def _mine(self, me, m):
@@ -316,6 +321,10 @@ class Store:
         return self.get("match", mid, f"/matches/{int(mid)}")
 
     def detail(self, mid):
+        """See _full(); while no source has the match: its score as the game has shown it."""
+        m, why = self._full(mid); g = None if m else self.cached(f"game:{mid}")[1]; return (g, "") if g else (m, why)
+
+    def _full(self, mid):
         """One match with items and net worth for the match page: (match or None, "" | "loading" | "none" | "later").
         STRATZ first (no daily shortage), OpenDota only when the user has really opened the match."""
         key, spare = f"match:{mid}", getattr(self.tl, "spare", False)

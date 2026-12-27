@@ -110,14 +110,22 @@ function gbTick1() {
   if (f || !GB.c.ovfps) gbDraw(f, p); else gbCount(function (c) { gbDraw(c, p); });
   if (f && !GB.cmp) { GB.cmp = true; gbCount(function (c) { gbLog("fps native=" + f + " counted=" + c + " ping=" + p); }); }
 }
+function gbTen() {                      // the ten players of the match, Radiant first; Game.GetAllPlayerIDs() is empty here
+  var l = [], all = []; for (var id = 0; id < 24; id++) all.push(Game.GetPlayerInfo(id));
+  [2, 3].forEach(function (team) { var t = all.filter(function (p) { return p && p.player_team_id === team; }).sort(function (a, b) { return a.player_id - b.player_id; }).slice(0, 5); for (var i = 0; i < 5; i++) l.push(t[i] && t[i].player_selected_hero_id > 0 ? t[i] : null); }); return l;
+}
+function gbScore() {                    // the match is over and its score is on the screen: Gem gets it from here, the sites learn of the match minutes later
+  if (Game.GetState() !== 11) { GB.scored = false; return; } if (GB.scored || !GB.data) return; var w = Game.GetGameWinner(), ten = gbTen(); if (w !== 2 && w !== 3 || ten.indexOf(null) >= 0) return; GB.scored = true;
+  var d = ten.map(function (p) { var i = p.player_id; return [p.player_selected_hero_id, p.player_kills, p.player_deaths, p.player_assists, Players.GetLastHits(i), Players.GetGoldPerMin(i), Players.GetXPPerMin(i)].map(function (x) { return Math.max(0, Math.round(x) || 0); }).join("."); }).join();
+  opNum("score.png?w=" + w + "&t=" + Math.round(Game.GetDOTATime(false, false)) + "&d=" + d, GB.data, function (v) { gbLog("score " + (v < 0 ? "lost" : "told")); });
+}
 function gbHeroes() {                    // the last two picks land when the pick screen is already gone, and its helper with it: the ten heroes are told once more from the match itself
   var s = Game.GetState(); if (s < 6 || s > 10) { GB.told = ""; return; } if (GB.n % 4 || !GB.data) return;
-  var l = [], all = []; for (var id = 0; id < 24; id++) all.push(Game.GetPlayerInfo(id));      // Game.GetAllPlayerIDs() is empty here
-  [2, 3].forEach(function (team) { var t = all.filter(function (p) { return p && p.player_team_id === team; }).sort(function (a, b) { return a.player_id - b.player_id; }).slice(0, 5); for (var i = 0; i < 5; i++) l.push(t[i] && t[i].player_selected_hero_id > 0 ? t[i].player_selected_hero_id : 0); });
+  var l = gbTen().map(function (p) { return p ? p.player_selected_hero_id : 0; });
   var h = l.join(); if (h === GB.told) return; GB.told = h; opNum("live.png?h=" + h, GB.data, function (v) { if (v < 0) GB.told = ""; else gbLog("heroes " + l.filter(function (x) { return x; }).length); });
 }
 function gbTick() {
-  try { if (OP_BAR_HUD) { GameUI.CustomUIConfig().opBar = GBKEY; gbHeroes(); } gbTick1(); GB.n++; } catch (e) { if (GB.err !== String(e)) { GB.err = String(e); gbLog("error " + e); } }
+  try { if (OP_BAR_HUD) { GameUI.CustomUIConfig().opBar = GBKEY; gbHeroes(); gbScore(); } gbTick1(); GB.n++; } catch (e) { if (GB.err !== String(e)) { GB.err = String(e); gbLog("error " + e); } }
   $.Schedule(GB.c && GB.was ? [1, 2, 4][GB.c.ovrate] : 1.5, gbTick);
 }
 function gbToggle(i) { if (GB.c && GB.c.ovkey === i + 1) { GB.off = !GB.off; gbTick1(); return true; } return false; }

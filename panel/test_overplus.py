@@ -161,10 +161,15 @@ with tempfile.TemporaryDirectory() as tmp:
     assert asked == [[1], [1, 21, 22]] and st.matches(21), asked
     # one player's list timed out inside STRATZ: that must not look like a hidden profile
     stratz_players.fetch = lambda pids, since=None, show=None: {p: {"matches": [], "failed": True} for p in pids}; st.want.add(55); st._bulk(); assert st.cached("matches:v5:55")[1] is None and st.retry
+    # the score from the game's own screen is in the lists at once; the source's own row then takes its place, and an old one that no source ever had goes
+    ten = [1, 21, 22, 5, None, 31, 32, 33, 34, 35]; over = {"from": "game", "match_id": 40, "radiant_win": True, "start_time": now - 960, "duration": 1800, "players": [{**game(40), "start_time": now - 960, "pos": None, "party_size": None, "account_id": a, "player_slot": i if i < 5 else 123 + i} for i, a in enumerate(ten)]}
+    st.game_over(over); top = lambda p: st.cached(f"matches:v5:{p}")[1][0]; assert top(1)["match_id"] == top(21)["match_id"] == 40 and top(1)["game"] and st.matches(5) == [] and view.match(st, 1, 40, None, themes.DEFAULT)["state"] == ""
+    st.game_over(over); assert sum(m["match_id"] == 40 for m in st.matches(1)) == 1; st._spread([{**over, "from": "stratz"}]); assert top(21)["match_id"] == 40 and "game" not in top(21)
+    st.game_over({**over, "match_id": 41, "players": [{**q, "start_time": now - 3 * 86400} for q in over["players"]]}); assert any(m.get("game") for m in st.cached("matches:v5:21")[1]); st._keep([21], {21: {"matches": [game(9)]}}, now); assert not any(m.get("game") for m in st.cached("matches:v5:21")[1])
     # the game names the match: asked by number, my row is in my list at once, then the other nine
     st.retry = 9; full = {"from": "stratz", "match_id": 50, "radiant_win": True, "start_time": now, "duration": 1800, "game_mode": 22, "lobby_type": 7, "players": [{**game(50), "account_id": p, "party_id": 1 if p < 3 else None} for p in (1, 2, 21)]}
     tries = []; st.match_now = lambda mid, both=True: tries.append(both) or (full if len(tries) > 1 else None); nap, data.time.sleep = data.time.sleep, lambda s: nap(min(s, .01)); st.after_match(1, 50); data.time.sleep = nap
-    assert tries == [False, False] and st.cached("matches:v5:1")[1][0]["match_id"] == 50 and st.cached("matches:v5:1")[1][0]["party_size"] == 2 and any(k == "after_match" and x["by"] == "id" for k, x in log), (tries, log[-3:])
+    assert tries == [True, False] and st.cached("matches:v5:1")[1][0]["match_id"] == 50 and st.cached("matches:v5:1")[1][0]["party_size"] == 2 and any(k == "after_match" and x["by"] == "id" for k, x in log), (tries, log[-3:])
     # who I play with comes from STRATZ; names already known stay
     stratz_players.peers = lambda pid: ([{"account_id": 7, "personaname": "old", "with_games": 5, "with_win": 3}], [[1, list(range(10)), [None] * 10]])
     with st.lock, st.db: st.db.execute("replace into c values('peers:1', 0, ?)", ('[{"account_id": 7, "personaname": "new", "with_games": 2, "with_win": 1}]',))
