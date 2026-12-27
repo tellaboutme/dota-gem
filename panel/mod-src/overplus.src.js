@@ -2,7 +2,7 @@
 // Gem: player statistics in the Dota main menu. All pictures come from the local service (serve.py).
 // It never reads match data and hides itself while a game is running.
 /*DATA*/
-var OP = { pages: ["main", "settings", "overlay", "match", "menubg"], base: "http://127.0.0.1:27140/", open: false, screen: "main", state: -1, img: null, n: 0, tipFor: -1, bars: [], nums: [], inGame: false, late: 0, home: "main", hov: "", backs: [], lives: [], plates: [], down: [], stale: [], typing: ["OPSearch", "SKFind", "SKHeroFind"] };
+var OP = { accN: 0, pages: ["main", "settings", "overlay", "match", "menubg"], base: "http://127.0.0.1:27140/", open: false, screen: "main", state: -1, img: null, n: 0, tipFor: -1, bars: [], nums: [], inGame: false, late: 0, home: "main", hov: "", backs: [], lives: [], plates: [], down: [], stale: [], typing: ["OPSearch", "SKFind", "SKHeroFind"] };
 function opId(id) { return $.GetContextPanel().FindChildTraverse(id); }
 function opSeen() { return $.GetContextPanel().BReadyForDisplay(); }      // false while the menu is hidden behind a match
 function opInGame() { var s = Game.GetState(); return s > 0 && s < 11 || $.GetContextPanel().BHasClass("IsInGame"); }      // the class comes only when the map is on the screen, the state already with the picks
@@ -408,11 +408,18 @@ function opParty() {                      // who is in my party: Dota's own menu
   } catch (e) { if (OP.partyErr !== String(e)) opLog("party " + (OP.partyErr = String(e))); }
 }
 var OPGEM = { show: function (who) { if (!OP.open) opOpen(); (function wait(n) { if (OP.open) opAct("sel:" + who); else if (n) $.Schedule(0.05, function () { wait(n - 1); }); })(40); } };      // a card of the pick screen was clicked
+function opAccept() {                    // only when it is switched on in the settings: Valve's own Accept button, 2 seconds after the window, so that Decline can still be pressed
+  if (!GB.c || !GB.c.accept) return; var p = opTop().FindChildTraverse("PopupAcceptDeclineMatchPanel");
+  if (!p || p === OP.accDone || p.BHasClass("Accepted")) { OP.accN = 0; return; }
+  var b = p.FindChildTraverse("Button0"); if (++OP.accN < 3 || !b || !b.enabled) return;
+  OP.accDone = p; OP.accN = 0; $.DispatchEvent("Activated", b, "mouse"); opLog("match accepted");
+}
 (function opWatch() {                    // one check a second: the button leaves with the picks; after a match the service prepares its data
   $.Schedule(1.0, opWatch); var g = opInGame();      // first the next look: whatever fails below must not end them
   if (OP.inGame && !g) { opNumber("warm.png", function () {}); OP.gemTry = 0; $.Schedule(20, opPill); $.Schedule(90, opPill); [3, 25, 95].forEach(function (t) { $.Schedule(t, opWarm); }); }
   if (g !== OP.away) { OP.away = g; opId("OPGem").SetHasClass("Away", g); if (!g) opId("OPGem").RemoveClass("InMatch"); else $.Schedule(0.25, function () { if (OP.away) opId("OPGem").AddClass("InMatch"); }); }
   OP.inGame = g; if (!g) OP.liveSeen = false; opParty();
+  try { opAccept(); } catch (e) { if (OP.accErr !== String(e)) opLog("accept " + (OP.accErr = String(e))); }
   try { if (OP.backV === undefined || OP.backBusy || OP.open && OP.screen === "menubg") opBack(); else opBackPut(); } catch (e) { if (OP.backErr !== String(e)) opLog("background " + (OP.backErr = String(e))); }
   if (Game.GetState() > 0) try { GameUI.CustomUIConfig().opGem = OPGEM; } catch (e) {}      // every map has another shared object
 })();

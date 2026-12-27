@@ -91,7 +91,7 @@ Dota's files and launch options become what they were.
 > [!IMPORTANT]
 > This is an unofficial mod. Valve has not approved it and may change its rules at any time, so you use it at your own risk.
 
-**Gem only reads and draws.** It presses nothing for you, does not read the game's memory and does not get round private profiles.
+**Gem reads and draws.** The only button it can press is Accept, and only when you have switched auto accept on in the settings (it is off by default). It does not read the game's memory and does not get round private profiles.
 
 **What it changes**
 

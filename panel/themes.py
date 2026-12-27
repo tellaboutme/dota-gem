@@ -21,20 +21,24 @@ OWN_AC = len(ACCENTS)                                  # the last accent is the 
 SEEDS = ("4a0f22", "0b3d3a", "14213d", "3d1a5b", "3a2a14", "f3e3d3", "dfe8d8", "e8def5")      # ready starts for an own theme: burgundy, deep sea, ink, plum, coffee, sand, mint, lilac
 # setting: (title, options)
 OPTIONS = {
-    "lang":    ("Язык", ("Русский", "English")),
-    "key":     ("Клавиша", ("]" if sys.platform == "darwin" else "Insert", "Home", "End", "Page Up", "Page Down", "Delete")),
-    "font":    ("Шрифт", ("Dota", "Rubik", "Noto Sans", "Inter")),
-    "newyear": ("Новогодний режим", ("Выкл", "Гирлянда", "Со снегом")),
-    "zoom":    ("Размер, или потяни за угол", ("80%", "90%", "100%", "110%", "125%")),
+    "font":    ("Шрифт", ("Dota", "Rubik", "Noto", "Inter")),
+    "zoom":    ("Размер", ("80%", "90%", "100%", "110%", "125%")),
     "corners": ("Углы", ("Прямые", "Средние", "Круглые")),
-    "opacity": ("Фон", ("Плотный", "Лёгкий", "Прозрачный")),
-    "period":  ("Период при открытии", ("7 дней", "30 дней", "180 дней")),
-    "sort":    ("Герои по порядку", ("По играм", "По винрейту")),
+    "opacity": ("Фон", ("Плотный", "Лёгкий", "Стекло")),
+    "newyear": ("Новый год", ("Выкл", "Гирлянда", "Со снегом")),
+    "accept":  ("Автопринятие", ("Выкл", "Вкл")),
+    "lowpoly": ("LowPoly Map", ("Выкл", "Вкл")),
+    "lang":    ("Язык", ("Русский", "English")),
+    "key":     ("Клавиша", ("]" if sys.platform == "darwin" else "Ins", "Home", "End", "PgUp", "PgDn", "Del")),
+    "period":  ("Период", ("7 дней", "30 дней", "180 дней")),
+    "sort":    ("Герои", ("По играм", "По винрейту")),
     "medals":  ("Медали в списке", ("Выкл", "Вкл")),
     "party":   ("Пати вместе", ("Выкл", "Вкл")),
     "colors":  ("Цветной винрейт", ("Выкл", "Вкл")),
-    "lowpoly": ("LowPoly Map, со следующего матча", ("Выкл", "Вкл")),
 }
+# The cards of the settings page, column by column; an option with Off and On is a switch, NOTES say what it does.
+CARDS = ((("Внешний вид", ("font", "zoom", "corners", "opacity", "newyear")), ("Матч", ("accept", "lowpoly"))), (("Статистика", ("period", "sort", "medals", "party", "colors")), ("Управление", ("lang", "key"))))
+NOTES = {"accept": "Сам нажмёт «Принять». Будь рядом", "lowpoly": "Простая карта, со следующего матча"}
 # The bar over the game: its own page. Parts are switched one by one, the rest are rows; "bar" kept its old name so that saved settings stay.
 PARTS = {"ovname": "Gem", "ovfps": "FPS", "ovping": "Пинг", "ovcpu": "Процессор", "ovgpu": "Видеокарта", "ovtemp": "Температура", "ovram": "Память", "ovvram": "Видеопамять", "ovtime": "Часы"}
 OVERLAY = {
@@ -57,12 +61,12 @@ PRESETS = {                                                       # ready looks:
     "Обычный": _bar(("name", "fps", "ping", "cpu", "time"), ovtone=2),
     "Минимум": _bar(("fps", "ping"), ovfill=3, ovedge=0, ovlines=0),
 }
-DEFAULT = {**PRESETS["Обычный"], "bg": 0, "bgdim": 0, "lowpoly": 0, "owntheme": int(SEEDS[0], 16), "ownaccent": 0xffd166, "ownrev": 1, "ovpick": 1, "ovlock": 0, "ovanim": 2, "ovrate": 1, "ovkey": 0, "lang": 0, "font": 0, "key": 0, "theme": 0, "accent": 0, "newyear": 2, "bar": 2, "zoom": 100, "corners": 1, "opacity": 0, "period": 1, "sort": 0, "medals": 1, "party": 1, "colors": 1}
+DEFAULT = {**PRESETS["Обычный"], "bg": 0, "bgdim": 0, "accept": 0, "lowpoly": 0, "owntheme": int(SEEDS[0], 16), "ownaccent": 0xffd166, "ownrev": 1, "ovpick": 1, "ovlock": 0, "ovanim": 2, "ovrate": 1, "ovkey": 0, "lang": 0, "font": 0, "key": 0, "theme": 0, "accent": 0, "newyear": 2, "bar": 2, "zoom": 100, "corners": 1, "opacity": 0, "period": 1, "sort": 0, "medals": 1, "party": 1, "colors": 1}
 ZOOMS, ZOOM = (80, 90, 100, 110, 125), (75, 125)                       # percent: the buttons, the limits of the corner
 CORNERS, ALPHA = (.15, 1.0, 1.6), (255, 240, 220)
 
 
-MOD_KEYS = ("bar", "ovpick", "ovround", "ovfill", "ovlock", "ovanim", "ovrate", "ovkey", "ovfps", "ovping", "key")      # the service draws the bar, the mod needs only these
+MOD_KEYS = ("bar", "ovpick", "ovround", "ovfill", "ovlock", "ovanim", "ovrate", "ovkey", "ovfps", "ovping", "key", "accept")      # the service draws the bar, the mod needs only these
 
 
 def overlay_groups():
@@ -77,6 +81,9 @@ def overlay_groups():
 
 def limit(key):
     return 1 << 24 if key == "bg" else 4 if key == "bgdim" else ZOOM[1] + 1 if key == "zoom" else len(NAMES) if key == "theme" else OWN_AC + 1 if key == "accent" else 1 << 24 if key in ("owntheme", "ownaccent") else 100 if key == "ownrev" else 2 if key in PARTS else len({**OPTIONS, **OVERLAY}[key][1])
+
+
+def switch(key): return key in OPTIONS and OPTIONS[key][1] == ("Выкл", "Вкл")
 
 
 def load():
@@ -198,9 +205,9 @@ def palette(s):
 EN = {
     "Графит": "Graphite", "Чёрная": "Black", "Светлая": "Light", "Полночь": "Midnight", "Своя": "Custom", "Выбрано": "Selected", "Кнопка": "Button", "Лес": "Forest", "Янтарь": "Amber",
     "Оверлей": "Overlay", "Настроить": "Customise", "Готовые виды": "Ready looks", "Что показывать": "What to show", "Пинг": "Ping", "Процессор": "CPU", "Видеокарта": "GPU", "Температура": "Temperature", "Память": "Memory", "Видеопамять": "Video memory", "Часы": "Clock", "Где показывать": "Where to show", "На экране пиков": "On the pick screen", "Нет": "No", "Да": "Yes", "Рамка": "Border", "Тонкая": "Thin", "Яркая": "Bright", "Цвет цифр": "Number colour", "Обычный": "Normal", "По нагрузке": "By load", "Подписи": "Labels", "Разделители": "Dividers", "Двигать мышью": "Drag with mouse", "Можно": "Allowed", "Закреплён": "Locked", "Движение": "Motion", "Без анимации": "None", "Плавное": "Smooth", "Пружина": "Springy", "Обновлять": "Refresh", "1 с": "1 s", "2 с": "2 s", "4 с": "4 s", "Спрятать и вернуть": "Hide and bring back", "Минимум": "Minimal", "Вернуть на место": "Reset position", "Тащи его левой кнопкой, правая вернёт на место.": "Drag it with the left button, the right one puts it back.", "← Назад": "← Back",
-    "Лаванда": "Lavender", "Сакура": "Sakura", "Арктика": "Arctic", "Язык": "Language", "Клавиша": "Hotkey", "Шрифт": "Font", "Новогодний режим": "New Year mode",
-    "Размер": "Size", "Размер, или потяни за угол": "Size, or drag the corner", "Углы": "Corners", "Фон": "Background", "Период при открытии": "Default period", "Герои по порядку": "Sort heroes",
-    "LowPoly Map, со следующего матча": "LowPoly Map, from the next match", "Медали в списке": "Medals in list", "Пати вместе": "Show parties", "Цветной винрейт": "Coloured winrate", "В матче": "In match", "Везде": "Everywhere", "Выкл": "Off", "Вкл": "On",
+    "Лаванда": "Lavender", "Сакура": "Sakura", "Арктика": "Arctic", "Язык": "Language", "Клавиша": "Hotkey", "Шрифт": "Font", "Новый год": "New Year",
+    "Размер": "Size", "Внешний вид": "Appearance", "Управление": "Controls", "Автопринятие": "Auto accept", "Стекло": "Glass", "Сам нажмёт «Принять». Будь рядом": "Presses Accept itself. Stay close", "Углы": "Corners", "Фон": "Background", "Период": "Period", "FPS, пинг и нагрузка поверх игры": "FPS, ping and load over the game", "Своя картинка в меню Доты": "Your own picture in Dota's menu", "Герои по порядку": "Sort heroes",
+    "LowPoly Map": "LowPoly Map", "Простая карта, со следующего матча": "A simple map, from the next match", "Медали в списке": "Medals in list", "Пати вместе": "Show parties", "Цветной винрейт": "Coloured winrate", "В матче": "In match", "Везде": "Everywhere", "Выкл": "Off", "Вкл": "On",
     "Гирлянда": "Lights", "Со снегом": "With snow", "Прямые": "Square", "Средние": "Medium", "Круглые": "Round", "Плотный": "Solid", "Лёгкий": "Light",
     "Прозрачный": "Clear", "7 дней": "7 days", "30 дней": "30 days", "180 дней": "180 days", "По играм": "By games", "По винрейту": "By winrate",
     "Акцент": "Accent", "Пати": "Party", "Настройки": "Settings", "Статистика": "Statistics", "Скины": "Skins", "Тема": "Theme", "Последние 20 игр": "Last 20 games",
@@ -209,7 +216,7 @@ EN = {
     "Саппорт": "Support", "Фулл-саппорт": "Hard support", "Победа": "Win", "Поражение": "Loss", "крипы": "last hits", "соло": "solo", "пати": "party", "одна гильдия": "same guild", "похожие ники": "alike names", "прошлую игру играл в пати": "last game was in a party", "по местам и рангам": "by places and medals", "Пунктир: пати угадана, рядом вероятность": "Dashed: a guessed party and how likely it is", "Верно в твоих матчах": "Right in your matches", "из": "of", "сегодня": "today", "вчера": "yesterday", "мин": "min",
     "Рекрут": "Herald", "Страж": "Guardian", "Рыцарь": "Crusader", "Герой": "Archon", "Легенда": "Legend", "Властелин": "Ancient", "Божество": "Divine", "Титан": "Immortal",
     "Обновить до": "Update to", "Скачиваю": "Downloading", "Встанет, когда закроешь Доту": "Ready: close Dota to finish", "Не вышло. Ещё раз": "Failed. Try again", "Проверяю…": "Checking…", "Версия": "Version", "Из исходников": "From sources",
-    "Фон меню": "Menu background", "Ещё настройки": "More settings", "Фото или видео за главным меню Dota. В матче фон выключен.": "A photo or a video behind the main menu of Dota. It is off in a match.",
+    "Фон меню": "Menu background", "Фото или видео за главным меню Dota. В матче фон выключен.": "A photo or a video behind the main menu of Dota. It is off in a match.",
     "Выбрать файл": "Choose a file", "Размер фото": "Photo size", "или больше": "or larger", "Твоё фото": "Your photo", "Маленькое для экрана, поэтому мыльное": "Too small for the screen, so it looks blurry", "Как в Dota": "Dota's own", "Затемнение": "Darkening", "Недавние": "Recent", "нет": "none", "Сейчас фон самой Dota": "Dota's own background is on", "видео": "video",
     "Выбери файл в открывшемся окне": "Choose a file in the window that has opened", "Окна не видно? Сверни Dota или нажми кнопку ещё раз": "No window? Minimise Dota or press the button again", "Готовлю фон…": "Preparing the background…",
     "Этот файл не открылся, попробуй другой": "This file could not be opened, try another one", "Для видео нужна программа ffmpeg": "Videos need the program ffmpeg", "Окно выбора файла не открылось": "The file window did not open",

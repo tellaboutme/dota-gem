@@ -312,12 +312,32 @@ def theme_tiles():
     return [(X0 + (i % 5) * (w + 12), 104 + (i // 5) * 62, w, 52) for i in range(len(themes.NAMES))]
 
 
+CW = 364; CARDS_Y = 278                              # the cards of the settings: two columns
+
+
+def cards():
+    """[(title, x, y, h, [setting])]: rows of 40, in the lower cards of 52."""
+    out = []
+    for i, col in enumerate(themes.CARDS):
+        y = CARDS_Y
+        for n, (title, keys) in enumerate(col):
+            h = 12 + (52 if n else 40) * len(keys); out.append((title, X0 + i * (X1 - X0 - CW), y + 24, h, keys)); y += 24 + h + 16
+    return out
+
+
+def switches():
+    """[(setting, x, y, w, h)]: a whole row is the button of its switch."""
+    return [(k, x + 6, y + 6 + n * r, CW - 12, r) for _, x, y, h, keys in cards() for r in [(h - 12) // len(keys)] for n, k in enumerate(keys) if themes.switch(k)]
+
+
 def option_rows():
-    """[(setting, y, [(x, w)])]: right-aligned segments of equal width."""
-    out, y = [], 236
-    for key in ("accent", *themes.OPTIONS):
-        n = themes.limit(key) if key == "accent" else len(themes.OPTIONS[key][1]); w = 44 if key == "accent" else 104
-        out.append((key, y, [(X1 - (n - i) * w, w) for i in range(n)])); y += 37
+    """[(setting, y, [(x, w)])]: right-aligned segments of equal width, 34 high."""
+    n = themes.limit("accent"); out = [("accent", 230, [(X1 - (n - i) * 44 + 6, 44) for i in range(n)])]
+    for _, x, y, h, keys in cards():
+        r = (h - 12) // len(keys)
+        for a, k in enumerate(keys):
+            n = len(themes.OPTIONS[k][1]); w = {2: 98, 3: 85, 4: 58, 5: 49, 6: 45}[n]
+            if not themes.switch(k): out.append((k, y + 6 + a * r + (r - 34) // 2, [(x + CW - 8 - (n - i) * w, w) for i in range(n)]))
     return out
 
 
@@ -327,7 +347,7 @@ def hits():
     top = [("close", X1 - 36, 24, 36, 36, 18, 0), ("gear", X1 - 84, 24, 36, 36, 18, 0)]
     main = [(f"days:{d}", *t, 14, 0) for d, t in zip((7, 30, 180), tiles())] + [(f"tip:{i}", x - 3, 248, w + 6, 48, 4, 0) for i, (x, w) in enumerate(bars())]
     sets = [(f"set:theme:{i}", *t, 10, 0) for i, t in enumerate(theme_tiles())]
-    sets += [(f"set:{k}:{i}", *((x + 6, y + 1, 32, 32, 999, 0) if k == "accent" else (x, y, w, 34, 14, 3))) for k, y, segs in option_rows() for i, (x, w) in enumerate(segs)] + [("overlay", *OV_BUTTON, 17, 0), ("menubg", *BG_BUTTON, 17, 0), ("update", *NEW_BUTTON, 18, 0)]
+    sets += [(f"set:{k}:{i}", *((x + 6, y + 1, 32, 32, 999, 0) if k == "accent" else (x, y, w, 34, 14, 3))) for k, y, segs in option_rows() for i, (x, w) in enumerate(segs)] + [(f"set:{k}", *r, 14, 0) for k, *r in switches()] + [("overlay", *OV_BUTTON, 16, 0), ("menubg", *BG_BUTTON, 16, 0), ("update", *NEW_BUTTON, 18, 0)]
     over = [(f"preset:{i}", *t, 18, 0) for i, t in enumerate(preset_tiles())] + [(f"set:{k}", *t, 16, 0) for k, t in part_tiles()] + [("home", *home_tile(), 16, 0)]
     over += [(f"set:{k}:{i}", x, y, w, 30, 12, 3) for k, y, segs in overlay_rows() for i, (x, w) in enumerate(segs)]
     match = [("back", X0, 24, 36, 36, 18, 0)] + [(f"mp:{i}", X0 - 10, y + 1, X1 - X0 + 20, MROW - 2, 10, 0) for i, y in enumerate(match_rows())]
@@ -342,7 +362,7 @@ def match_rows():
     return [226 + i * MROW for i in range(5)] + [498 + i * MROW for i in range(5)]
 
 
-NEW_BUTTON = (X1 - 324, 24, 224, 36); NOW_BUTTON = (X1 - 164, 66, 164, 30); OV_BUTTON = (X1 - 208, 754, 208, 34); BG_BUTTON = (X1 - 426, 754, 208, 34)
+NEW_BUTTON = (X1 - 324, 24, 224, 36); NOW_BUTTON = (X1 - 164, 66, 164, 30); OV_BUTTON = (X0, 690, 364, 50); BG_BUTTON = (X1 - 364, 690, 364, 50)
 BG_VIEW, BG_PICK, BG_DOTA = (X0, 104, 480, 270), (X0 + 500, 104, X1 - X0 - 500, 44), (X0 + 500, 158, X1 - X0 - 500, 44)
 
 
@@ -671,9 +691,17 @@ def settings(c, s, u):
         for j, k in enumerate(("ac", "winb", "lossb", "s2")):
             c.box(x + 12 + j * 18, y + 31, 12, 12, 99, t[k])
         if i == themes.OWN: plus(c, x + w - 20, y + h / 2, t["mu"])
-    names = {"accent": "Акцент", **{k: v[0] for k, v in themes.OPTIONS.items()}}
+    for title, x, y, h, keys in cards():
+        c.text(x + 4, y - 13, tr(s, title), 13, 600, "mu"); c.box(x, y, CW, h, 16, "s1"); r = (h - 12) // len(keys)
+        for n, k in enumerate(keys):
+            m = y + 6 + n * r + r / 2; note = themes.NOTES.get(k)
+            if n: c.line(((x + 14, m - r / 2), (x + CW - 14, m - r / 2)), "s2", 1)
+            c.text(x + 14, m - (9 if note else 0), tr(s, themes.OPTIONS[k][0]), 15, 500, maxw=CW - 90)
+            if note: c.text(x + 14, m + 11, tr(s, note), 12, 400, "mu", maxw=CW - 84)
+            if themes.switch(k):
+                on = s[k]; X = x + CW - 14 - 42; c.box(X, m - 12, 42, 24, 99, "win" if on else "s2"); c.box(X + (21 if on else 3), m - 9, 18, 18, 99, "bg" if on else "mu")
+    c.text(X0, 247, tr(s, "Акцент"), 13, 600, "mu")
     for key, y, segs in option_rows():
-        c.text(X0, y + 17, tr(s, names[key]), 15, 500)
         if key == "accent":
             for i, (x, w) in enumerate(segs):
                 base = themes.palette({**s, "accent": i})["ac"]
@@ -684,16 +712,14 @@ def settings(c, s, u):
                     c.text(x + 22, y + 17, "T", 12, 700, "bg", "mm")
                 if i == themes.OWN_AC: plus(c, x + 22, y + 17, "bg")
             continue
-        c.box(segs[0][0], y, sum(w for _, w in segs), 34, 17, "s1")
+        c.box(segs[0][0], y + 1, sum(w for _, w in segs), 32, 16, "bg")
         for i, ((x, w), t) in enumerate(zip(segs, themes.OPTIONS[key][1])):
             on = (themes.ZOOMS[i] if key == "zoom" else i) == s[key]
-            if on:
-                c.box(x + 3, y + 3, w - 6, 28, 14, "on")
-            c.text(x + w / 2, y + 17, t if key in ("lang", "key", "zoom", "font") else tr(s, t), 13, 600 if on else 500, "onfg" if on else "tx", "mm")
-
-    x, y, w, h = OV_BUTTON
-    c.text(X0, y + 17, tr(s, "Ещё настройки"), 15, 500)
-    for (x, y, w, h), t in ((BG_BUTTON, tr(s, "Фон меню")), (OV_BUTTON, tr(s, "Оверлей") + ": FPS, " + tr(s, "Пинг").lower())): c.box(x, y, w, h, 17, "on"); c.text(x + w / 2, y + 17, t, 13, 600, "onfg", "mm", maxw=w - 20)
+            if on: c.box(x + 3, y + 4, w - 6, 26, 13, "on")
+            c.text(x + w / 2, y + 17, t if key in ("lang", "key", "zoom", "font") else tr(s, t), 13, 600 if on else 500, "onfg" if on else "tx", "mm", maxw=w - 4)
+    for (x, y, w, h), t, note in ((OV_BUTTON, "Оверлей", "FPS, пинг и нагрузка поверх игры"), (BG_BUTTON, "Фон меню", "Своя картинка в меню Доты")):
+        c.box(x, y, w, h, 16, "s1"); c.text(x + 14, y + 16, tr(s, t), 15, 600); c.text(x + 14, y + 35, tr(s, note), 12, 400, "mu", maxw=w - 60)
+        X = x + w - 20; c.line(((X - 5, y + h / 2 - 5), (X, y + h / 2), (X - 5, y + h / 2 + 5)), "mu", 2)
 
 
 def backdrop(c, b, s):

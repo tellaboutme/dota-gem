@@ -145,7 +145,7 @@ class App:
             name, _, i = rest.partition(":")
             if name == "zoom" and i.isdigit() and int(i) < len(themes.ZOOMS):
                 return self.act(f"zoom:{themes.ZOOMS[int(i)]}")
-            if name in themes.PARTS and not i:                       # a part of the bar: on or off
+            if (name in themes.PARTS or themes.switch(name)) and not i:      # a part of the bar, a switch: on or off
                 i = str(1 - self.s[name])
             if name in self.s and i.isdigit() and int(i) < themes.limit(name):
                 self.s[name] = int(i)
