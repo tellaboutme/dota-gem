@@ -224,7 +224,7 @@ class App:
     def score(self, win, dur, text):
         """The scoreboard at the end of a match, from the mod: ten times hero.kills.deaths.assists.last hits.gold.experience a minute, Radiant first."""
         rows = [[int(x) for x in p.split(".")] for p in text.split(",")]
-        if win in (2, 3) and 0 < dur < 36000 and len(rows) == 10 and all(len(r) == 7 for r in rows): self.over(live=self.players(), win=win, dur=dur, rows=rows)
+        if win in (2, 3) and 0 < dur < 36000 and len(rows) == 10 and all(len(r) == 7 and all(0 <= x < 10 ** 6 for x in r) for r in rows): self.over(live=self.players(), win=win, dur=dur, rows=rows)
         return 0
 
     def over(self, **kw):

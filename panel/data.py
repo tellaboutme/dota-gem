@@ -13,7 +13,7 @@ TTL = {"matches": 1800, "peers": 6 * 3600, "player": 86400, "match": 10 ** 9, "s
 def join(new, old):
     """Two lists of one player's games. The rows that are here already win: they may know more (STRATZ tells who was in which party)."""
     rows = {m["match_id"]: m for m in sorted((m for part in (new, old) for m in (part if isinstance(part, list) else ())), key=lambda m: not m.get("game"))}      # what only the game's screen has told gives way to any source
-    return sorted((m for m in rows.values() if m["start_time"] > time.time() - 181 * 86400), key=lambda m: -m["start_time"])
+    return sorted((m for m in rows.values() if m["start_time"] > time.time() - (2 if m.get("game") else 181) * 86400), key=lambda m: -m["start_time"])
 
 
 class Store:
