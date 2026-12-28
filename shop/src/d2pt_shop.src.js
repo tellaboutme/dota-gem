@@ -1133,6 +1133,23 @@ function d2ptLoad() {
 
 // ------------------------------------------------------------------ skills & talents (native Dota Plus classes)
 
+// The bar is not to be trusted about ultimates. Seen in a real match (Witch Doctor, 28.12.2026): "could_level_up" stays on after the first point, and from
+// level 10 on one pip more is lit than was paid for. So the hero's level and the game's own rules decide: 6/12/18, other skills every second level.
+var D2PT_ULTS = { ogre_magi_multicast: 1, kez_ravens_veil: 1, ogre_magi_dumb_luck: 0 }, D2PT_LATE = { meepo_divided_we_stand: [4, 7] };
+function d2ptUlt(n) { return n in D2PT_ULTS ? !!D2PT_ULTS[n] : D2PT_SLOT[n] === 5; }
+function d2ptCan(n, a, hl) {
+  if (hl < 0) return a.can && a.lvl < a.max;
+  var ult = d2ptUlt(n), r = D2PT_LATE[n] || [6, 6], top = ult ? 3 : a.max, cap = Math.min(top, ult ? Math.floor((hl - r[0]) / r[1]) + 1 : Math.ceil(hl / 2));
+  var o = D2PT.over, k = n + "?";
+  if (!o || o.hero !== D2PT.hero || hl < o.hl) o = D2PT.over = { hero: D2PT.hero };
+  o.hl = hl;
+  if (a.lvl - cap <= (o[n] || 0)) o[k] = 0;                                      // more pips than the level allows, for a second: those are a gift, not points
+  else if (!o[k]) o[k] = Game.Time();
+  else if (Game.Time() - o[k] >= 1) { o[n] = a.lvl - cap; o[k] = 0; d2ptLog("extra pips " + n + " " + o[n] + " at level " + hl); }
+  a.lvl -= o[n] || 0;
+  return a.lvl < cap;
+}
+
 // name -> {lvl, can, ult}; API first, the ability bar when the API sees no points.
 function d2ptAbState() {
   var hero = d2ptHeroEnt(), st = {}, pts = false, src = "none";
@@ -1148,23 +1165,11 @@ function d2ptAbState() {
     } catch (e) { st = {}; }
   }
   if (!pts) {
-    var hs = d2ptHudAbilities(), any = false;
-    Object.keys(hs).forEach(function (n) { if (hs[n].can) any = true; });
-    if (d2ptMine() && d2ptHudFlag("level_stats_frame", "SkillUpgradable")) {
-      any = true;
-      // frame says "points free" but no panel class: every non-maxed ability is a candidate (level rules below)
-      var hl = d2ptHudLevel();
-      Object.keys(hs).forEach(function (n) {
-        var ult = hs[n].max === 3;
-        var cap = ult ? Math.floor(hl / 6) : Math.ceil(hl / 2);
-        if (!hs[n].can && hs[n].lvl < hs[n].max && (hl < 0 || hs[n].lvl < cap)) hs[n].can = true;
-      });
-    }
+    var mine = d2ptMine(), hs = mine ? d2ptHudAbilities() : {}, any = mine && d2ptHudFlag("level_stats_frame", "SkillUpgradable"), hl = d2ptHudLevel();      // the bar and the level belong to whoever is selected
+    Object.keys(hs).forEach(function (n) { hs[n].can = d2ptCan(n, hs[n], hl); if (hl < 0 && hs[n].can) any = true; });
     if (any || src === "none") {
       st = {};
-      var counts = {}, first = {};
-      D2PT.seq.forEach(function (x, k) { counts[x] = (counts[x] || 0) + 1; if (first[x] === undefined) first[x] = k; });
-      Object.keys(hs).forEach(function (n) { st[n] = { lvl: hs[n].lvl, can: hs[n].can, ult: first[n] === 5 || hs[n].max === 3 }; });
+      Object.keys(hs).forEach(function (n) { st[n] = { lvl: hs[n].lvl, can: hs[n].can, ult: d2ptUlt(n) }; });
       pts = any;
       src = "hud";
     }

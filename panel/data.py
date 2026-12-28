@@ -1,12 +1,13 @@
 """Player data for the Dota menu panel: STRATZ (all players in one request), OpenDota for the rest and as the fallback. Public match history only."""
-import glob, http.client, json, os, queue, re, sqlite3, threading, time, urllib.request
+import collections, glob, http.client, json, os, queue, re, sqlite3, threading, time, urllib.request
 import stratz_players
 
 HOME = os.path.expanduser("~/.local/share/d2-overplus")
 API = "https://api.opendota.com/api"
 FIELDS = "hero_id start_time duration kills deaths assists party_size last_hits gold_per_min xp_per_min lane_role game_mode lobby_type".split()
 WINDOWS = (7, 30, 180)
-GAP = 1.3                    # OpenDota free tier: 60 requests a minute, 3000 a day
+MINUTE = 50                  # OpenDota free tier: 60 requests a minute, 3000 a day; ten players of a match may be asked for at once
+PATIENCE = 1.5               # seconds that STRATZ gets before OpenDota is asked beside it
 TTL = {"matches": 1800, "peers": 6 * 3600, "player": 86400, "match": 10 ** 9, "shared": 6 * 3600, "heroes": 86400}
 
 
@@ -20,7 +21,7 @@ class Store:
     def __init__(self, path=None):
         os.makedirs(HOME, exist_ok=True)
         self.db = self._open(path or os.path.join(HOME, "cache.db"))
-        self.lock, self.net, self.last, self.blocked = threading.Lock(), threading.Lock(), 0.0, 0.0
+        self.lock, self.net, self.sent, self.blocked = threading.Lock(), threading.Lock(), collections.deque(maxlen=MINUTE), 0.0
         self.log = lambda kind, /, **kw: None; self.want, self.tried = set(), {}
         self.ended, self.wake = threading.Lock(), lambda: None; self.blocked = min(time.time() + 3600, self.cached("pause:opendota")[1] or 0.0)      # a restart of the service does not forget that OpenDota has asked us to wait
         self.jobs, self.queued, self.version, self.failed = None, set(), 0, {}; self.asking = set(); self.quick, self.tl, self.why, self.art, self.retry = None, threading.local(), {}, None, 0
@@ -43,7 +44,7 @@ class Store:
     def start_worker(self):
         """From now on get() never waits for the network: it returns what is cached and refreshes in the background."""
         self.jobs, self.quick = queue.Queue(), queue.Queue()                # OpenDota has to wait between requests; STRATZ must not stand in that line
-        for q in (self.jobs, *[self.quick] * 4):
+        for q in (*[self.jobs] * 4, *[self.quick] * 4):
             threading.Thread(target=self._work, args=(q,), daemon=True).start()
 
     def _work(self, jobs):
@@ -89,30 +90,35 @@ class Store:
             self.tl.missed = self.tl.missed or v is None; return True
         return False
 
+    def _turn(self):
+        """Waits until OpenDota may be asked. Only the turn is waited for, the questions themselves run side by side."""
+        with self.net:
+            full = self.sent[0] + 60 - time.monotonic() if len(self.sent) == MINUTE else 0      # monotonic: a clock set back by an hour must not stop the line for an hour
+            time.sleep(max(0, full, min(65, self.blocked - time.time()))); self.sent.append(time.monotonic())
+
     def _fetch(self, kind, key, path, old):
         if self.jobs is not None and time.time() < self.blocked:      # do not hold up the line until the limit is over
             return old
-        with self.net:
-            time.sleep(max(0, self.last + GAP - time.monotonic(), min(65, self.blocked - time.time())))      # monotonic: a clock set back by an hour must not stop the line for an hour
-            try:
-                req = urllib.request.Request(API + path, headers={"User-Agent": "curl/8"})
-                new = json.load(urllib.request.urlopen(req, timeout=20))
-            except (OSError, ValueError, http.client.HTTPException) as e:      # the last one: an answer cut off half-way
-                self.failed[key] = time.time(); self.log("load_failed", what=kind, err=repr(e))
-                if getattr(e, "code", 0) == 404:
-                    self.failed[key + ":404"] = time.time()
-                    if kind == "player":      # unknown there: asked again in a month, there were 158 such questions a day
-                        with self.lock, self.db: self.db.execute("replace into c values(?,?,?)", (key, time.time() + 29 * 86400, json.dumps(old or {})))
-                if getattr(e, "code", 0) in (403, 429):
-                    left = e.headers.get("X-Rate-Limit-Remaining-Day", "") if e.headers else ""
-                    day = left.lstrip("-").isdigit() and int(left) <= 0      # the day's requests are used up (all programs on this address share them): asking every minute only makes it worse
-                    self.blocked = time.time() + (3600 if day else 900 if e.code == 403 else 65)
-                    with self.lock, self.db: self.db.execute("replace into c values(?,?,?)", ("pause:opendota", time.time(), json.dumps(self.blocked)))
-                return old
-            finally:
-                self.last = time.monotonic()
+        self._turn(); t0 = time.time()
+        try:
+            req = urllib.request.Request(API + path, headers={"User-Agent": "curl/8"})
+            new = json.load(urllib.request.urlopen(req, timeout=20))
+        except (OSError, ValueError, http.client.HTTPException) as e:      # the last one: an answer cut off half-way
+            self.failed[key] = time.time(); self.log("load_failed", what=kind, err=repr(e))
+            if getattr(e, "code", 0) == 404:
+                self.failed[key + ":404"] = time.time()
+                if kind == "player":      # unknown there: asked again in a month, there were 158 such questions a day
+                    with self.lock, self.db: self.db.execute("replace into c values(?,?,?)", (key, time.time() + 29 * 86400, json.dumps(old or {})))
+            if getattr(e, "code", 0) in (403, 429):
+                left = e.headers.get("X-Rate-Limit-Remaining-Day", "") if e.headers else ""
+                day = left.lstrip("-").isdigit() and int(left) <= 0      # the day's requests are used up (all programs on this address share them): asking every minute only makes it worse
+                self.blocked = time.time() + (3600 if day else 900 if e.code == 403 else 65)
+                with self.lock, self.db: self.db.execute("replace into c values(?,?,?)", ("pause:opendota", time.time(), json.dumps(self.blocked)))
+            return old
         with self.lock, self.db:
-            if kind == "matches" and new: was = self.db.execute("select v from c where k=?", (key,)).fetchone(); new = join(new, was and json.loads(was[0]))      # an empty list = the player has closed his history: nothing older stays
+            if kind == "matches":
+                was = self.db.execute("select v, t from c where k=?", (key,)).fetchone()
+                if new or was and was[1] >= t0: new = join(new, was and json.loads(was[0]))      # an empty list = the player has closed his history: nothing older stays, except what STRATZ has told meanwhile
             self.db.execute("replace into c values(?,?,?)", (key, time.time(), json.dumps(new)))
         if kind == "match":
             self._spread([new]); self._learn(new)
@@ -133,11 +139,11 @@ class Store:
             if not any(l.startswith(f'{{"id": {row["id"]},') for l in f):
                 f.write(json.dumps(row) + "\n")
 
+    def _list(self, pid): return f"/players/{int(pid)}/matches?date=180&significant=0&" + "&".join("project=" + f for f in FIELDS)
+
     def matches(self, pid):
-        q = "&".join("project=" + f for f in FIELDS)
-        path = f"/players/{int(pid)}/matches?date=180&significant=0&{q}"
         if self.jobs is None or not stratz_players.ready() or time.time() - self.tried.get(pid, 0) < 300:      # STRATZ has just failed for this player
-            return self.get("matches", f"v5:{pid}", path)
+            return self.get("matches", f"v5:{pid}", self._list(pid))
         t, v = self.cached(f"matches:v5:{pid}")
         if (v is None or not -60 < time.time() - t < TTL["matches"]) and not self.spare(v):
             if int(pid) not in self.asking: self.want.add(int(pid)); self.later("bulk", self._bulk, self.quick)
@@ -150,6 +156,12 @@ class Store:
         def ask(): self.want.update(pids); self.later("bulk", self._bulk, self.quick)
         t = threading.Timer(10 * self.retry, ask); t.daemon = True; t.start()
 
+    def _beside(self, pids, got):
+        """STRATZ is slow or down (28.12.2026: 43 s, then "no list" for 8 of 9): whoever has nothing to show yet comes from OpenDota meanwhile. Parties are added when STRATZ answers."""
+        ask = lambda p, k: p not in got and self._fetch("matches", k, self._list(p), None) is not None
+        for p in pids if self.jobs is not None and time.time() >= self.blocked else ():
+            if p not in got: self.later(k := f"matches:v5:{p}", lambda p=p, k=k: ask(p, k))
+
     def _bulk(self):
         """Everyone the panel is waiting for. Older rows stay: each source misses some games."""
         time.sleep(.05)                                  # the panel names its players one by one
@@ -159,8 +171,9 @@ class Store:
             try:
                 here = {p: self.cached(f"matches:v5:{p}") for p in pids}
                 since = {p: t - 2 * 86400 for p, (t, v) in here.items() if v and t and "with" in v[-1]}      # only what is new: two days back also catches games the source learned late. A list that OpenDota began has no parties: all of it again
-                def show(got): self._keep(list(got), got, t0); self.changed()
-                got = stratz_players.fetch(pids, since, show=show); self._keep(pids, got, t0); self._late(pids)
+                there = set(); beside = threading.Timer(PATIENCE, self._beside, ([p for p in pids if not here[p][1]], there)); beside.daemon = True; beside.start()
+                def show(got): self._keep(list(got), got, t0); there.update(p for p in got if not got[p].get("failed")); self.changed()
+                got = stratz_players.fetch(pids, since, show=show); there.update(p for p in pids if not got[p].get("failed")); self._keep(pids, got, t0); self._late(pids)
                 bad = [p for p in pids if got[p].get("failed")]
                 for p in bad: self.tried[p] = time.time()      # the next look goes to OpenDota
                 if bad: self._again(bad); self.log("load_failed", what="stratz", err=got[bad[0]]["failed"])
@@ -371,14 +384,9 @@ class Store:
         key = f"asked:{mid}"
         if self.cached(key)[1] or time.time() < self.blocked:
             return
-        with self.net:
-            time.sleep(max(0, self.last + GAP - time.monotonic()))
-            try:
-                urllib.request.urlopen(urllib.request.Request(f"{API}/request/{int(mid)}", method="POST", headers={"User-Agent": "curl/8"}), timeout=20).read()
-            except (OSError, http.client.HTTPException):
-                return
-            finally:
-                self.last = time.monotonic()
+        self._turn()
+        try: urllib.request.urlopen(urllib.request.Request(f"{API}/request/{int(mid)}", method="POST", headers={"User-Agent": "curl/8"}), timeout=20).read()
+        except (OSError, http.client.HTTPException): return
         with self.lock, self.db:
             self.db.execute("replace into c values(?,?,?)", (key, time.time(), "1"))
 

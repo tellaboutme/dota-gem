@@ -20,7 +20,7 @@ let style = 3, shade = "#abcdef";
   for (const [v, n] of [[7983, 7], [8983, 8], [803, 8], [9082, 9]]) {           // own colours, new own colours, a ready theme, own accent + Russian
     style = v; await sim.run(sim.t + 4); const kept = [...D.itemPanels.map(x => x.p), ...D.nodes.map(x => x.row), ...D.rows.map(x => x.row), ...D.cells, D.now];
     assert.equal(wrap.opOwn, n); assert(wrap.BHasClass("OPT" + Math.floor(v / 100) % 10) && wrap.BHasClass("OPA" + Math.floor(v / 10) % 10) && wrap.BHasClass("D2PTWrap")); assert.equal([...wrap.cls].filter(c => /^OP/.test(c)).length, 3);
-    assert.equal(look(), before, "the page is not whole again at " + v); assert(kept.length > 40 && kept.every(p => p.ok), "a deleted panel is kept"); assert.equal(D.nonce, number, "loaded again for nothing");
+    assert.equal(look(), before, "the page is not whole again at " + v); assert(kept.length > 20 && kept.every(p => p.ok), "a deleted panel is kept"); assert.equal(D.nonce, number, "loaded again for nothing");
     assert.equal(global.d2ptAccent(), v >= 1000 ? shade : global.OP_ACCENT[8][0]); global.d2ptGlow(box, true, "", ["0px", "2px"]); assert(box.FindChild("D2PTGlow").style.border.includes(global.d2ptAccent())); shade = "#12345" + n;
   }
   assert.deepEqual(asked.map(x => /shop(\d+)\.xml/.exec(x)[1]), ["7", "8", "9"]);

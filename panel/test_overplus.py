@@ -155,6 +155,12 @@ with tempfile.TemporaryDirectory() as tmp:
     def dead(pids, since=None, show=None): return {p: {"matches": [], "failed": "down"} for p in pids}
     od = []; st._fetch = lambda kind, key, path, v: od.append(key) or [game(1)]
     stratz_players.fetch = dead; v = st.version; st.matches(77); assert wait(lambda: st.version > v); st.matches(77); assert wait(lambda: od) and od == ["matches:v5:77"], od
+    # STRATZ hangs: whoever has nothing yet comes from OpenDota meanwhile, all at once; what STRATZ tells later is added
+    own = data.Store(os.path.join(tmp, "slow.db")); import io, json; own.start_worker(); data.PATIENCE, patience = .1, data.PATIENCE; net = data.urllib.request.urlopen; data.urllib.request.urlopen = lambda q, **k: time.sleep(.1) or io.StringIO(json.dumps([game(1)]))
+    def slow(pids, since=None, show=None): time.sleep(1); return {p: {"matches": [{**game(1), "party": 9}, game(2)] if p != 90 else [], **({"failed": "down"} if p == 90 else {})} for p in pids}
+    stratz_players.fetch = slow; t = time.time(); [own.matches(p) for p in range(81, 91)]; assert wait(lambda: all(own.cached(f"matches:v5:{p}")[1] for p in range(81, 91))) and time.time() - t < .9, time.time() - t
+    assert wait(lambda: len(own.cached("matches:v5:81")[1]) == 2) and own.cached("matches:v5:81")[1][-1].get("party", own.cached("matches:v5:81")[1][0].get("party")) == 9 and len(own.cached("matches:v5:90")[1]) == 1
+    own.retry = 9; data.PATIENCE = patience; data.urllib.request.urlopen = net
     # a match has ended: found once a source knows it, then all its players at once
     stratz_players.fetch = lambda pids, since=None, show=None: asked.append(list(pids)) or {p: {"matches": [game(k) for k in range(1, 10)]} for p in pids}
     st.match_now = lambda mid: {"players": [{"account_id": p} for p in (1, 21, 22, None)]}; asked.clear(); st.after_match(1)
@@ -192,14 +198,14 @@ with tempfile.TemporaryDirectory() as tmp:
     st._keep([61], {61: {"matches": [game(5)]}}, now); st._late([61]); assert ids(61)[0] == 70
     # OpenDota steps in for STRATZ: what is known about parties stays; an empty list is a closed history
     import io, json; real = data.urllib.request.urlopen; st._keep([60], {60: {"matches": [game(5, party=9)]}}, now)
-    for said, want in (([game(5), game(6)], [None, 9]), ([], [])): st.last = 0; data.urllib.request.urlopen = lambda *a, **k: io.StringIO(json.dumps(said)); type(st)._fetch(st, "matches", "matches:v5:60", "/x", None); assert [m.get("party") for m in st.cached("matches:v5:60")[1]] == want
+    for said, want in (([game(5), game(6)], [None, 9]), ([], [])): data.urllib.request.urlopen = lambda *a, **k: io.StringIO(json.dumps(said)); type(st)._fetch(st, "matches", "matches:v5:60", "/x", None); assert [m.get("party") for m in st.cached("matches:v5:60")[1]] == want
     data.urllib.request.urlopen = real
     # a player that OpenDota does not know is asked for once a day, not at every look at the menu
     import urllib.error; real, data.urllib.request.urlopen = data.urllib.request.urlopen, lambda *a, **k: (_ for _ in ()).throw(urllib.error.HTTPError("", 404, "", {}, None))
-    st.last = 0; type(st)._fetch(st, "player", "player:8", "/x", None); data.urllib.request.urlopen = real; t8, v8 = st.cached("player:8"); assert v8 == {} and time.time() - t8 < 60, (t8, v8)
+    type(st)._fetch(st, "player", "player:8", "/x", None); data.urllib.request.urlopen = real; t8, v8 = st.cached("player:8"); assert v8 == {} and time.time() - t8 < 60, (t8, v8)
     # OpenDota has asked us to wait: a restart of the service remembers that
     import urllib.error; del st._fetch; real, data.urllib.request.urlopen = data.urllib.request.urlopen, lambda *a, **k: (_ for _ in ()).throw(urllib.error.HTTPError("", 429, "", {"X-Rate-Limit-Remaining-Day": "-3"}, None))
-    st.last = 0; st._fetch("player", "player:9", "/x", None); data.urllib.request.urlopen = real; assert data.Store(os.path.join(tmp, "a.db")).blocked > time.time() + 3000
+    st._fetch("player", "player:9", "/x", None); data.urllib.request.urlopen = real; assert data.Store(os.path.join(tmp, "a.db")).blocked > time.time() + 3000
     st.jobs = None
     # a broken cache is put aside, old players leave, a clock that was wrong does not hold the sources up, an answer cut off half-way is only a failed one
     p = os.path.join(tmp, "b.db"); open(p, "w").write("garbage" * 999); b = data.Store(p); assert os.path.exists(p + ".bad")
